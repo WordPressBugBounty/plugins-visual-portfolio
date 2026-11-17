@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Visual Portfolio
  * Description:  Gallery and portfolio plugin with gallery blocks and layouts for the editor.
- * Version:      3.10.1
+ * Version:      3.11.0
  * Plugin URI:   https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
  * Author:       Visual Portfolio Team
  * Author URI:   https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
@@ -79,7 +79,7 @@ if (
 unset( $vpf_active_plugins );
 
 if ( ! defined( 'VISUAL_PORTFOLIO_VERSION' ) ) {
-	define( 'VISUAL_PORTFOLIO_VERSION', '3.10.1' );
+	define( 'VISUAL_PORTFOLIO_VERSION', '3.11.0' );
 }
 
 if ( ! class_exists( 'Visual_Portfolio' ) ) :
@@ -355,6 +355,10 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 			require_once $this->plugin_path . 'classes/class-images.php';
 			require_once $this->plugin_path . 'classes/class-rest.php';
 			require_once $this->plugin_path . 'classes/class-get-portfolio.php';
+			require_once $this->plugin_path . 'classes/class-saved-layouts.php';
+			require_once $this->plugin_path . 'classes/class-saved-layout-usage.php';
+			require_once $this->plugin_path . 'classes/class-saved-layouts-rest.php';
+			require_once $this->plugin_path . 'classes/class-saved-layout-preview.php';
 			require_once $this->plugin_path . 'classes/class-custom-query-guard.php';
 			require_once $this->plugin_path . 'classes/class-tiles-parser.php';
 
@@ -408,11 +412,15 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 
 				// Reads the context keys of the item template, so it follows it.
 				require_once $this->plugin_path . 'classes/class-block-bindings.php';
+
+				require_once $this->plugin_path . 'classes/class-loop-gallery.php';
+				require_once $this->plugin_path . 'classes/class-abilities.php';
 			}
 
 			require_once $this->plugin_path . 'classes/class-shortcode.php';
 			require_once $this->plugin_path . 'classes/class-preview.php';
 			require_once $this->plugin_path . 'classes/class-custom-post-type.php';
+			require_once $this->plugin_path . 'classes/class-saved-layouts-library.php';
 			require_once $this->plugin_path . 'classes/class-custom-post-meta.php';
 			require_once $this->plugin_path . 'classes/class-admin.php';
 			require_once $this->plugin_path . 'classes/class-controls.php';

@@ -7,13 +7,11 @@ import {
 	Disabled,
 	TextControl,
 	ToggleControl,
-	__experimentalToolsPanel as ToolsPanel,
-	__experimentalToolsPanelItem as ToolsPanelItem,
 	__experimentalVStack as VStack,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import classnames from 'classnames/dedupe';
-
+import { ToolsPanel, ToolsPanelItem } from '../../components/tools-panel';
 /**
  * Internal dependencies
  */
@@ -216,7 +214,7 @@ export default function LoopSortEdit({
 					<Disabled>
 						{/* The default order is selected, as on the page, and
 						 without it the page asks for an order. */}
-						<select value="" readOnly>
+						<select className="vp-loop-field" value="" readOnly>
 							{!shown.some(({ value }) => !value) && (
 								<option value="" disabled>
 									{__('Select sorting', 'visual-portfolio')}

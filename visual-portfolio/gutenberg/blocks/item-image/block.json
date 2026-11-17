@@ -22,7 +22,8 @@
 		"vp/itemFormat",
 		"vp/itemPopupData",
 		"vp/itemImageLoading",
-		"vp/layoutColumns"
+		"vp/layoutColumns",
+		"vp/layoutType"
 	],
 	"attributes": {
 		"clickAction": {
@@ -82,6 +83,13 @@
 			"type": "string",
 			"enum": ["top-left", "top-right", "bottom-left", "bottom-right"],
 			"default": "top-right"
+		},
+		"formatBadgeFormats": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
 		},
 		"extensions": {
 			"type": "object",

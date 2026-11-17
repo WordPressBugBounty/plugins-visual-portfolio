@@ -19,7 +19,8 @@ class Visual_Portfolio_Admin {
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'enqueue_block_assets', array( $this, 'saved_layouts_editor_enqueue_scripts' ) );
-		add_action( 'in_admin_header', array( $this, 'in_admin_header' ) );
+		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+		add_action( 'in_admin_header', array( $this, 'print_list_header' ) );
 		add_filter( 'admin_footer_text', array( $this, 'admin_footer_text' ) );
 
 		// Pro link.
@@ -71,6 +72,13 @@ class Visual_Portfolio_Admin {
 		Visual_Portfolio_Assets::enqueue_style( 'visual-portfolio-admin', 'build/assets/admin/css/style' );
 		wp_style_add_data( 'visual-portfolio-admin', 'rtl', 'replace' );
 		wp_style_add_data( 'visual-portfolio-admin', 'suffix', '.min' );
+
+		global $plugin_page;
+
+		if ( in_array( $plugin_page, self::FRAMED_PAGES, true ) || self::get_list_screen() ) {
+			Visual_Portfolio_Assets::enqueue_style( 'visual-portfolio-admin-page', 'build/assets/admin/css/admin-page', array( 'wp-components' ) );
+			wp_style_add_data( 'visual-portfolio-admin-page', 'rtl', 'replace' );
+		}
 	}
 
 	/**
@@ -81,7 +89,7 @@ class Visual_Portfolio_Admin {
 			return;
 		}
 
-		if ( 'vp_lists' === get_post_type() ) {
+		if ( 'vp_lists' === get_post_type() && Visual_Portfolio_Saved_Layouts::is_legacy_editor() ) {
 			// The style is enqueued on both passes of this hook: WordPress runs
 			// it a second time to collect what the editor canvas iframe needs,
 			// and the saved layout is drawn in there. The script is editor
@@ -138,97 +146,344 @@ class Visual_Portfolio_Admin {
 	}
 
 	/**
-	 * Admin navigation.
+	 * Pages the plugin draws in its own frame, by `page` slug.
 	 */
-	public function in_admin_header() {
+	const FRAMED_PAGES = array( 'visual-portfolio-settings', 'vpf_proofing_page', 'vpf-saved-layouts' );
+
+	/**
+	 * Mark the plugin's framed pages, so they share one look.
+	 *
+	 * @param string $classes - body classes.
+	 *
+	 * @return string
+	 */
+	public function admin_body_class( $classes ) {
+		global $plugin_page;
+
+		if ( in_array( $plugin_page, self::FRAMED_PAGES, true ) ) {
+			return $classes . ' vpf-admin-page-screen';
+		}
+
+		return self::get_list_screen() ? $classes . ' vpf-admin-list-screen' : $classes;
+	}
+
+	/**
+	 * The WordPress list screen on view, when it gets the frame's header above
+	 * WordPress's own markup.
+	 *
+	 * @return array|null The screen's entry from `get_list_screens()`, with
+	 *                    `sections_label`, the title of its first section's screen.
+	 */
+	private static function get_list_screen() {
 		if ( ! function_exists( 'get_current_screen' ) ) {
-			return;
+			return null;
 		}
 
 		$screen = get_current_screen();
 
-		$is_settings = ( isset( $screen->post_type ) && isset( $screen->id ) && 'toplevel_page_visual-portfolio-settings' === $screen->id ) ? true : false;
+		if ( ! $screen || ! in_array( $screen->base, array( 'edit', 'edit-tags' ), true ) ) {
+			return null;
+		}
 
-		// Determine if the current page being viewed is "Lazy Blocks" related.
-		if (
-			! isset( $screen->post_type ) ||
-			(
-				'portfolio' !== $screen->post_type &&
-				'vp_lists' !== $screen->post_type &&
-				'vp_proofing' !== $screen->post_type &&
-				! $is_settings
-			) ||
-			( isset( $screen->is_block_editor ) && $screen->is_block_editor() )
-		) {
+		$screens = self::get_list_screens();
+		$key     = 'edit' === $screen->base ? 'post:' . $screen->post_type : 'term:' . $screen->taxonomy;
+
+		if ( ! isset( $screens[ $key ] ) ) {
+			return null;
+		}
+
+		$list  = $screens[ $key ];
+		$first = $list['sections'][0]['key'] ?? $key;
+
+		$list['sections_label'] = $screens[ $first ]['title'] ?? $list['title'];
+
+		return $list;
+	}
+
+	/**
+	 * The list screens that get the frame's header, keyed by `post:<post type>`
+	 * or `term:<taxonomy>`, with the title resolved and the sections and
+	 * actions that do not fit the shape of `vpf_admin_list_screens` left out.
+	 *
+	 * @return array
+	 */
+	private static function get_list_screens() {
+		$projects = array(
+			array(
+				'label'     => __( 'All projects', 'visual-portfolio' ),
+				'url'       => admin_url( 'edit.php?post_type=portfolio' ),
+				'post_type' => 'portfolio',
+			),
+			array(
+				'label'    => __( 'Categories', 'visual-portfolio' ),
+				'url'      => admin_url( 'edit-tags.php?taxonomy=portfolio_category&post_type=portfolio' ),
+				'taxonomy' => 'portfolio_category',
+			),
+			array(
+				'label'    => __( 'Tags', 'visual-portfolio' ),
+				'url'      => admin_url( 'edit-tags.php?taxonomy=portfolio_tag&post_type=portfolio' ),
+				'taxonomy' => 'portfolio_tag',
+			),
+		);
+
+		/**
+		 * Filters the WordPress list screens that get the header of the
+		 * plugin's admin pages above WordPress's own markup. The body of such a
+		 * screen gets the class `vpf-admin-list-screen`, which puts the screen on
+		 * white and hides WordPress's own title and Add New link.
+		 *
+		 * Each screen is an array with:
+		 * - `taxonomy` (string) or `post_type` (string): the taxonomy's list
+		 *   (`edit-tags.php`) or the post type's list (`edit.php`) it frames. An
+		 *   entry with both frames the taxonomy's list.
+		 * - `title` (string, optional): the post type's or taxonomy's name label
+		 *   by default.
+		 * - `description` (string, optional): one line on what the screen is for.
+		 * - `sections` (array, optional): the underline tabs under the title, each
+		 *   with `label`, `url`, and the `taxonomy` or `post_type` of the screen it
+		 *   opens, which marks the tab of the screen on view. Screens that share
+		 *   tabs list the same sections. A tab is printed only for the screen on
+		 *   view and for screens the current user can open (`show_ui`, and the
+		 *   post type's `edit_posts` or the taxonomy's `manage_terms`), and the tab
+		 *   bar only when two tabs or more remain. Its accessible name is the
+		 *   title of the first section's screen.
+		 * - `actions` (array, optional): buttons on the right of the title, each
+		 *   with `label` and `url`, the first one primary. They are printed as
+		 *   given, so add only actions the current user may use. Without this key
+		 *   a post type's list gets its Add New link when the user can create
+		 *   posts of that type; an empty array leaves no action.
+		 *
+		 * A later entry for the same post type or taxonomy replaces an earlier one
+		 * whole.
+		 *
+		 * @param array $screens List screens.
+		 */
+		$screens = apply_filters(
+			'vpf_admin_list_screens',
+			array(
+				array(
+					'post_type'   => 'portfolio',
+					'title'       => __( 'Projects', 'visual-portfolio' ),
+					'description' => __( 'The works your galleries show.', 'visual-portfolio' ),
+					'sections'    => $projects,
+				),
+				array(
+					'taxonomy'    => 'portfolio_category',
+					'description' => __( 'Group projects, so a gallery can show or filter by them.', 'visual-portfolio' ),
+					'sections'    => $projects,
+				),
+				array(
+					'taxonomy'    => 'portfolio_tag',
+					'description' => __( 'Label projects, so a gallery can show or filter by them.', 'visual-portfolio' ),
+					'sections'    => $projects,
+				),
+				array(
+					'post_type' => 'vp_proofing',
+				),
+			)
+		);
+		$result  = array();
+
+		foreach ( (array) $screens as $entry ) {
+			$key    = self::get_list_screen_key( $entry );
+			$object = $key ? self::get_list_screen_object( $key ) : null;
+
+			if ( ! $object ) {
+				continue;
+			}
+
+			$sections = array();
+			$actions  = null;
+
+			foreach ( (array) ( $entry['sections'] ?? array() ) as $section ) {
+				$section_key = self::get_list_screen_key( $section );
+
+				if ( $section_key && is_string( $section['label'] ?? null ) && is_string( $section['url'] ?? null ) ) {
+					$sections[] = array(
+						'key'   => $section_key,
+						'label' => $section['label'],
+						'url'   => $section['url'],
+					);
+				}
+			}
+
+			if ( is_array( $entry['actions'] ?? null ) ) {
+				$actions = array();
+
+				foreach ( $entry['actions'] as $action ) {
+					if ( is_array( $action ) && is_string( $action['label'] ?? null ) && is_string( $action['url'] ?? null ) ) {
+						$actions[] = array(
+							'label' => $action['label'],
+							'url'   => $action['url'],
+						);
+					}
+				}
+			}
+
+			$result[ $key ] = array(
+				'key'         => $key,
+				'object'      => $object,
+				'title'       => is_string( $entry['title'] ?? null ) ? $entry['title'] : $object->labels->name,
+				'description' => is_string( $entry['description'] ?? null ) ? $entry['description'] : '',
+				'sections'    => $sections,
+				'actions'     => $actions,
+			);
+		}
+
+		return $result;
+	}
+
+	/**
+	 * The key of a list screen or a section of `vpf_admin_list_screens`.
+	 *
+	 * @param mixed $entry - screen or section.
+	 *
+	 * @return string|null `post:<post type>`, `term:<taxonomy>`, or null when the entry names neither.
+	 */
+	private static function get_list_screen_key( $entry ) {
+		if ( ! is_array( $entry ) ) {
+			return null;
+		}
+
+		if ( is_string( $entry['taxonomy'] ?? null ) ) {
+			return 'term:' . $entry['taxonomy'];
+		}
+
+		if ( is_string( $entry['post_type'] ?? null ) ) {
+			return 'post:' . $entry['post_type'];
+		}
+
+		return null;
+	}
+
+	/**
+	 * Whether the current user passes the check WordPress's `edit.php` or
+	 * `edit-tags.php` makes before it shows a list screen.
+	 *
+	 * @param string $key - `post:<post type>` or `term:<taxonomy>`.
+	 *
+	 * @return bool
+	 */
+	private static function current_user_can_open( $key ) {
+		$object = self::get_list_screen_object( $key );
+
+		if ( ! $object || ! $object->show_ui ) {
+			return false;
+		}
+
+		return current_user_can( $object instanceof WP_Post_Type ? $object->cap->edit_posts : $object->cap->manage_terms );
+	}
+
+	/**
+	 * The post type or taxonomy of a list screen key.
+	 *
+	 * @param string $key - `post:<post type>` or `term:<taxonomy>`.
+	 *
+	 * @return WP_Post_Type|WP_Taxonomy|null|false Null or false when the post type or taxonomy is not registered.
+	 */
+	private static function get_list_screen_object( $key ) {
+		list( $type, $name ) = explode( ':', $key, 2 );
+
+		return 'post' === $type ? get_post_type_object( $name ) : get_taxonomy( $name );
+	}
+
+	/**
+	 * Print the frame's header on the list screens of `vpf_admin_list_screens`.
+	 * The screen's own title and Add New link are hidden by the stylesheet.
+	 */
+	public function print_list_header() {
+		$list = self::get_list_screen();
+
+		if ( ! $list ) {
 			return;
 		}
 
-		global $submenu, $submenu_file, $plugin_page;
+		$object   = $list['object'];
+		$actions  = $list['actions'];
+		$sections = '';
 
-		$parent_slug = Visual_Portfolio_Custom_Post_Type::get_menu_slug();
-		$tabs        = array();
+		if ( null === $actions ) {
+			$actions = array();
 
-		// Generate array of navigation items.
-		if ( isset( $submenu[ $parent_slug ] ) ) {
-			foreach ( $submenu[ $parent_slug ] as $sub_item ) {
-
-				// Check user can access page.
-				if ( ! current_user_can( $sub_item[1] ) ) {
-					continue;
-				}
-
-				// Ignore "Add New".
-				if ( 'post-new.php?post_type=portfolio' === $sub_item[2] ) {
-					continue;
-				}
-
-				// Define tab.
-				$tab = array(
-					'text' => $sub_item[0],
-					'url'  => $sub_item[2],
+			if ( $object instanceof WP_Post_Type && current_user_can( $object->cap->create_posts ) ) {
+				$actions[] = array(
+					'label' => $object->labels->add_new_item,
+					'url'   => admin_url( 'post-new.php?post_type=' . $object->name ),
 				);
-
-				// Convert submenu slug "test" to "$parent_slug&page=test".
-				if ( ! strpos( $sub_item[2], '.php' ) && 0 !== strpos( $sub_item[2], 'https://' ) ) {
-					$tab['url'] = add_query_arg( array( 'page' => $sub_item[2] ), $parent_slug );
-				}
-
-				// Fixed Settings tab url if Portfolio Post Type disabled.
-				if ( 'visual-portfolio-settings' === $parent_slug && 'visual-portfolio-settings' === $sub_item[2] ) {
-					$tab['url'] = 'admin.php?page=' . $parent_slug;
-				}
-
-				// Detect active state.
-				if ( $submenu_file === $sub_item[2] || $plugin_page === $sub_item[2] ) {
-					$tab['is_active'] = true;
-				}
-
-				$tabs[] = $tab;
 			}
 		}
 
-		// Bail early if set to false.
-		if ( false === $tabs ) {
-			return;
+		foreach ( $actions as $i => $action ) {
+			$actions[ $i ] = sprintf(
+				'<a class="components-button %1$s is-next-40px-default-size" href="%2$s">%3$s</a>',
+				0 === $i ? 'is-primary' : 'is-secondary',
+				esc_url( $action['url'] ),
+				esc_html( $action['label'] )
+			);
 		}
 
+		$tabs = array();
+
+		foreach ( $list['sections'] as $section ) {
+			if ( $section['key'] !== $list['key'] && ! self::current_user_can_open( $section['key'] ) ) {
+				continue;
+			}
+
+			$tabs[] = sprintf(
+				'<a href="%1$s"%2$s>%3$s</a>',
+				esc_url( $section['url'] ),
+				$section['key'] === $list['key'] ? ' aria-current="page"' : '',
+				esc_html( $section['label'] )
+			);
+		}
+
+		if ( count( $tabs ) > 1 ) {
+			$sections = '<nav class="vpf-admin-page__sections" aria-label="' . esc_attr( $list['sections_label'] ) . '">' . implode( '', $tabs ) . '</nav>';
+		}
+
+		echo '<div class="vpf-admin-page">';
+		self::print_page_header(
+			array(
+				'title'       => $list['title'],
+				'description' => $list['description'],
+				'actions'     => implode( '', $actions ),
+				'sections'    => $sections,
+			)
+		);
+		echo '</div>';
+	}
+
+	/**
+	 * Print the header of a framed page: the title, what the page is for, its
+	 * actions and its sections. The markup is the one of the React frame,
+	 * `assets/admin/pages/components/page.js`.
+	 *
+	 * @param array $args - `title`, `description`, and the HTML of `actions` and `sections`, escaped by the caller.
+	 */
+	public static function print_page_header( $args ) {
 		?>
-		<div class="vpf-admin-toolbar">
-			<h2>
-				<i class="dashicons-visual-portfolio"></i>
-				<?php echo esc_html( visual_portfolio()->plugin_name ); ?>
-			</h2>
+		<header class="vpf-admin-page__header">
+			<div class="vpf-admin-page__heading">
+				<div class="vpf-admin-page__titles">
+					<h1><?php echo esc_html( $args['title'] ); ?></h1>
+					<?php if ( ! empty( $args['description'] ) ) : ?>
+						<p><?php echo esc_html( $args['description'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<?php if ( ! empty( $args['actions'] ) ) : ?>
+					<div class="vpf-admin-page__actions">
+						<?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the caller.
+						echo $args['actions'];
+						?>
+					</div>
+				<?php endif; ?>
+			</div>
 			<?php
-			foreach ( $tabs as $tab ) {
-				printf(
-					'<a class="vpf-admin-toolbar-tab%s" href="%s">%s</a>',
-					! empty( $tab['is_active'] ) ? ' is-active' : '',
-					esc_url( $tab['url'] ),
-					wp_kses_post( $tab['text'] )
-				);
-			}
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the caller.
+			echo $args['sections'] ?? '';
 			?>
-		</div>
+		</header>
 		<?php
 	}
 

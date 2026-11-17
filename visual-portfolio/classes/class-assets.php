@@ -534,7 +534,7 @@ class Visual_Portfolio_Assets {
 
 		// fjGallery.
 		if ( apply_filters( 'vpf_enqueue_plugin_flickr_justified_gallery', true ) ) {
-			self::register_script( 'flickr-justified-gallery', 'assets/vendor/flickr-justified-gallery/dist/fjGallery.min', array( 'jquery' ), '2.2.0' );
+			self::register_script( 'flickr-justified-gallery', 'assets/vendor/flickr-justified-gallery/dist/fjGallery.min', array( 'jquery' ), '2.3.0' );
 		}
 
 		// PhotoSwipe.
@@ -1028,7 +1028,9 @@ class Visual_Portfolio_Assets {
 					'visual-portfolio/saved' === $block['blockName'] ||
 					'nk/visual-portfolio' === $block['blockName']
 				) &&
-				isset( $block['attrs']['id'] )
+				isset( $block['attrs']['id'] ) &&
+				// A layout built from blocks brings its assets when it renders.
+				! Visual_Portfolio_Saved_Layouts::is_block_layout( (int) $block['attrs']['id'] )
 			) {
 				self::enqueue( $block['attrs'] );
 			}

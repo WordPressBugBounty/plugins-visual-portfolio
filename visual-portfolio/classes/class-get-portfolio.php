@@ -470,7 +470,17 @@ class Visual_Portfolio_Get {
 			$class .= ' vp-portfolio__stretch';
 		}
 
-		// Filter to replace the main layout with custom. Particularly needed for password protection or age verification.
+		/**
+		 * Replace the output of a legacy gallery, for example with a password form.
+		 *
+		 * Runs only for legacy galleries: the shortcode, the legacy block and
+		 * legacy Saved Layouts. A Gallery Loop uses `vpf_loop_custom_output`.
+		 *
+		 * @param false|string $custom_output Output to print instead of the gallery, false to keep it.
+		 * @param string       $uid           Gallery uid.
+		 * @param string       $class         Gallery class names.
+		 * @param array        $options       Gallery options.
+		 */
 		$custom_output = apply_filters( 'vpf_custom_output', false, $uid, $class, $options );
 
 		if ( $custom_output ) {
@@ -1376,6 +1386,18 @@ class Visual_Portfolio_Get {
 	 * @return string
 	 */
 	public static function get( $atts = array() ) {
+		if ( ! empty( $atts['id'] ) && empty( $atts['block_id'] ) && Visual_Portfolio_Saved_Layouts::is_block_layout( (int) $atts['id'] ) ) {
+			self::$used_layouts[] = (int) $atts['id'];
+
+			$class = $atts['class'] ?? '';
+
+			if ( function_exists( 'vc_shortcode_custom_css_class' ) && isset( $atts['vc_css'] ) ) {
+				$class .= ' ' . vc_shortcode_custom_css_class( $atts['vc_css'] );
+			}
+
+			return Visual_Portfolio_Saved_Layouts::render( $atts['id'], trim( $class ) );
+		}
+
 		$config = self::get_output_config( $atts );
 
 		if ( ! $config ) {
@@ -2046,6 +2068,8 @@ class Visual_Portfolio_Get {
 			$options['active_sort'] = $active_sort;
 		}
 
+		$options['loop_query_id'] = self::sanitize_query_id( $query_id );
+
 		$options    = apply_filters( 'vpf_extend_options_before_query_args', $options, $layout_id );
 		$query_opts = array();
 		$is_images  = 'images' === $options['content_source'];
@@ -2394,10 +2418,10 @@ class Visual_Portfolio_Get {
 
 					// Only where a queried post type has formats: a set that lost
 					// them keeps the saved choice without narrowing to nothing.
-					$format_types = 'post_types_set' === $options['posts_source'] ? (array) ( $options['post_types_set'] ?? array() ) : array( $options['posts_source'] );
-					$has_formats  = false;
+					$queried_types = 'post_types_set' === $options['posts_source'] ? (array) ( $options['post_types_set'] ?? array() ) : array( $options['posts_source'] );
+					$has_formats   = false;
 
-					foreach ( $format_types as $format_type ) {
+					foreach ( $queried_types as $format_type ) {
 						$has_formats = $has_formats || post_type_supports( $format_type, 'post-formats' );
 					}
 
@@ -2444,9 +2468,9 @@ class Visual_Portfolio_Get {
 						);
 					}
 
-					// WordPress pins only posts, so the other post types have
+					// WordPress pins only posts, so a source without them has
 					// no sticky choice. Include, the default, is no key.
-					if ( 'post' === $options['posts_source'] && ! empty( $options['posts_sticky'] ) ) {
+					if ( in_array( 'post', $queried_types, true ) && ! empty( $options['posts_sticky'] ) ) {
 						$sticky = array_map( 'absint', (array) get_option( 'sticky_posts' ) );
 
 						switch ( $options['posts_sticky'] ) {

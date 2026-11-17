@@ -18,8 +18,6 @@ import {
 	SelectControl,
 	TextControl,
 	ToggleControl,
-	__experimentalToolsPanel as ToolsPanel,
-	__experimentalToolsPanelItem as ToolsPanelItem,
 	__experimentalUnitControl as UnitControl,
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
@@ -33,6 +31,9 @@ import classnames from 'classnames/dedupe';
  * Internal dependencies
  */
 import { getMissingTeasers } from '../../components/pro-teaser';
+import { ToolsPanel, ToolsPanelItem } from '../../components/tools-panel';
+import { useIsInSyncedTemplate } from '../../extensions/saved-layout-sync/context';
+import { getScreenBlockGaps } from '../../utils/block-gap';
 import { followsLink, getClickActions } from '../../utils/click-actions';
 import { AspectRatioTool, ScaleTool } from '../../utils/dimensions-tools';
 import {
@@ -57,6 +58,7 @@ import {
 	getResetAllValues,
 	useToolsPanelDropdownMenuProps,
 } from '../../utils/tools-panel';
+import GalleryOrderControls from '../item-image/gallery-order-controls';
 import {
 	getDrawnEffect,
 	getEffectSelectOptions,
@@ -166,6 +168,7 @@ export default function ItemCoverEdit({
 		style,
 		showFormatBadge,
 		formatBadgePosition,
+		formatBadgeFormats,
 	} = attributes;
 
 	const {
@@ -175,12 +178,14 @@ export default function ItemCoverEdit({
 		'vp/itemFocalPoint': itemFocalPoint,
 		'vp/itemFormat': itemFormat,
 		'vp/layoutColumns': layoutColumns,
+		'vp/layoutType': layoutType,
 	} = context;
 
 	const blockEditingMode = useBlockEditingMode();
 	const colorGradientSettings = useMultipleOriginColorsAndGradients();
 
 	useImageSizeOnInsert(clientId, layoutColumns, setAttributes);
+	const isSynced = useIsInSyncedTemplate(clientId);
 
 	const imageSizeOptions = useImageSizeOptions();
 
@@ -249,23 +254,47 @@ export default function ItemCoverEdit({
 	// blocks actually sit in. On the card it could only ever be added to the
 	// panel's own, and it would inset the overlay with it, leaving an unshaded
 	// frame around the picture.
+	// A gap of its own for a narrower screen is applied by the rules the
+	// server prints inside the media query of each screen.
+	const screenGaps = Object.entries(getScreenBlockGaps(style)).filter(
+		([, { left }]) => left
+	);
 	const innerBlocksProps = useInnerBlocksProps(
 		{
-			className: 'wp-block-visual-portfolio-item-cover__inner',
+			className: classnames(
+				'wp-block-visual-portfolio-item-cover__inner',
+				screenGaps.map(([screen]) => `vp-has-${screen}-gap`)
+			),
 			style: {
 				gap: getGapCSSValue(style?.spacing?.blockGap) || undefined,
+				...Object.fromEntries(
+					screenGaps.map(([screen, { left }]) => [
+						`--vp-gap-${screen}`,
+						left,
+					])
+				),
 				...getSpacingClassesAndStyles({
 					style: { spacing: { padding: style?.spacing?.padding } },
 				}).style,
 			},
 		},
-		{ template: TEMPLATE, allowedBlocks: ALLOWED_BLOCKS }
+		{
+			// With the structure locked, core would reset the blocks to the
+			// template; a synced template's structure is the layout's.
+			template: isSynced ? undefined : TEMPLATE,
+			allowedBlocks: ALLOWED_BLOCKS,
+			templateLock: isSynced ? 'all' : undefined,
+		}
 	);
 
 	return (
 		<>
 			{blockEditingMode === 'default' && (
 				<>
+					<GalleryOrderControls
+						clientId={clientId}
+						context={context}
+					/>
 					<BlockControls group="block">
 						<BlockAlignmentMatrixControl
 							label={__('Content position', 'visual-portfolio')}
@@ -325,50 +354,57 @@ export default function ItemCoverEdit({
 							panelId={clientId}
 						/>
 					</InspectorControls>
-					<InspectorControls group="dimensions">
-						{/* "Original" here is the proportions of each item's own
-						    image, which is what a masonry layout is made of. */}
-						<AspectRatioTool
-							panelId={clientId}
-							value={aspectRatio}
-							defaultValue="1"
-							onChange={(value) =>
-								setAttributes({ aspectRatio: value })
-							}
-							resetAllFilter={() => ({ aspectRatio: '1' })}
-						/>
-						<ToolsPanelItem
-							label={__('Minimum height', 'visual-portfolio')}
-							hasValue={() => !!minHeight}
-							onDeselect={() =>
-								setAttributes({ minHeight: undefined })
-							}
-							resetAllFilter={() => ({ minHeight: undefined })}
-							panelId={clientId}
-						>
-							<UnitControl
-								label={__('Minimum height', 'visual-portfolio')}
-								value={minHeight}
-								onChange={(value) =>
-									setAttributes({ minHeight: value })
-								}
-							/>
-						</ToolsPanelItem>
-						{/* A cover with neither is exactly its own image, so
-						    there is nothing for the scale to do. */}
-						{!!(aspectRatio || minHeight) && (
-							<ScaleTool
+					{'justified' !== layoutType && (
+						<InspectorControls group="dimensions">
+							{/* "Original" here is the proportions of each item's own
+							    image, which is what a masonry layout is made of. */}
+							<AspectRatioTool
 								panelId={clientId}
-								value={backgroundSize}
+								value={aspectRatio}
+								defaultValue="1"
 								onChange={(value) =>
-									setAttributes({ backgroundSize: value })
+									setAttributes({ aspectRatio: value })
+								}
+								resetAllFilter={() => ({ aspectRatio: '1' })}
+							/>
+							<ToolsPanelItem
+								label={__('Minimum height', 'visual-portfolio')}
+								hasValue={() => !!minHeight}
+								onDeselect={() =>
+									setAttributes({ minHeight: undefined })
 								}
 								resetAllFilter={() => ({
-									backgroundSize: 'cover',
+									minHeight: undefined,
 								})}
-							/>
-						)}
-					</InspectorControls>
+								panelId={clientId}
+							>
+								<UnitControl
+									label={__(
+										'Minimum height',
+										'visual-portfolio'
+									)}
+									value={minHeight}
+									onChange={(value) =>
+										setAttributes({ minHeight: value })
+									}
+								/>
+							</ToolsPanelItem>
+							{/* A cover with neither is exactly its own image, so
+							    there is nothing for the scale to do. */}
+							{!!(aspectRatio || minHeight) && (
+								<ScaleTool
+									panelId={clientId}
+									value={backgroundSize}
+									onChange={(value) =>
+										setAttributes({ backgroundSize: value })
+									}
+									resetAllFilter={() => ({
+										backgroundSize: 'cover',
+									})}
+								/>
+							)}
+						</InspectorControls>
+					)}
 					<InspectorControls>
 						<ToolsPanel
 							label={__('Settings', 'visual-portfolio')}
@@ -567,6 +603,7 @@ export default function ItemCoverEdit({
 								attributes={attributes}
 								setAttributes={setAttributes}
 								panelId={clientId}
+								queryType={context['vp/queryType']}
 							/>
 						</ToolsPanel>
 					</InspectorControls>
@@ -603,6 +640,7 @@ export default function ItemCoverEdit({
 						<ItemFormatBadge
 							format={itemFormat}
 							position={formatBadgePosition}
+							formats={formatBadgeFormats}
 						/>
 					)}
 				</div>

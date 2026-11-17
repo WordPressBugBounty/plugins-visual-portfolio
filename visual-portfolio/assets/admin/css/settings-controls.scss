@@ -1,39 +1,155 @@
 .vpf-settings-modern {
-	max-width: 780px;
-	padding: 8px 0 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 800px;
+	padding: 0;
 
 	[hidden] {
 		display: none !important;
 	}
 
+	// Each group is a card; a folded one opens from its whole header.
 	.vpf-settings-section {
-		padding: 20px 0;
-		border-bottom: 1px solid #d7dbde;
-
-		&:first-child {
-			padding-top: 0;
-		}
+		background: #fff;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
 
 		> h2,
 		> summary {
-			margin: 0 0 20px;
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			padding: 20px 24px 0;
+			margin: 0;
 			font-size: 15px;
 			font-weight: 600;
 		}
 
 		> summary {
-			margin: 0;
+			padding-bottom: 20px;
 			cursor: pointer;
+			list-style: none;
+			border-radius: 8px;
+
+			&::-webkit-details-marker {
+				display: none;
+			}
+
+			&::after {
+				width: 7px;
+				height: 7px;
+				margin-left: auto;
+				content: "";
+				border-right: 1.5px solid currentColor;
+				border-bottom: 1.5px solid currentColor;
+				transform: rotate(45deg) translate(-2px, -2px);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+				outline-offset: -2px;
+			}
 		}
 
 		&[open] > summary {
-			margin-bottom: 20px;
+			padding-bottom: 0;
+
+			&::after {
+				transform: rotate(-135deg) translate(-2px, -2px);
+			}
+		}
+
+		> .vpf-settings-fields {
+			padding: 20px 24px 24px;
 		}
 	}
 
 	.vpf-settings-fields {
 		display: grid;
 		gap: 24px;
+	}
+
+	.vpf-settings-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+		align-content: start;
+	}
+
+	.vpf-settings-field-label {
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #1e1e1e;
+	}
+
+	.vpf-settings-row > .vpf-settings-field-help {
+		max-width: 640px;
+		margin: 0;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #757575;
+		opacity: 1;
+	}
+
+	// One row per setting, divided by the group's background showing
+	// through a 1px gap, so a hidden row leaves no line of its own.
+	.vpf-settings-section > .vpf-settings-fields:not(.vpf-settings-size-grid) {
+		gap: 1px;
+		padding: 0;
+		margin: 4px 24px 8px;
+		background: #f0f0f0;
+
+		> .vpf-settings-field {
+			padding: 16px 0;
+			background: #fff;
+		}
+
+		@media (min-width: 783px) {
+			.vpf-settings-row {
+				grid-template-columns: minmax(0, 1fr) 280px;
+				gap: 4px 32px;
+				align-items: center;
+			}
+
+			.vpf-settings-field-control {
+				grid-row: 1;
+				grid-column: 2;
+			}
+
+			.vpf-settings-field-control:first-child {
+				grid-column: 1 / -1;
+			}
+
+			.vpf-settings-row:has(> .vpf-settings-field-help) {
+				> .vpf-settings-field-label {
+					align-self: end;
+				}
+
+				> .vpf-settings-field-help {
+					align-self: start;
+				}
+
+				> .vpf-settings-field-control {
+					grid-row: 1 / span 2;
+				}
+			}
+
+			.vpf-setting-type-toggle .vpf-settings-field-control {
+				justify-self: end;
+			}
+
+			.vpf-setting-type-textarea > .vpf-settings-row,
+			.vpf-setting-type-image > .vpf-settings-row {
+				grid-template-rows: auto 1fr;
+				align-items: start;
+
+				> .vpf-settings-field-control {
+					grid-row: 1 / span 2;
+				}
+			}
+		}
 	}
 
 	.vpf-settings-size-grid {
@@ -54,31 +170,13 @@
 		font-size: 13px;
 	}
 
-	.components-base-control__help {
-		max-width: 640px;
-		margin-bottom: 0;
-	}
-
 	.components-base-control__field {
 		margin-bottom: 0;
 	}
 
-	.components-text-control__input,
-	.components-select-control__input {
-		max-width: 420px;
-	}
-
 	.portfolio_archive_page {
-		min-width: 0;
-
-		> label {
-			display: block;
-			margin-bottom: 8px;
-		}
-
 		.select2-container {
 			width: 100% !important;
-			max-width: 420px;
 		}
 
 		.select2-selection--single {
@@ -124,23 +222,15 @@
 		display: flex;
 		gap: 8px;
 		align-items: flex-end;
+
+		> .components-base-control {
+			flex: 1;
+		}
 	}
 
 	.vpf-settings-color-swatch {
 		width: 24px;
 		height: 24px;
 		border: 1px solid #757575;
-	}
-
-	@media (min-width: 1100px) {
-		[data-group="enable_on_wordpress_images"] > .vpf-settings-fields,
-		[data-group="show_arrows"] > .vpf-settings-fields {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.enable_on_wordpress_images,
-		.deep_linking_url_to_share_images {
-			grid-column: 1 / -1;
-		}
 	}
 }

@@ -18,8 +18,6 @@ import {
 	ToggleControl,
 	ToolbarButton,
 	ToolbarDropdownMenu,
-	__experimentalToolsPanel as ToolsPanel,
-	__experimentalToolsPanelItem as ToolsPanelItem,
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useEffect, useRef, useState } from '@wordpress/element';
@@ -30,6 +28,7 @@ import { crop, fullscreen, link, linkOff } from '@wordpress/icons';
  * Internal dependencies
  */
 import { getMissingTeasers, ProTeaserPanel } from '../../components/pro-teaser';
+import { ToolsPanel, ToolsPanelItem } from '../../components/tools-panel';
 import { ALLOWED_MEDIA_TYPES } from '../../loop-sources/gallery-manager/prepare-images';
 import { followsLink, getClickActions } from '../../utils/click-actions';
 import { DimensionsTool } from '../../utils/dimensions-tools';
@@ -56,6 +55,7 @@ import {
 } from '../../utils/tools-panel';
 import { IMAGE_EFFECT_TEASERS } from '../item-cover/effects';
 import { getGalleryImageId, useGalleryImage } from './gallery-image';
+import GalleryOrderControls from './gallery-order-controls';
 
 // The image settings Pro adds, for an install without them.
 const PRO_SETTINGS = IMAGE_EFFECT_TEASERS;
@@ -112,6 +112,7 @@ export default function ItemImageEdit({
 		scale,
 		showFormatBadge,
 		formatBadgePosition,
+		formatBadgeFormats,
 	} = attributes;
 
 	const {
@@ -124,6 +125,7 @@ export default function ItemImageEdit({
 		'vp/itemUrl': itemUrl,
 		'vp/itemFormat': itemFormat,
 		'vp/layoutColumns': layoutColumns,
+		'vp/layoutType': layoutType,
 	} = context;
 
 	// The width is the figure's, as on the page: see `index.php`.
@@ -284,6 +286,12 @@ export default function ItemImageEdit({
 				<>
 					{/* The cropper brings a toolbar of its own, and nothing else belongs beside it. */}
 					{!isCropping && (
+						<GalleryOrderControls
+							clientId={clientId}
+							context={context}
+						/>
+					)}
+					{!isCropping && (
 						<BlockControls group="block">
 							<ToolbarDropdownMenu
 								icon={
@@ -373,13 +381,15 @@ export default function ItemImageEdit({
 							panelId={clientId}
 						/>
 					</InspectorControls>
-					<InspectorControls group="dimensions">
-						<DimensionsTool
-							panelId={clientId}
-							value={{ aspectRatio, width, height, scale }}
-							onChange={setAttributes}
-						/>
-					</InspectorControls>
+					{'justified' !== layoutType && (
+						<InspectorControls group="dimensions">
+							<DimensionsTool
+								panelId={clientId}
+								value={{ aspectRatio, width, height, scale }}
+								onChange={setAttributes}
+							/>
+						</InspectorControls>
+					)}
 					<InspectorControls>
 						<ToolsPanel
 							label={__('Settings', 'visual-portfolio')}
@@ -498,6 +508,7 @@ export default function ItemImageEdit({
 								attributes={attributes}
 								setAttributes={setAttributes}
 								panelId={clientId}
+								queryType={context['vp/queryType']}
 							/>
 						</ToolsPanel>
 					</InspectorControls>
@@ -525,6 +536,7 @@ export default function ItemImageEdit({
 					<ItemFormatBadge
 						format={itemFormat}
 						position={formatBadgePosition}
+						formats={formatBadgeFormats}
 					/>
 				)}
 			</figure>

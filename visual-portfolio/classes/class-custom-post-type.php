@@ -365,7 +365,7 @@ class Visual_Portfolio_Custom_Post_Type {
 			return;
 		}
 
-		$check_string = self::get_updated_caps_check_string( true );
+		$check_string = self::get_updated_caps_check_string( true, visual_portfolio()->is_pro() );
 
 		if ( ! $force && get_option( 'visual_portfolio_updated_caps' ) === $check_string ) {
 			return;
@@ -424,17 +424,30 @@ class Visual_Portfolio_Custom_Post_Type {
 	/**
 	 * Sync roles when portfolio post type is disabled.
 	 *
-	 * Keeps Portfolio Manager for Saved Layouts, removes Portfolio Author.
-	 *
 	 * @param bool $force Force capabilities sync.
 	 * @return void
 	 */
 	public static function sync_roles_without_portfolio( $force = false ) {
+		self::sync_roles_without_portfolio_post_type( $force, visual_portfolio()->is_pro() );
+	}
+
+	/**
+	 * Sync roles when portfolio post type is disabled.
+	 *
+	 * Keeps Portfolio Manager for Saved Layouts. Pro's post types use the
+	 * portfolio capabilities, so while Pro is active the administrator and
+	 * editor keep them and Portfolio Author stays; without Pro they are removed.
+	 *
+	 * @param bool $force  Force capabilities sync.
+	 * @param bool $is_pro Is Visual Portfolio Pro active.
+	 * @return void
+	 */
+	private static function sync_roles_without_portfolio_post_type( $force, $is_pro ) {
 		if ( ! is_blog_installed() ) {
 			return;
 		}
 
-		$check_string = self::get_updated_caps_check_string( false );
+		$check_string = self::get_updated_caps_check_string( false, $is_pro );
 
 		if ( ! $force && get_option( 'visual_portfolio_updated_caps' ) === $check_string ) {
 			return;
@@ -452,19 +465,31 @@ class Visual_Portfolio_Custom_Post_Type {
 			return;
 		}
 
-		foreach ( self::get_portfolio_caps() as $cap ) {
-			self::remove_cap_from_roles(
-				array(
-					'portfolio_manager',
-					'portfolio_author',
-					'administrator',
-					'editor',
-				),
-				$cap
-			);
-		}
+		if ( $is_pro ) {
+			foreach ( self::get_portfolio_caps() as $cap ) {
+				self::add_cap_to_roles(
+					array(
+						'administrator',
+						'editor',
+					),
+					$cap
+				);
+			}
+		} else {
+			foreach ( self::get_portfolio_caps() as $cap ) {
+				self::remove_cap_from_roles(
+					array(
+						'portfolio_manager',
+						'portfolio_author',
+						'administrator',
+						'editor',
+					),
+					$cap
+				);
+			}
 
-		remove_role( 'portfolio_author' );
+			remove_role( 'portfolio_author' );
+		}
 
 		$wp_roles->add_role(
 			'portfolio_manager',
@@ -569,12 +594,13 @@ class Visual_Portfolio_Custom_Post_Type {
 	 * Get option value used to skip repeated capabilities sync.
 	 *
 	 * @param bool $portfolio_post_type_registered Is portfolio post type registered.
+	 * @param bool $is_pro                         Is Visual Portfolio Pro active.
 	 * @return string
 	 */
-	private static function get_updated_caps_check_string( $portfolio_post_type_registered ) {
+	private static function get_updated_caps_check_string( $portfolio_post_type_registered, $is_pro ) {
 		global $wp_version;
 
-		return 'Plugin: ' . VISUAL_PORTFOLIO_VERSION . ' WP: ' . $wp_version . ' Portfolio: ' . ( $portfolio_post_type_registered ? '1' : '0' );
+		return 'Plugin: ' . VISUAL_PORTFOLIO_VERSION . ' WP: ' . $wp_version . ' Portfolio: ' . ( $portfolio_post_type_registered ? '1' : '0' ) . ' Pro: ' . ( $is_pro ? '1' : '0' );
 	}
 
 	/**
@@ -945,7 +971,7 @@ class Visual_Portfolio_Custom_Post_Type {
 	 * @return array
 	 */
 	public function vp_lists_allowed_block_types_all( $allowed_block_types, $editor_context ) {
-		if ( empty( $editor_context->post ) || 'vp_lists' !== $editor_context->post->post_type ) {
+		if ( empty( $editor_context->post ) || 'vp_lists' !== $editor_context->post->post_type || ! Visual_Portfolio_Saved_Layouts::is_legacy_editor() ) {
 			return $allowed_block_types;
 		}
 
@@ -1118,27 +1144,26 @@ class Visual_Portfolio_Custom_Post_Type {
 					'utm_campaign' => 'proofing',
 				)
 			);
+			echo '<div class="vpf-admin-page">';
+			Visual_Portfolio_Admin::print_page_header(
+				array(
+					'title'       => esc_html__( 'Proofing', 'visual-portfolio' ),
+					'description' => esc_html__( 'Send a collection of photographs to your client for approval.', 'visual-portfolio' ),
+				)
+			);
 			?>
-			<table class="form-table" role="presentation">
-				<tbody>
-					<tr class="pro_info vpf-setting-type-html">
-						<td>
-							<div class="vpf-pro-note vpf-settings-info-pro">
-								<h3>
-									<?php echo esc_html__( 'Premium Only', 'visual-portfolio' ); ?>
-								</h3>
-								<div>
-									<p class="vpf-pro-note-description"><?php echo esc_html__( 'Send a collection of photographs to your client for approval.', 'visual-portfolio' ); ?></p>
-									<a class="vpf-pro-note-button" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $pro_url ); ?>">
-									<?php echo esc_html__( 'Go Pro', 'visual-portfolio' ); ?>
-									</a>
-								</div>
-							</div>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+			<div class="vpf-admin-page__content">
+				<div class="vpf-admin-page__upsell">
+					<h2><?php echo esc_html__( 'Proofing comes with Visual Portfolio Pro', 'visual-portfolio' ); ?></h2>
+					<p><?php echo esc_html__( 'Collaborate with clients on image selections and benefit from self-healing proofing permalinks.', 'visual-portfolio' ); ?></p>
+					<a class="components-button is-primary is-next-40px-default-size" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $pro_url ); ?>">
+						<?php echo esc_html__( 'Go Pro', 'visual-portfolio' ); ?>
+						<span class="screen-reader-text"><?php echo esc_html__( '(opens in a new tab)', 'visual-portfolio' ); ?></span>
+					</a>
+				</div>
+			</div>
 			<?php
+			echo '</div>';
 		}
 	}
 }
