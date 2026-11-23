@@ -382,16 +382,6 @@ $(() => {
 				'deep_linking_url_to_share_images',
 				read('deep_linking') === 'on'
 			);
-			const fancybox = read('vendor') === 'fancybox';
-			const thumbs = read('show_thumbs') === 'on';
-			show('thumbs_auto_start', fancybox && thumbs);
-			show('thumbs_position', fancybox && thumbs);
-			if (section === 'vp_popup_gallery') {
-				const thumbnails = content.querySelector(
-					'[data-group="show_thumbs"]'
-				);
-				if (thumbnails) thumbnails.hidden = !fancybox;
-			}
 			invalidFields.forEach((field) => {
 				if (
 					field.querySelector(':invalid') ||
@@ -411,7 +401,7 @@ $(() => {
 			});
 			const metabox = $(form).closest('.metabox-holder');
 			metabox.conditionize('runCheck', metabox.find('[data-cond]'));
-			window.VPAdminSettingsForms?.refresh($(form));
+			window.VPAdminSettingsForms?.refresh(form);
 		};
 		const add = (parent, field) => {
 			const row = table.querySelector(`tr.${CSS.escape(field.name)}`);
@@ -616,7 +606,7 @@ $(() => {
 		});
 		requestAnimationFrame(() => {
 			refresh();
-			window.VPAdminSettingsForms?.persist($(form));
+			window.VPAdminSettingsForms?.persist(form);
 		});
 	});
 	window.addEventListener('hashchange', () => {

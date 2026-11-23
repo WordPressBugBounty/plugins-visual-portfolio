@@ -1,1 +1,6 @@
-<?php return array('dependencies' => array('jquery', 'wp-compose'), 'version' => '0aa57594f2eb1592d999');
+<?php return array(
+	'dependencies' => array(
+		'wp-compose'
+	),
+	'version' => 'd8cfb51aa276fb8510a0'
+);

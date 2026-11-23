@@ -35,7 +35,7 @@ class Visual_Portfolio_Block_Item_Template {
 	/**
 	 * Handle of the carousel stylesheet.
 	 */
-	const CAROUSEL_STYLE = 'visual-portfolio-blossom-carousel';
+	const CAROUSEL_STYLE = 'visual-portfolio-reuse-carousel';
 
 	/**
 	 * Handle of the script that keeps the timelines of an effect where the
@@ -237,9 +237,9 @@ class Visual_Portfolio_Block_Item_Template {
 
 		wp_register_style(
 			self::CAROUSEL_STYLE,
-			visual_portfolio()->plugin_url . 'assets/vendor/blossom-carousel/dist/blossom-carousel-core.css',
+			visual_portfolio()->plugin_url . 'assets/vendor/reuse-carousel/styles.css',
 			array(),
-			'1.1.8'
+			'0.2.1'
 		);
 
 		// A classic script rather than a part of the view module, so it runs
@@ -1111,12 +1111,10 @@ class Visual_Portfolio_Block_Item_Template {
 		// loop moves the slides one end has run out of to the other, and a
 		// pinned slide stays where it is - so the loop was drawn as an empty
 		// list. The setting is kept and comes back with an effect that moves.
-		// Slides of their own width cannot either: the loop is counted a step
-		// per slide, and slides of different widths have no step. Nor can an
-		// RTL site's: the carousel library carries its loop in the scroll
-		// positions of LTR only. A block made RTL on an LTR page is left to
-		// the module.
-		if ( ( $effect && ! $this->effect_repeats( $effect ) ) || ! empty( $attributes['carouselAutoWidth'] ) || is_rtl() ) {
+		// Nor can an RTL site's: the carousel library carries its loop in the
+		// scroll positions of LTR only. A block made RTL on an LTR page is left
+		// to the module.
+		if ( ( $effect && ! $this->effect_repeats( $effect ) ) || is_rtl() ) {
 			$attributes['carouselRepeat'] = false;
 		}
 
@@ -1157,7 +1155,7 @@ class Visual_Portfolio_Block_Item_Template {
 		}
 
 		foreach ( $items as $item ) {
-			$popup        = $with_popup ? Visual_Portfolio_Popup::get_item_popup( $item, $result['options'], $sources ) : array();
+			$popup        = $with_popup ? Visual_Portfolio_Popup::get_item_popup( $item, $result['options'], $sources, $lightbox ) : array();
 			$item_context = array_merge(
 				self::map_item_to_context( $item, $result['options'], 'vp/', $popup ),
 				array( 'vp/itemImageLoading' => $this->get_image_loading_attributes( $index, $first_row, $warm && $index > $last - $warm ) )
@@ -1260,7 +1258,7 @@ class Visual_Portfolio_Block_Item_Template {
 
 				$extra['data-vp-justified-tolerance'] = max( 0, min( 1, (float) ( $attributes['justifiedRowHeightTolerance'] ?? 0.25 ) ) );
 				$extra['data-vp-justified-max-rows']  = max( 0, (int) ( $attributes['justifiedMaxRowsCount'] ?? 0 ) );
-				$extra['data-vp-justified-last-row']  = in_array( $last_row, array( 'left', 'center', 'right', 'hide' ), true ) ? $last_row : 'left';
+				$extra['data-vp-justified-last-row']  = in_array( $last_row, array( 'left', 'center', 'right', 'justify', 'hide' ), true ) ? $last_row : 'left';
 				break;
 
 			case 'carousel':
@@ -1341,11 +1339,7 @@ class Visual_Portfolio_Block_Item_Template {
 				$extra['tabindex']   = '0';
 				$extra['aria-label'] = __( 'Gallery carousel', 'visual-portfolio' );
 
-				// Blossom is a mouse-drag enhancement on top of the native
-				// scroll, so the module imports it only where a pointer can
-				// drag - which is why its address travels on the markup
-				// instead of being an eagerly loaded dependency.
-				$extra['data-vp-carousel-src'] = visual_portfolio()->plugin_url . 'assets/vendor/blossom-carousel/dist/blossom-carousel-core.js';
+				$extra['data-vp-carousel-src'] = visual_portfolio()->plugin_url . 'assets/vendor/reuse-carousel/carousel.js?ver=0.2.1';
 
 				$init = self::VIEW_MODULE_STORE . '::callbacks.initLayout';
 
