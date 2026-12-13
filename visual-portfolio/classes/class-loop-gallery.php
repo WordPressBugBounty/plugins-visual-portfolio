@@ -285,7 +285,7 @@ class Visual_Portfolio_Loop_Gallery {
 
 		$settings = array(
 			'per_page' => (int) ( $attrs['baseQuery']['perPage'] ?? 6 ),
-			'lightbox' => self::has_lightbox( $loop['innerBlocks'] ),
+			'lightbox' => 'popup' === ( self::get_click_settings( $loop['innerBlocks'] )['clickAction'] ?? null ),
 		);
 
 		// Automatic columns follow a minimum width, not a count.
@@ -400,7 +400,7 @@ class Visual_Portfolio_Loop_Gallery {
 			}
 		}
 
-		$click_action = null;
+		$click_settings = null;
 
 		if ( isset( $input['layout'] ) ) {
 			$saved_layout = self::get_saved_layout_id( $loop );
@@ -422,18 +422,20 @@ class Visual_Portfolio_Loop_Gallery {
 				return self::unknown_layout( $input['layout'], $layouts );
 			}
 
-			// The columns and the click action live in the blocks the layout
-			// replaces, so they are carried over unless the call sets them.
+			$layout = $layouts[ $input['layout'] ]['loop'];
+			$inner  = $layout['innerBlocks'];
+
 			if ( ! isset( $input['source']['type'] ) || ( $loop['attrs']['queryType'] ?? 'posts' ) === $input['source']['type'] ) {
 				$carried = self::describe( $loop )['settings'];
 
 				unset( $carried['lightbox'] );
 
 				$input['settings'] = array_merge( $carried, $input['settings'] ?? array() );
-				$click_action      = self::has_lightbox( $loop['innerBlocks'] ) ? 'popup' : self::get_click_action( $loop['innerBlocks'] );
+				$click_settings    = self::get_click_settings( $loop['innerBlocks'] );
+				$inner             = array_merge( self::without_pagination( $layout )['innerBlocks'], self::get_pagination( $loop['innerBlocks'] ) );
 			}
 
-			$loop = self::set_inner_blocks( $loop, $layouts[ $input['layout'] ]['loop']['innerBlocks'] );
+			$loop = self::set_inner_blocks( $loop, $inner );
 		}
 
 		if ( isset( $input['add_images'] ) || isset( $input['remove_images'] ) || isset( $input['order'] ) ) {
@@ -447,25 +449,25 @@ class Visual_Portfolio_Loop_Gallery {
 			}
 		}
 
-		return self::apply( $loop, $input, 'update', $click_action, $before );
+		return self::apply( $loop, $input, 'update', $click_settings, $before );
 	}
 
 	/**
 	 * Apply a source, the layout defaults, settings and image operations.
 	 *
-	 * @param array       $loop - loop block.
-	 * @param array       $input - ability input.
-	 * @param string      $action - `create` or `update`.
-	 * @param string|null $click_action - click action to keep over the layout's.
-	 * @param array       $before - the loop before the change; on create, the layout's loop.
+	 * @param array      $loop - loop block.
+	 * @param array      $input - ability input.
+	 * @param string     $action - `create` or `update`.
+	 * @param array|null $click_settings - click settings to keep over the layout's.
+	 * @param array      $before - the loop before the change; on create, the layout's loop.
 	 *
 	 * @return array|WP_Error loop block.
 	 */
-	private static function apply( $loop, $input, $action, $click_action, $before ) {
+	private static function apply( $loop, $input, $action, $click_settings, $before ) {
 		$id = self::get_saved_layout_id( $loop );
 
 		if ( ! $id ) {
-			return self::apply_input( $loop, $input, $action, $click_action, $before );
+			return self::apply_input( $loop, $input, $action, $click_settings, $before );
 		}
 
 		// A synced loop changes the way the editor changes it: on what the
@@ -473,7 +475,7 @@ class Visual_Portfolio_Loop_Gallery {
 		// becoming an override.
 		$locked  = Visual_Portfolio_Saved_Layouts::is_locked( $id );
 		$merged  = Visual_Portfolio_Saved_Layouts::apply_layout( $loop, null, $locked );
-		$changed = self::apply_input( $merged, $input, $action, $click_action, $before );
+		$changed = self::apply_input( $merged, $input, $action, $click_settings, $before );
 
 		if ( is_wp_error( $changed ) ) {
 			return $changed;
@@ -513,15 +515,15 @@ class Visual_Portfolio_Loop_Gallery {
 	 * Apply a source, the layout defaults, settings and image operations to
 	 * the blocks of a loop as they are.
 	 *
-	 * @param array       $loop - loop block.
-	 * @param array       $input - ability input.
-	 * @param string      $action - `create` or `update`.
-	 * @param string|null $click_action - click action to keep over the layout's.
-	 * @param array       $before - the loop before the change; on create, the layout's loop.
+	 * @param array      $loop - loop block.
+	 * @param array      $input - ability input.
+	 * @param string     $action - `create` or `update`.
+	 * @param array|null $click_settings - click settings to keep over the layout's.
+	 * @param array      $before - the loop before the change; on create, the layout's loop.
 	 *
 	 * @return array|WP_Error loop block.
 	 */
-	private static function apply_input( $loop, $input, $action, $click_action, $before ) {
+	private static function apply_input( $loop, $input, $action, $click_settings, $before ) {
 		$source   = $input['source'] ?? null;
 		$previous = $loop['attrs']['queryType'] ?? 'posts';
 
@@ -533,15 +535,17 @@ class Visual_Portfolio_Loop_Gallery {
 			}
 		}
 
-		if ( 'create' === $action || isset( $input['layout'] ) || ( $loop['attrs']['queryType'] ?? 'posts' ) !== $previous ) {
-			$loop = self::apply_layout_defaults( $loop );
-		}
+		$source_changed = ( $loop['attrs']['queryType'] ?? 'posts' ) !== $previous;
 
-		if ( $click_action ) {
-			$loop = self::set_click_action(
+		if ( 'create' === $action || $source_changed ) {
+			$loop = self::apply_layout_defaults( $loop, false );
+		} elseif ( isset( $input['layout'] ) && null === $click_settings ) {
+			$loop = self::apply_layout_defaults( $loop, true );
+		} elseif ( null !== $click_settings ) {
+			$loop = self::set_click_settings(
 				$loop,
-				function () use ( $click_action ) {
-					return $click_action;
+				function () use ( $click_settings ) {
+					return $click_settings;
 				}
 			);
 		}
@@ -620,9 +624,10 @@ class Visual_Portfolio_Loop_Gallery {
 				return new WP_Error(
 					'vpf_requires_pro',
 					sprintf(
-						// translators: %1$s - source label, %2$s - URL.
-						__( 'The %1$s source requires Visual Portfolio Pro: %2$s', 'visual-portfolio' ),
+						// translators: %1$s: Source label, %2$s: Pro plugin name, %3$s: URL.
+						__( 'The %1$s source requires %2$s: %3$s', 'visual-portfolio' ),
 						$sources[ $type ]['label'],
+						visual_portfolio()->get_pro_plugin_name(),
 						self::get_pro_url()
 					)
 				);
@@ -715,14 +720,15 @@ class Visual_Portfolio_Loop_Gallery {
 	 * action stays the layout's, as it does when the source changes in the
 	 * editor.
 	 *
-	 * @param array $loop - loop block.
-	 *
+	 * @param array $loop        - loop block.
+	 * @param bool  $keep_paging - whether the gallery keeps its pagination and page size.
 	 * @return array
 	 */
-	private static function apply_layout_defaults( $loop ) {
+	private static function apply_layout_defaults( $loop, $keep_paging ) {
 		$synced = (bool) self::get_saved_layout_id( $loop );
+		$images = 'images' === ( $loop['attrs']['queryType'] ?? 'posts' );
 
-		if ( 'images' === ( $loop['attrs']['queryType'] ?? 'posts' ) ) {
+		if ( $images && ! $keep_paging ) {
 			$inner = array_values(
 				array_filter(
 					$loop['innerBlocks'],
@@ -736,29 +742,20 @@ class Visual_Portfolio_Loop_Gallery {
 				$loop = self::set_inner_blocks( $loop, $inner );
 			}
 
-			if ( ! $synced ) {
-				$loop = self::set_click_action(
-					$loop,
-					function () {
-						return 'popup';
-					}
-				);
-			}
-
 			$loop['attrs']['baseQuery']            = $loop['attrs']['baseQuery'] ?? array();
 			$loop['attrs']['baseQuery']['perPage'] = -1;
-
-			return $loop;
 		}
 
 		if ( $synced ) {
 			return $loop;
 		}
 
-		return self::set_click_action(
+		return self::set_click_settings(
 			$loop,
-			function ( $current ) {
-				return 'popup' === $current ? 'url' : $current;
+			function ( $attrs ) use ( $images ) {
+				$action = $attrs['clickAction'] ?? 'none';
+
+				return array( 'clickAction' => $images ? 'popup' : ( 'popup' === $action ? 'url' : $action ) );
 			}
 		);
 	}
@@ -805,10 +802,10 @@ class Visual_Portfolio_Loop_Gallery {
 		if ( isset( $settings['lightbox'] ) ) {
 			$off = 'images' === ( $loop['attrs']['queryType'] ?? 'posts' ) ? 'none' : 'url';
 
-			$loop = self::set_click_action(
+			$loop = self::set_click_settings(
 				$loop,
 				function () use ( $settings, $off ) {
-					return $settings['lightbox'] ? 'popup' : $off;
+					return array( 'clickAction' => $settings['lightbox'] ? 'popup' : $off );
 				}
 			);
 		}
@@ -981,19 +978,19 @@ class Visual_Portfolio_Loop_Gallery {
 	}
 
 	/**
-	 * Set the click action of every item picture of a loop.
+	 * Set click settings of every item picture of a loop.
 	 *
 	 * @param array    $loop - loop block.
-	 * @param callable $get_action - takes the current action, returns the new one.
+	 * @param callable $get_settings - takes the block attributes, returns the settings to set.
 	 *
 	 * @return array
 	 */
-	private static function set_click_action( $loop, $get_action ) {
+	private static function set_click_settings( $loop, $get_settings ) {
 		$loop['innerBlocks'] = self::map_blocks(
 			$loop['innerBlocks'],
-			function ( $block ) use ( $get_action ) {
+			function ( $block ) use ( $get_settings ) {
 				if ( in_array( $block['blockName'], self::CLICKABLE, true ) ) {
-					$block['attrs']['clickAction'] = $get_action( $block['attrs']['clickAction'] ?? 'none' );
+					$block['attrs'] = array_merge( $block['attrs'], $get_settings( $block['attrs'] ) );
 				}
 
 				return $block;
@@ -1004,47 +1001,90 @@ class Visual_Portfolio_Loop_Gallery {
 	}
 
 	/**
-	 * The click action of the first item picture of a tree.
+	 * Collect pagination belonging to this gallery in block order.
 	 *
-	 * @param array $blocks - blocks.
-	 *
-	 * @return string|null
+	 * @param array $blocks - inner blocks of a loop or wrapper.
+	 * @return array
 	 */
-	private static function get_click_action( $blocks ) {
+	private static function get_pagination( $blocks ) {
+		$pagination = array();
+
 		foreach ( $blocks as $block ) {
-			if ( in_array( $block['blockName'], self::CLICKABLE, true ) ) {
-				return $block['attrs']['clickAction'] ?? 'none';
-			}
-
-			$found = empty( $block['innerBlocks'] ) ? null : self::get_click_action( $block['innerBlocks'] );
-
-			if ( $found ) {
-				return $found;
+			if ( self::PAGINATION === $block['blockName'] ) {
+				$pagination[] = $block;
+			} elseif ( self::LOOP !== $block['blockName'] ) {
+				$pagination = array_merge( $pagination, self::get_pagination( $block['innerBlocks'] ) );
 			}
 		}
 
-		return null;
+		return $pagination;
 	}
 
 	/**
-	 * Whether the pictures of a loop open in the lightbox.
+	 * Remove this gallery's pagination from a layout, preserving its wrapper markup.
 	 *
-	 * @param array $blocks - inner blocks.
-	 *
-	 * @return bool
+	 * @param array $block - parsed loop or wrapper.
+	 * @return array
 	 */
-	private static function has_lightbox( $blocks ) {
-		foreach ( $blocks as $block ) {
-			if ( in_array( $block['blockName'], self::CLICKABLE, true ) && 'popup' === ( $block['attrs']['clickAction'] ?? 'none' ) ) {
-				return true;
+	private static function without_pagination( $block ) {
+		$children = array();
+		$content  = array();
+		$index    = 0;
+
+		foreach ( $block['innerContent'] as $chunk ) {
+			if ( null === $chunk ) {
+				$child = $block['innerBlocks'][ $index++ ];
+
+				if ( self::PAGINATION === $child['blockName'] ) {
+					continue;
+				}
+
+				$children[] = self::LOOP === $child['blockName'] ? $child : self::without_pagination( $child );
 			}
 
-			if ( ! empty( $block['innerBlocks'] ) && self::has_lightbox( $block['innerBlocks'] ) ) {
-				return true;
-			}
+			$content[] = $chunk;
 		}
 
-		return false;
+		$block['innerBlocks']  = $children;
+		$block['innerContent'] = $content;
+
+		return $block;
+	}
+
+	/**
+	 * The click settings of the first picture that opens the lightbox, or the first picture.
+	 *
+	 * @param array $blocks - blocks.
+	 * @return array|null
+	 */
+	private static function get_click_settings( $blocks ) {
+		$first = null;
+
+		foreach ( $blocks as $block ) {
+			if ( in_array( $block['blockName'], self::CLICKABLE, true ) ) {
+				$settings = array(
+					'clickAction' => $block['attrs']['clickAction'] ?? 'none',
+					'linkTarget'  => $block['attrs']['linkTarget'] ?? '_self',
+					'rel'         => $block['attrs']['rel'] ?? '',
+				);
+
+				if ( 'popup' === $settings['clickAction'] ) {
+					return $settings;
+				}
+
+				$first = $first ?? $settings;
+			}
+
+			$nested = self::get_click_settings( $block['innerBlocks'] );
+
+			if ( 'popup' === ( $nested['clickAction'] ?? null ) ) {
+				return $nested;
+			}
+
+			$first = $first ?? $nested;
+		}
+
+		return $first;
 	}
 
 	/**

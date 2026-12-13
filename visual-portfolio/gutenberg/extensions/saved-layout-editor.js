@@ -238,9 +238,13 @@ function SavedLayoutPanels({ postId, isSaving, locked }) {
 					</Button>
 				</div>
 				<p className="vpf-saved-layout-panel__help">
-					{__(
-						'Or add the Saved Layout block to a page, or sync a Gallery Loop with it from the block’s menu.',
-						'visual-portfolio'
+					{sprintf(
+						// translators: %s: Plugin name.
+						__(
+							'Insert %s Saved Layout (Legacy) on a page or sync a Gallery Loop with this layout from the block menu.',
+							'visual-portfolio'
+						),
+						window.VPGutenbergVariables.plugin_name
 					)}
 				</p>
 			</PluginDocumentSettingPanel>

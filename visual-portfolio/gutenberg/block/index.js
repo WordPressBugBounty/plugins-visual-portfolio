@@ -11,10 +11,11 @@ import transforms from './transforms';
 import variations from './variations';
 
 const { name, usesContext } = metadata;
+const { loop_blocks: loopBlocks } = window.VPGutenbergVariables;
 
 const settings = {
 	icon: {
-		foreground: '#2540CC',
+		foreground: '#757575',
 		src: <BlockIcon width="20" height="20" />,
 	},
 	example: {
@@ -22,7 +23,8 @@ const settings = {
 			preview_image_example: 'true',
 		},
 	},
-	variations,
+	// Where the Gallery Loop exists, its own entries offer these layouts.
+	variations: loopBlocks ? [] : variations,
 	edit,
 	save,
 	transforms,

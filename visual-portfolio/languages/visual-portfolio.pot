@@ -2,29 +2,29 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Visual Portfolio 3.12.2\n"
+"Project-Id-Version: Visual Portfolio 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/nk-crew/visual-portfolio/issues\n"
 "Last-Translator: Visual Portfolio\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22T21:19:24+00:00\n"
+"POT-Creation-Date: 2026-12-13T02:28:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: visual-portfolio\n"
 
 #. Plugin Name of the plugin
 #: class-visual-portfolio.php:3
-#: class-visual-portfolio.php:266
+#: class-visual-portfolio.php:302
 #: classes/class-abilities.php:40
 msgid "Visual Portfolio"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: class-visual-portfolio.php:6
 #: class-visual-portfolio.php:8
+#: class-visual-portfolio.php:10
 msgid "https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline"
 msgstr ""
 
@@ -34,8 +34,16 @@ msgid "Gallery and portfolio plugin with gallery blocks and layouts for the edit
 msgstr ""
 
 #. Author of the plugin
-#: class-visual-portfolio.php:7
+#: class-visual-portfolio.php:9
 msgid "Visual Portfolio Team"
+msgstr ""
+
+#: class-visual-portfolio.php:99
+msgid "Visual Portfolio was deactivated because it requires PHP 8.3 or later."
+msgstr ""
+
+#: class-visual-portfolio.php:203
+msgid "Visual Portfolio Pro"
 msgstr ""
 
 #: classes/3rd/plugins/class-elementor-widget.php:173
@@ -43,7 +51,7 @@ msgid "-- Select Layout --"
 msgstr ""
 
 #: classes/3rd/plugins/class-elementor-widget.php:182
-#: classes/class-admin.php:2408
+#: classes/class-admin.php:2460
 #: classes/class-settings.php:222
 msgid "General"
 msgstr ""
@@ -51,7 +59,6 @@ msgstr ""
 #: classes/3rd/plugins/class-elementor-widget.php:190
 #: assets/admin/pages/saved-layouts/library.js:164
 #: gutenberg/extensions/saved-layout-sync/panel.js:169
-#: gutenberg/layouts-editor/block/index.js:188
 msgid "Saved Layout"
 msgstr ""
 
@@ -241,10 +248,9 @@ msgid "Unknown taxonomy `%1$s`. Taxonomies of this site: %2$s."
 msgstr ""
 
 #: classes/class-abilities.php:915
-#: gutenberg/utils/item-format-badge/index.php:28
-#: gutenberg/loop-sources/gallery-manager/index.js:244
+#: gutenberg/utils/item-format-badge/index.php:25
 #: gutenberg/loop-sources/posts.js:64
-#: gutenberg/utils/item-format-badge/index.js:67
+#: gutenberg/utils/item-format-badge/index.js:29
 msgid "Gallery"
 msgstr ""
 
@@ -336,362 +342,366 @@ msgstr ""
 msgid "What the gallery shows. See the sources of get-gallery-options for what each type takes. On update, fields left out keep their value."
 msgstr ""
 
-#: classes/class-admin.php:137
+#: classes/class-admin.php:141
 msgid "and"
 msgstr ""
 
-#: classes/class-admin.php:211
+#: classes/class-admin.php:184
+msgid "Gallery Loop blocks require WordPress 7.1 or later."
+msgstr ""
+
+#: classes/class-admin.php:263
 msgid "All projects"
 msgstr ""
 
-#: classes/class-admin.php:216
-#: classes/class-admin.php:1947
+#: classes/class-admin.php:268
+#: classes/class-admin.php:1999
 #: classes/class-custom-post-type.php:194
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:388
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:391
 msgid "Categories"
 msgstr ""
 
-#: classes/class-admin.php:221
+#: classes/class-admin.php:273
 #: classes/class-custom-post-type.php:217
 msgid "Tags"
 msgstr ""
 
-#: classes/class-admin.php:264
+#: classes/class-admin.php:316
 #: classes/class-custom-post-type.php:140
 msgid "Projects"
 msgstr ""
 
-#: classes/class-admin.php:265
+#: classes/class-admin.php:317
 msgid "The works your galleries show."
 msgstr ""
 
-#: classes/class-admin.php:270
+#: classes/class-admin.php:322
 msgid "Group projects, so a gallery can show or filter by them."
 msgstr ""
 
-#: classes/class-admin.php:275
+#: classes/class-admin.php:327
 msgid "Label projects, so a gallery can show or filter by them."
 msgstr ""
 
-#: classes/class-admin.php:499
-#: classes/class-admin.php:548
-#: classes/class-custom-post-type.php:1160
-#: classes/class-settings.php:415
-#: gutenberg/components/pro-note/index.js:45
+#: classes/class-admin.php:551
+#: classes/class-admin.php:600
+#: classes/class-custom-post-type.php:1168
+#: classes/class-settings.php:416
+#: gutenberg/components/pro-note/index.js:49
 #: gutenberg/components/pro-teaser/index.js:60
 msgid "Go Pro"
 msgstr ""
 
-#: classes/class-admin.php:590
+#: classes/class-admin.php:642
 #: assets/admin/pages/saved-layouts/fields.js:18
 #: gutenberg/blocks/item-template/variations.js:57
 #: gutenberg/components/tiles-selector/index.js:94
 msgid "Tiles"
 msgstr ""
 
-#: classes/class-admin.php:606
+#: classes/class-admin.php:658
 msgid "Tiles Preview"
 msgstr ""
 
-#: classes/class-admin.php:714
+#: classes/class-admin.php:766
 #: assets/admin/pages/saved-layouts/fields.js:16
 #: gutenberg/blocks/item-template/variations.js:32
 msgid "Masonry"
 msgstr ""
 
-#: classes/class-admin.php:719
-#: classes/class-admin.php:756
-#: gutenberg/blocks/item-template/edit.js:1048
-#: gutenberg/blocks/item-template/edit.js:1162
-#: gutenberg/blocks/item-template/edit.js:1173
+#: classes/class-admin.php:771
+#: classes/class-admin.php:808
+#: gutenberg/blocks/item-template/edit.js:1068
+#: gutenberg/blocks/item-template/edit.js:1182
+#: gutenberg/blocks/item-template/edit.js:1193
 msgid "Columns"
 msgstr ""
 
-#: classes/class-admin.php:728
-#: classes/class-admin.php:765
+#: classes/class-admin.php:780
+#: classes/class-admin.php:817
 msgid "Media Aspect Ratio"
 msgstr ""
 
-#: classes/class-admin.php:741
+#: classes/class-admin.php:793
 msgid "Horizontal Order"
 msgstr ""
 
-#: classes/class-admin.php:742
+#: classes/class-admin.php:794
 msgid "It arranges items to (mostly) maintain horizontal left-to-right order. You must experiment with this option with your gallery, as it may not work as expected in some cases."
 msgstr ""
 
-#: classes/class-admin.php:751
+#: classes/class-admin.php:803
 #: assets/admin/pages/saved-layouts/fields.js:15
 #: gutenberg/blocks/item-template/variations.js:23
 msgid "Grid"
 msgstr ""
 
-#: classes/class-admin.php:781
+#: classes/class-admin.php:833
 #: assets/admin/pages/saved-layouts/fields.js:17
-#: gutenberg/blocks/item-template/edit.js:1268
+#: gutenberg/blocks/item-template/edit.js:1288
 #: gutenberg/blocks/item-template/variations.js:82
 msgid "Justified"
 msgstr ""
 
-#: classes/class-admin.php:786
+#: classes/class-admin.php:838
 msgid "Row Height"
 msgstr ""
 
-#: classes/class-admin.php:796
+#: classes/class-admin.php:848
 msgid "Row Height Tolerance"
 msgstr ""
 
-#: classes/class-admin.php:807
+#: classes/class-admin.php:859
 msgid "Max Rows Count"
 msgstr ""
 
-#: classes/class-admin.php:808
+#: classes/class-admin.php:860
 msgid "Limit the number of rows to display. 0 means - unlimited."
 msgstr ""
 
-#: classes/class-admin.php:818
+#: classes/class-admin.php:870
 msgid "Last Row Align"
 msgstr ""
 
-#: classes/class-admin.php:823
-#: gutenberg/blocks/item-template/edit.js:99
+#: classes/class-admin.php:875
+#: gutenberg/blocks/item-template/edit.js:100
 #: gutenberg/components/focal-point-control/index.js:93
 msgid "Left"
 msgstr ""
 
-#: classes/class-admin.php:824
-#: gutenberg/blocks/item-template/edit.js:100
-#: gutenberg/blocks/item-template/edit.js:115
+#: classes/class-admin.php:876
+#: gutenberg/blocks/item-template/edit.js:101
+#: gutenberg/blocks/item-template/edit.js:116
 msgid "Center"
 msgstr ""
 
-#: classes/class-admin.php:825
-#: gutenberg/blocks/item-template/edit.js:101
+#: classes/class-admin.php:877
+#: gutenberg/blocks/item-template/edit.js:102
 msgid "Right"
 msgstr ""
 
-#: classes/class-admin.php:826
-#: classes/class-admin.php:2213
-#: classes/class-admin.php:2727
-#: classes/class-admin.php:2841
+#: classes/class-admin.php:878
+#: classes/class-admin.php:2265
+#: classes/class-admin.php:2779
+#: classes/class-admin.php:2893
 #: classes/class-deprecated.php:228
-#: gutenberg/blocks/item-template/edit.js:103
+#: gutenberg/blocks/item-template/edit.js:104
 msgid "Hide"
 msgstr ""
 
-#: classes/class-admin.php:834
+#: classes/class-admin.php:886
 #: assets/admin/pages/saved-layouts/fields.js:20
 msgid "Slider"
 msgstr ""
 
-#: classes/class-admin.php:839
+#: classes/class-admin.php:891
 #: gutenberg/blocks/item-cover/edit.js:423
 #: gutenberg/blocks/item-cover/edit.js:432
-#: gutenberg/blocks/item-template/edit.js:1422
-#: gutenberg/blocks/item-template/edit.js:1426
+#: gutenberg/blocks/item-template/edit.js:1442
+#: gutenberg/blocks/item-template/edit.js:1446
 msgid "Effect"
 msgstr ""
 
-#: classes/class-admin.php:846
+#: classes/class-admin.php:898
 msgid "Slide"
 msgstr ""
 
-#: classes/class-admin.php:851
+#: classes/class-admin.php:903
 #: gutenberg/blocks/item-template/effects.js:19
 msgid "Coverflow"
 msgstr ""
 
-#: classes/class-admin.php:856
-#: classes/class-admin.php:1271
+#: classes/class-admin.php:908
+#: classes/class-admin.php:1323
 #: gutenberg/blocks/item-cover/effects.js:14
 #: gutenberg/blocks/item-template/effects.js:29
 msgid "Fade"
 msgstr ""
 
-#: classes/class-admin.php:863
+#: classes/class-admin.php:915
 msgid "Speed (in Seconds)"
 msgstr ""
 
-#: classes/class-admin.php:873
+#: classes/class-admin.php:925
 msgid "Autoplay (in Seconds)"
 msgstr ""
 
-#: classes/class-admin.php:883
+#: classes/class-admin.php:935
 msgid "Pause on Mouse Over"
 msgstr ""
 
-#: classes/class-admin.php:897
+#: classes/class-admin.php:949
 msgid "Items Height"
 msgstr ""
 
-#: classes/class-admin.php:902
-#: classes/class-admin.php:960
-#: classes/class-admin.php:1093
-#: classes/class-admin.php:1146
-#: gutenberg/blocks/item-template/edit.js:1185
+#: classes/class-admin.php:954
+#: classes/class-admin.php:1012
+#: classes/class-admin.php:1145
+#: classes/class-admin.php:1198
+#: gutenberg/blocks/item-template/edit.js:1205
 #: gutenberg/components/aspect-ratio/index.js:8
 #: gutenberg/utils/dimensions-tools/index.js:195
 #: gutenberg/utils/dimensions-tools/index.js:215
 msgid "Auto"
 msgstr ""
 
-#: classes/class-admin.php:903
-#: classes/class-admin.php:1094
+#: classes/class-admin.php:955
+#: classes/class-admin.php:1146
 msgid "Static (px)"
 msgstr ""
 
-#: classes/class-admin.php:904
-#: classes/class-admin.php:1095
+#: classes/class-admin.php:956
+#: classes/class-admin.php:1147
 msgid "Dynamic (%)"
 msgstr ""
 
-#: classes/class-admin.php:939
+#: classes/class-admin.php:991
 msgid "Items Minimal Height"
 msgstr ""
 
-#: classes/class-admin.php:940
+#: classes/class-admin.php:992
 msgid "300px, 80vh"
 msgstr ""
 
-#: classes/class-admin.php:941
+#: classes/class-admin.php:993
 msgid "Values with `vh` units will not be visible in preview."
 msgstr ""
 
-#: classes/class-admin.php:955
+#: classes/class-admin.php:1007
 msgid "Slides Per View"
 msgstr ""
 
-#: classes/class-admin.php:961
-#: classes/class-admin.php:1147
-#: classes/class-admin.php:2044
-#: classes/class-admin.php:2062
-#: gutenberg/blocks/item-template/edit.js:149
+#: classes/class-admin.php:1013
+#: classes/class-admin.php:1199
+#: classes/class-admin.php:2096
+#: classes/class-admin.php:2114
+#: gutenberg/blocks/item-template/edit.js:150
 #: gutenberg/components/aspect-ratio/index.js:13
 #: gutenberg/loop-sources/images.js:18
 msgid "Custom"
 msgstr ""
 
-#: classes/class-admin.php:993
+#: classes/class-admin.php:1045
 msgid "Centered Slides"
 msgstr ""
 
-#: classes/class-admin.php:1007
-#: classes/class-settings.php:715
+#: classes/class-admin.php:1059
+#: classes/class-settings.php:717
 msgid "Loop"
 msgstr ""
 
-#: classes/class-admin.php:1014
+#: classes/class-admin.php:1066
 msgid "Free Scroll"
 msgstr ""
 
-#: classes/class-admin.php:1022
+#: classes/class-admin.php:1074
 msgid "Free Scroll Sticky"
 msgstr ""
 
-#: classes/class-admin.php:1035
-#: classes/class-admin.php:3832
-#: classes/class-settings.php:756
+#: classes/class-admin.php:1087
+#: classes/class-admin.php:3884
+#: classes/class-settings.php:758
 msgid "Display Arrows"
 msgstr ""
 
-#: classes/class-admin.php:1041
+#: classes/class-admin.php:1093
 msgid "Display Bullets"
 msgstr ""
 
-#: classes/class-admin.php:1048
+#: classes/class-admin.php:1100
 msgid "Dynamic Bullets"
 msgstr ""
 
-#: classes/class-admin.php:1061
+#: classes/class-admin.php:1113
 msgid "Mousewheel Control"
 msgstr ""
 
-#: classes/class-admin.php:1067
-#: classes/class-settings.php:801
+#: classes/class-admin.php:1119
+#: classes/class-settings.php:803
 msgid "Display Thumbnails"
 msgstr ""
 
-#: classes/class-admin.php:1074
+#: classes/class-admin.php:1126
 msgid "Thumbnails Gap"
 msgstr ""
 
-#: classes/class-admin.php:1088
+#: classes/class-admin.php:1140
 msgid "Thumbnails Height"
 msgstr ""
 
-#: classes/class-admin.php:1141
+#: classes/class-admin.php:1193
 msgid "Thumbnails Per View"
 msgstr ""
 
-#: classes/class-admin.php:1192
-#: classes/class-admin.php:3337
-#: classes/class-admin.php:3467
-#: classes/class-admin.php:3593
+#: classes/class-admin.php:1244
+#: classes/class-admin.php:3389
+#: classes/class-admin.php:3519
+#: classes/class-admin.php:3645
 msgid "Classic"
 msgstr ""
 
-#: classes/class-admin.php:1335
+#: classes/class-admin.php:1387
 #: gutenberg/blocks/item-cover/effects.js:15
 msgid "Fly"
 msgstr ""
 
-#: classes/class-admin.php:1399
+#: classes/class-admin.php:1451
 #: gutenberg/blocks/item-cover/effects.js:16
 msgid "Emerge"
 msgstr ""
 
-#: classes/class-admin.php:1491
-#: gutenberg/blocks/loop/edit.js:667
+#: classes/class-admin.php:1543
+#: gutenberg/blocks/loop/edit.js:834
 msgid "Content Source"
 msgstr ""
 
-#: classes/class-admin.php:1495
+#: classes/class-admin.php:1547
 msgid "Posts Settings"
 msgstr ""
 
-#: classes/class-admin.php:1500
+#: classes/class-admin.php:1552
 #: gutenberg/components/gallery-control/index.js:911
 msgid "Media Settings"
 msgstr ""
 
-#: classes/class-admin.php:1505
+#: classes/class-admin.php:1557
 msgid "Taxonomies Settings"
 msgstr ""
 
-#: classes/class-admin.php:1510
+#: classes/class-admin.php:1562
 msgid "Social Stream Settings"
 msgstr ""
 
-#: classes/class-admin.php:1515
+#: classes/class-admin.php:1567
 msgid "General Settings"
 msgstr ""
 
-#: classes/class-admin.php:1520
+#: classes/class-admin.php:1572
 #: assets/admin/pages/saved-layouts/fields.js:179
 msgid "Layout"
 msgstr ""
 
-#: classes/class-admin.php:1525
+#: classes/class-admin.php:1577
 msgid "Skin"
 msgstr ""
 
-#: classes/class-admin.php:1530
+#: classes/class-admin.php:1582
 msgid "Click Action"
 msgstr ""
 
-#: classes/class-admin.php:1535
+#: classes/class-admin.php:1587
 #: gutenberg/blocks/item-image/edit.js:516
-#: gutenberg/blocks/loop/edit.js:698
+#: gutenberg/blocks/loop/edit.js:866
 msgid "Protection"
 msgstr ""
 
-#: classes/class-admin.php:1540
-#: classes/class-settings.php:913
+#: classes/class-admin.php:1592
+#: classes/class-settings.php:915
 #: gutenberg/components/controls-render/index.js:584
 msgid "Custom CSS"
 msgstr ""
 
-#: classes/class-admin.php:1583
+#: classes/class-admin.php:1635
 #: classes/class-custom-post-type.php:873
 #: classes/class-loop-gallery.php:66
 #: assets/admin/pages/saved-layouts/fields.js:8
@@ -699,17 +709,18 @@ msgstr ""
 msgid "Posts"
 msgstr ""
 
-#: classes/class-admin.php:1589
+#: classes/class-admin.php:1641
 #: classes/class-custom-post-type.php:874
+#: assets/admin/pages/saved-layouts/fields.js:9
 #: gutenberg/components/gallery-control/index.js:248
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:306
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:310
 #: gutenberg/loop-sources/images.js:199
 msgid "Media"
 msgstr ""
 
-#: classes/class-admin.php:1595
-#: classes/class-admin.php:1715
-#: classes/class-admin.php:2148
+#: classes/class-admin.php:1647
+#: classes/class-admin.php:1767
+#: classes/class-admin.php:2200
 #: classes/class-loop-gallery.php:76
 #: assets/admin/pages/saved-layouts/fields.js:11
 #: gutenberg/loop-sources/posts.js:495
@@ -718,15 +729,15 @@ msgstr ""
 msgid "Taxonomies"
 msgstr ""
 
-#: classes/class-admin.php:1601
+#: classes/class-admin.php:1653
 #: classes/class-custom-post-type.php:875
 #: classes/class-loop-gallery.php:82
 #: gutenberg/loop-sources/pro-sources.js:35
 msgid "Social"
 msgstr ""
 
-#: classes/class-admin.php:1632
-#: classes/class-admin.php:4015
+#: classes/class-admin.php:1684
+#: classes/class-admin.php:4067
 #: gutenberg/loop-sources/posts.js:354
 #: gutenberg/loop-sources/posts.js:450
 #: gutenberg/loop-sources/posts.js:458
@@ -734,274 +745,274 @@ msgid "Custom Query"
 msgstr ""
 
 #. translators: %1$s - escaped url.
-#: classes/class-admin.php:1634
+#: classes/class-admin.php:1686
 #, php-format
 msgid "Build custom query according to WordPress Codex. See example here <a href=\"%1$s\">%1$s</a>."
 msgstr ""
 
-#: classes/class-admin.php:1651
+#: classes/class-admin.php:1703
 #: gutenberg/loop-sources/posts.js:383
 #: gutenberg/loop-sources/posts.js:395
 msgid "Post Types"
 msgstr ""
 
-#: classes/class-admin.php:1668
+#: classes/class-admin.php:1720
 #: gutenberg/loop-sources/posts.js:428
 #: gutenberg/loop-sources/posts.js:434
 msgid "Specific Posts"
 msgstr ""
 
-#: classes/class-admin.php:1686
+#: classes/class-admin.php:1738
 #: gutenberg/loop-sources/posts.js:473
 #: gutenberg/loop-sources/posts.js:481
 msgid "Excluded Posts"
 msgstr ""
 
-#: classes/class-admin.php:1745
+#: classes/class-admin.php:1797
 #: gutenberg/loop-sources/posts.js:550
 #: gutenberg/loop-sources/posts.js:567
 msgid "Taxonomies Relation"
 msgstr ""
 
-#: classes/class-admin.php:1750
+#: classes/class-admin.php:1802
 msgid "OR"
 msgstr ""
 
-#: classes/class-admin.php:1751
+#: classes/class-admin.php:1803
 msgid "AND"
 msgstr ""
 
-#: classes/class-admin.php:1776
-#: classes/class-admin.php:2074
+#: classes/class-admin.php:1828
+#: classes/class-admin.php:2126
 msgid "Order by"
 msgstr ""
 
-#: classes/class-admin.php:1781
+#: classes/class-admin.php:1833
 #: templates/items-list/item-parts/meta-date.php:44
 #: gutenberg/loop-sources/posts.js:29
 #: gutenberg/loop-sources/posts.js:81
 msgid "Date"
 msgstr ""
 
-#: classes/class-admin.php:1782
-#: classes/class-admin.php:1926
+#: classes/class-admin.php:1834
+#: classes/class-admin.php:1978
 #: assets/admin/pages/saved-layouts/fields.js:142
 #: gutenberg/blocks/loop/lightbox-panel.js:78
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:363
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:366
 #: gutenberg/loop-sources/posts.js:82
 msgid "Title"
 msgstr ""
 
-#: classes/class-admin.php:1783
+#: classes/class-admin.php:1835
 #: gutenberg/loop-sources/posts.js:83
 msgid "ID"
 msgstr ""
 
-#: classes/class-admin.php:1784
+#: classes/class-admin.php:1836
 #: gutenberg/loop-sources/posts.js:84
 msgid "Comments Count"
 msgstr ""
 
-#: classes/class-admin.php:1785
+#: classes/class-admin.php:1837
 #: assets/admin/pages/saved-layouts/fields.js:218
 #: gutenberg/loop-sources/posts.js:85
 msgid "Modified"
 msgstr ""
 
-#: classes/class-admin.php:1786
+#: classes/class-admin.php:1838
 #: gutenberg/loop-sources/posts.js:86
 msgid "Menu Order"
 msgstr ""
 
-#: classes/class-admin.php:1787
-#: classes/class-admin.php:4010
+#: classes/class-admin.php:1839
+#: classes/class-admin.php:4062
 #: gutenberg/loop-sources/posts.js:87
 #: gutenberg/loop-sources/posts.js:350
 msgid "Manual Selection"
 msgstr ""
 
-#: classes/class-admin.php:1788
-#: classes/class-admin.php:2087
+#: classes/class-admin.php:1840
+#: classes/class-admin.php:2139
 #: gutenberg/loop-sources/images.js:40
 #: gutenberg/loop-sources/posts.js:88
 msgid "Random"
 msgstr ""
 
 #. translators: %2$s - link text.
-#: classes/class-admin.php:1810
+#: classes/class-admin.php:1862
 #, php-format
 msgid "Menu Order is typically used in combination with one of these plugins: <a href=\"%1$s\" target=\"_blank\">%2$s</a>"
 msgstr ""
 
-#: classes/class-admin.php:1836
-#: classes/class-admin.php:2095
+#: classes/class-admin.php:1888
+#: classes/class-admin.php:2147
 #: gutenberg/loop-sources/images.js:186
 #: gutenberg/loop-sources/posts.js:626
 msgid "Order Direction"
 msgstr ""
 
-#: classes/class-admin.php:1841
-#: classes/class-admin.php:2100
+#: classes/class-admin.php:1893
+#: classes/class-admin.php:2152
 msgid "ASC"
 msgstr ""
 
-#: classes/class-admin.php:1842
-#: classes/class-admin.php:2101
+#: classes/class-admin.php:1894
+#: classes/class-admin.php:2153
 msgid "DESC"
 msgstr ""
 
-#: classes/class-admin.php:1862
+#: classes/class-admin.php:1914
 msgid "Avoid Duplicates"
 msgstr ""
 
-#: classes/class-admin.php:1863
+#: classes/class-admin.php:1915
 msgid "Enable to avoid duplicate posts from showing up. This only affects the frontend"
 msgstr ""
 
-#: classes/class-admin.php:1873
+#: classes/class-admin.php:1925
 msgid "Offset"
 msgstr ""
 
-#: classes/class-admin.php:1874
+#: classes/class-admin.php:1926
 msgid "Use this setting to skip over posts (e.g. `2` to skip over 2 posts)"
 msgstr ""
 
-#: classes/class-admin.php:1903
+#: classes/class-admin.php:1955
 msgid "Filter by specific author"
 msgstr ""
 
-#: classes/class-admin.php:1904
+#: classes/class-admin.php:1956
 msgid "Filter by publish date range"
 msgstr ""
 
-#: classes/class-admin.php:1905
+#: classes/class-admin.php:1957
 msgid "Exclude posts without thumbnail"
 msgstr ""
 
-#: classes/class-admin.php:1906
+#: classes/class-admin.php:1958
 msgid "Exclude sticky posts"
 msgstr ""
 
-#: classes/class-admin.php:1932
+#: classes/class-admin.php:1984
 msgid "Alt"
 msgstr ""
 
-#: classes/class-admin.php:1933
+#: classes/class-admin.php:1985
 msgid "Edit alt text for this gallery item only."
 msgstr ""
 
-#: classes/class-admin.php:1939
+#: classes/class-admin.php:1991
 #: gutenberg/blocks/loop/lightbox-panel.js:86
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:381
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:384
 msgid "Description"
 msgstr ""
 
-#: classes/class-admin.php:1955
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:402
+#: classes/class-admin.php:2007
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:405
 msgid "Format"
 msgstr ""
 
-#: classes/class-admin.php:1958
+#: classes/class-admin.php:2010
 #: gutenberg/loop-sources/posts.js:68
 #: gutenberg/utils/loop-image-formats/index.js:5
 msgid "Standard"
 msgstr ""
 
-#: classes/class-admin.php:1959
+#: classes/class-admin.php:2011
 #: classes/class-custom-post-meta.php:149
-#: gutenberg/utils/item-format-badge/index.php:26
+#: gutenberg/utils/item-format-badge/index.php:23
 #: gutenberg/custom-post-meta/video.js:108
 #: gutenberg/loop-sources/posts.js:70
-#: gutenberg/utils/item-format-badge/index.js:25
+#: gutenberg/utils/item-format-badge/index.js:26
 #: gutenberg/utils/loop-image-formats/index.js:6
 msgid "Video"
 msgstr ""
 
-#: classes/class-admin.php:1966
-#: classes/class-admin.php:3076
-#: gutenberg/loop-sources/gallery-manager/insert-from-url.js:60
+#: classes/class-admin.php:2018
+#: classes/class-admin.php:3128
+#: gutenberg/loop-sources/add-images/url-popover.js:38
 msgid "URL"
 msgstr ""
 
-#: classes/class-admin.php:1967
+#: classes/class-admin.php:2019
 msgid "By default used full media url, you can use custom one"
 msgstr ""
 
-#: classes/class-admin.php:1968
-#: classes/class-admin.php:1974
+#: classes/class-admin.php:2020
+#: classes/class-admin.php:2026
 msgid "https://..."
 msgstr ""
 
-#: classes/class-admin.php:1973
+#: classes/class-admin.php:2025
 #: gutenberg/custom-post-meta/video.js:155
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:411
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:414
 msgid "Video URL"
 msgstr ""
 
-#: classes/class-admin.php:1975
+#: classes/class-admin.php:2027
 msgid "Full list of supported links"
 msgstr ""
 
-#: classes/class-admin.php:1975
+#: classes/class-admin.php:2027
 #: gutenberg/custom-post-meta/video.js:149
 msgid "see here"
 msgstr ""
 
-#: classes/class-admin.php:1986
+#: classes/class-admin.php:2038
 #: templates/items-list/item-parts/meta-author.php:50
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:432
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:435
 msgid "Author"
 msgstr ""
 
-#: classes/class-admin.php:1991
+#: classes/class-admin.php:2043
 msgid "Author Name"
 msgstr ""
 
-#: classes/class-admin.php:1998
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:441
+#: classes/class-admin.php:2050
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:444
 msgid "Author URL"
 msgstr ""
 
-#: classes/class-admin.php:2005
-#: classes/class-admin.php:3086
-#: classes/class-admin.php:3232
+#: classes/class-admin.php:2057
+#: classes/class-admin.php:3138
+#: classes/class-admin.php:3284
 #: assets/admin/js/settings-controls.js:321
 msgid "Advanced"
 msgstr ""
 
-#: classes/class-admin.php:2011
+#: classes/class-admin.php:2063
 msgid "Image albums"
 msgstr ""
 
-#: classes/class-admin.php:2012
+#: classes/class-admin.php:2064
 msgid "Audio formats"
 msgstr ""
 
-#: classes/class-admin.php:2013
+#: classes/class-admin.php:2065
 msgid "Video thumbnails"
 msgstr ""
 
-#: classes/class-admin.php:2014
+#: classes/class-admin.php:2066
 msgid "Thumbnails for hover state."
 msgstr ""
 
-#: classes/class-admin.php:2015
+#: classes/class-admin.php:2067
 msgid "Custom popup image"
 msgstr ""
 
-#: classes/class-admin.php:2016
+#: classes/class-admin.php:2068
 msgid "Picture ID for deep linking"
 msgstr ""
 
-#: classes/class-admin.php:2038
+#: classes/class-admin.php:2090
 #: gutenberg/loop-sources/images.js:136
 msgid "Items Title Source"
 msgstr ""
 
-#: classes/class-admin.php:2043
-#: classes/class-admin.php:2061
-#: classes/class-admin.php:3161
-#: classes/class-admin.php:3189
+#: classes/class-admin.php:2095
+#: classes/class-admin.php:2113
+#: classes/class-admin.php:3213
+#: classes/class-admin.php:3241
 #: gutenberg/blocks/item-cover/effects.js:13
 #: gutenberg/blocks/item-template/effects.js:17
 #: gutenberg/blocks/loop/lightbox-panel.js:12
@@ -1010,142 +1021,142 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: classes/class-admin.php:2045
-#: classes/class-admin.php:2063
-#: classes/class-admin.php:2082
-#: classes/class-admin.php:3162
-#: classes/class-admin.php:3190
+#: classes/class-admin.php:2097
+#: classes/class-admin.php:2115
+#: classes/class-admin.php:2134
+#: classes/class-admin.php:3214
+#: classes/class-admin.php:3242
 #: gutenberg/blocks/loop/lightbox-panel.js:13
 #: gutenberg/loop-sources/images.js:19
 #: gutenberg/loop-sources/images.js:32
 msgid "Image Title"
 msgstr ""
 
-#: classes/class-admin.php:2046
-#: classes/class-admin.php:2064
-#: classes/class-admin.php:2083
-#: classes/class-admin.php:3163
-#: classes/class-admin.php:3191
+#: classes/class-admin.php:2098
+#: classes/class-admin.php:2116
+#: classes/class-admin.php:2135
+#: classes/class-admin.php:3215
+#: classes/class-admin.php:3243
 #: gutenberg/blocks/loop/lightbox-panel.js:14
 #: gutenberg/loop-sources/images.js:20
 #: gutenberg/loop-sources/images.js:33
 msgid "Image Caption"
 msgstr ""
 
-#: classes/class-admin.php:2047
-#: classes/class-admin.php:2065
-#: classes/class-admin.php:2084
-#: classes/class-admin.php:3164
-#: classes/class-admin.php:3192
+#: classes/class-admin.php:2099
+#: classes/class-admin.php:2117
+#: classes/class-admin.php:2136
+#: classes/class-admin.php:3216
+#: classes/class-admin.php:3244
 #: gutenberg/blocks/loop/lightbox-panel.js:15
 #: gutenberg/loop-sources/images.js:21
 #: gutenberg/loop-sources/images.js:34
 msgid "Image Alt"
 msgstr ""
 
-#: classes/class-admin.php:2048
-#: classes/class-admin.php:2066
-#: classes/class-admin.php:2085
-#: classes/class-admin.php:3165
-#: classes/class-admin.php:3193
+#: classes/class-admin.php:2100
+#: classes/class-admin.php:2118
+#: classes/class-admin.php:2137
+#: classes/class-admin.php:3217
+#: classes/class-admin.php:3245
 #: gutenberg/blocks/loop/lightbox-panel.js:18
 #: gutenberg/loop-sources/images.js:24
 #: gutenberg/loop-sources/images.js:37
 msgid "Image Description"
 msgstr ""
 
-#: classes/class-admin.php:2056
+#: classes/class-admin.php:2108
 #: gutenberg/loop-sources/images.js:147
 msgid "Items Description Source"
 msgstr ""
 
-#: classes/class-admin.php:2079
-#: gutenberg/blocks/item-template/edit.js:1189
+#: classes/class-admin.php:2131
+#: gutenberg/blocks/item-template/edit.js:1209
 #: gutenberg/loop-sources/images.js:29
 msgid "Manual"
 msgstr ""
 
-#: classes/class-admin.php:2080
-#: classes/class-admin.php:3166
-#: classes/class-admin.php:3194
+#: classes/class-admin.php:2132
+#: classes/class-admin.php:3218
+#: classes/class-admin.php:3246
 #: gutenberg/blocks/loop/lightbox-panel.js:20
 #: gutenberg/loop-sources/images.js:30
 msgid "Item Title"
 msgstr ""
 
-#: classes/class-admin.php:2081
-#: classes/class-admin.php:3167
-#: classes/class-admin.php:3195
+#: classes/class-admin.php:2133
+#: classes/class-admin.php:3219
+#: classes/class-admin.php:3247
 #: gutenberg/blocks/loop/lightbox-panel.js:23
 #: gutenberg/loop-sources/images.js:31
 msgid "Item Description"
 msgstr ""
 
-#: classes/class-admin.php:2086
+#: classes/class-admin.php:2138
 #: gutenberg/loop-sources/images.js:39
 msgid "Image Uploaded"
 msgstr ""
 
-#: classes/class-admin.php:2116
+#: classes/class-admin.php:2168
 #: classes/class-settings.php:237
 msgid "Watermarks"
 msgstr ""
 
-#: classes/class-admin.php:2117
+#: classes/class-admin.php:2169
 #: classes/class-settings.php:312
 msgid "Protect your works using watermarks"
 msgstr ""
 
-#: classes/class-admin.php:2120
-#: gutenberg/blocks/loop/edit.js:39
+#: classes/class-admin.php:2172
+#: gutenberg/blocks/loop/edit.js:44
 msgid "Password Protection"
 msgstr ""
 
-#: classes/class-admin.php:2121
-#: gutenberg/blocks/loop/edit.js:40
+#: classes/class-admin.php:2173
+#: gutenberg/blocks/loop/edit.js:45
 msgid "Ask for a password before the gallery is shown."
 msgstr ""
 
-#: classes/class-admin.php:2124
-#: gutenberg/blocks/loop/edit.js:48
+#: classes/class-admin.php:2176
+#: gutenberg/blocks/loop/edit.js:53
 msgid "Age Gate Protection"
 msgstr ""
 
-#: classes/class-admin.php:2125
-#: gutenberg/blocks/loop/edit.js:49
+#: classes/class-admin.php:2177
+#: gutenberg/blocks/loop/edit.js:54
 msgid "Ask for a date of birth before the gallery is shown."
 msgstr ""
 
-#: classes/class-admin.php:2149
+#: classes/class-admin.php:2201
 #: classes/class-loop-gallery.php:77
 #: gutenberg/loop-sources/pro-sources.js:28
 msgid "Display taxonomy archives such as categories, tags, and custom taxonomies."
 msgstr ""
 
-#: classes/class-admin.php:2166
+#: classes/class-admin.php:2218
 #: classes/class-settings.php:242
 #: assets/admin/pages/saved-layouts/fields.js:10
 msgid "Social Feeds"
 msgstr ""
 
-#: classes/class-admin.php:2167
+#: classes/class-admin.php:2219
 msgid "Display social feeds such as Instagram, Youtube, Flickr, X, etc..."
 msgstr ""
 
-#: classes/class-admin.php:2181
+#: classes/class-admin.php:2233
 msgid "Items Per Page"
 msgstr ""
 
-#: classes/class-admin.php:2207
+#: classes/class-admin.php:2259
 msgid "No Items Action"
 msgstr ""
 
-#: classes/class-admin.php:2212
-#: classes/class-admin.php:2221
+#: classes/class-admin.php:2264
+#: classes/class-admin.php:2273
 msgid "Notice"
 msgstr ""
 
-#: classes/class-admin.php:2224
+#: classes/class-admin.php:2276
 #: gutenberg/patterns/gallery-blog-roll.php:29
 #: gutenberg/patterns/gallery-carousel-coverflow.php:25
 #: gutenberg/patterns/gallery-carousel-showcase.php:29
@@ -1160,379 +1171,380 @@ msgstr ""
 #: gutenberg/patterns/gallery-posts-classic.php:27
 #: gutenberg/patterns/gallery-posts-paged.php:26
 #: gutenberg/patterns/gallery-tiles-mosaic.php:24
+#: gutenberg/blocks/loop/variations.js:61
 msgid "No items were found matching your selection."
 msgstr ""
 
-#: classes/class-admin.php:2239
+#: classes/class-admin.php:2291
 msgid "Note: you will see the notice in the preview. Block will be hidden in the site frontend."
 msgstr ""
 
-#: classes/class-admin.php:2256
+#: classes/class-admin.php:2308
 msgid "Stretch"
 msgstr ""
 
-#: classes/class-admin.php:2260
+#: classes/class-admin.php:2312
 msgid "Break the container and display the gallery wide. Helpful for 3rd-party page builders. In the block editor, use the built-in Wide and Fullwidth alignment instead."
 msgstr ""
 
-#: classes/class-admin.php:2328
+#: classes/class-admin.php:2380
 msgid "Gap"
 msgstr ""
 
-#: classes/class-admin.php:2348
+#: classes/class-admin.php:2400
 msgid "Vertical Gap"
 msgstr ""
 
-#: classes/class-admin.php:2349
+#: classes/class-admin.php:2401
 msgid "When empty, used Gap option"
 msgstr ""
 
-#: classes/class-admin.php:2412
+#: classes/class-admin.php:2464
 #: gutenberg/loop-sources/posts.js:65
 msgid "Image"
 msgstr ""
 
-#: classes/class-admin.php:2416
+#: classes/class-admin.php:2468
 #: gutenberg/blocks/item-cover/edit.js:313
 #: gutenberg/blocks/item-image/edit.js:361
 msgid "Overlay"
 msgstr ""
 
-#: classes/class-admin.php:2420
+#: classes/class-admin.php:2472
 msgid "Caption"
 msgstr ""
 
-#: classes/class-admin.php:2553
+#: classes/class-admin.php:2605
 #: gutenberg/components/gallery-control/index.js:258
 msgid "Normal"
 msgstr ""
 
-#: classes/class-admin.php:2557
+#: classes/class-admin.php:2609
 #: gutenberg/components/gallery-control/index.js:262
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:34
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:38
 msgid "Hover"
 msgstr ""
 
-#: classes/class-admin.php:2567
-#: classes/class-admin.php:2596
-#: classes/class-admin.php:2986
+#: classes/class-admin.php:2619
+#: classes/class-admin.php:2648
+#: classes/class-admin.php:3038
 msgid "Border Radius"
 msgstr ""
 
-#: classes/class-admin.php:2585
-#: classes/class-admin.php:2594
-#: classes/class-admin.php:3291
+#: classes/class-admin.php:2637
+#: classes/class-admin.php:2646
+#: classes/class-admin.php:3343
 #: gutenberg/blocks/loop-filter/index.php:309
 #: gutenberg/components/setup-wizard/index.js:213
 #: gutenberg/layouts-editor/block/index.js:97
 msgid "Filter"
 msgstr ""
 
-#: classes/class-admin.php:2586
-#: classes/class-admin.php:2595
+#: classes/class-admin.php:2638
+#: classes/class-admin.php:2647
 msgid "Transform"
 msgstr ""
 
-#: classes/class-admin.php:2609
-#: gutenberg/blocks/loop/edit.js:303
+#: classes/class-admin.php:2661
+#: gutenberg/blocks/loop/edit.js:410
 msgid "Display"
 msgstr ""
 
-#: classes/class-admin.php:2613
+#: classes/class-admin.php:2665
 msgid "Hover State Only"
 msgstr ""
 
-#: classes/class-admin.php:2614
+#: classes/class-admin.php:2666
 msgid "Default State Only"
 msgstr ""
 
-#: classes/class-admin.php:2615
+#: classes/class-admin.php:2667
 #: gutenberg/blocks/item-cover/edit.js:116
 msgid "Always"
 msgstr ""
 
-#: classes/class-admin.php:2624
+#: classes/class-admin.php:2676
 msgid "Text Align"
 msgstr ""
 
-#: classes/class-admin.php:2637
+#: classes/class-admin.php:2689
 msgid "Elements"
 msgstr ""
 
-#: classes/class-admin.php:2641
+#: classes/class-admin.php:2693
 msgid "Colors"
 msgstr ""
 
-#: classes/class-admin.php:2645
-#: classes/class-admin.php:2968
+#: classes/class-admin.php:2697
+#: classes/class-admin.php:3020
 msgid "Typography"
 msgstr ""
 
-#: classes/class-admin.php:2649
+#: classes/class-admin.php:2701
 msgid "Dimensions"
 msgstr ""
 
-#: classes/class-admin.php:2663
+#: classes/class-admin.php:2715
 #: classes/class-deprecated.php:192
 msgid "Display Title"
 msgstr ""
 
-#: classes/class-admin.php:2671
+#: classes/class-admin.php:2723
 msgid "Title Tag"
 msgstr ""
 
-#: classes/class-admin.php:2696
+#: classes/class-admin.php:2748
 #: classes/class-deprecated.php:200
 msgid "Display Categories"
 msgstr ""
 
-#: classes/class-admin.php:2704
+#: classes/class-admin.php:2756
 #: classes/class-deprecated.php:207
 msgid "Categories Count"
 msgstr ""
 
-#: classes/class-admin.php:2722
+#: classes/class-admin.php:2774
 #: classes/class-deprecated.php:223
 msgid "Display Date"
 msgstr ""
 
-#: classes/class-admin.php:2728
-#: classes/class-admin.php:3104
-#: classes/class-archive-mapping.php:691
+#: classes/class-admin.php:2780
+#: classes/class-admin.php:3156
+#: classes/class-archive-mapping.php:695
 #: classes/class-deprecated.php:229
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:33
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:37
 msgid "Default"
 msgstr ""
 
-#: classes/class-admin.php:2729
+#: classes/class-admin.php:2781
 #: classes/class-deprecated.php:230
 msgid "Human Format"
 msgstr ""
 
-#: classes/class-admin.php:2738
+#: classes/class-admin.php:2790
 #: classes/class-deprecated.php:238
 msgid "Date format example: F j, Y"
 msgstr ""
 
-#: classes/class-admin.php:2752
+#: classes/class-admin.php:2804
 #: classes/class-deprecated.php:250
 msgid "Display Author"
 msgstr ""
 
-#: classes/class-admin.php:2762
+#: classes/class-admin.php:2814
 #: classes/class-deprecated.php:258
 msgid "Display Comments Count"
 msgstr ""
 
-#: classes/class-admin.php:2778
+#: classes/class-admin.php:2830
 #: classes/class-deprecated.php:272
 msgid "Display Views Count"
 msgstr ""
 
-#: classes/class-admin.php:2794
+#: classes/class-admin.php:2846
 #: classes/class-deprecated.php:286
 msgid "Display Reading Time"
 msgstr ""
 
-#: classes/class-admin.php:2810
+#: classes/class-admin.php:2862
 #: classes/class-deprecated.php:300
 msgid "Display Excerpt"
 msgstr ""
 
-#: classes/class-admin.php:2818
+#: classes/class-admin.php:2870
 #: classes/class-deprecated.php:307
 msgid "Excerpt Words Count"
 msgstr ""
 
-#: classes/class-admin.php:2836
+#: classes/class-admin.php:2888
 msgid "Display Read More Button"
 msgstr ""
 
-#: classes/class-admin.php:2842
+#: classes/class-admin.php:2894
 msgid "Always Display"
 msgstr ""
 
-#: classes/class-admin.php:2843
+#: classes/class-admin.php:2895
 msgid "Display when used `More tag` in the post"
 msgstr ""
 
-#: classes/class-admin.php:2852
+#: classes/class-admin.php:2904
 msgid "Read More button label"
 msgstr ""
 
-#: classes/class-admin.php:2868
+#: classes/class-admin.php:2920
 #: classes/class-deprecated.php:323
 msgid "Display Icon"
 msgstr ""
 
-#: classes/class-admin.php:2886
+#: classes/class-admin.php:2938
 msgid "Background"
 msgstr ""
 
-#: classes/class-admin.php:2903
+#: classes/class-admin.php:2955
 msgid "Text"
 msgstr ""
 
-#: classes/class-admin.php:2919
+#: classes/class-admin.php:2971
 msgid "Links"
 msgstr ""
 
-#: classes/class-admin.php:2932
+#: classes/class-admin.php:2984
 msgid "Links Hover"
 msgstr ""
 
-#: classes/class-admin.php:2952
+#: classes/class-admin.php:3004
 msgid "Blend Mode"
 msgstr ""
 
-#: classes/class-admin.php:2953
+#: classes/class-admin.php:3005
 msgid "Select blend mode layer effects such as Normal, Multiply, Screen, Overlay, and more"
 msgstr ""
 
-#: classes/class-admin.php:2969
+#: classes/class-admin.php:3021
 msgid "Manage fonts, sizing, and appearance of distinct text components within the Skin"
 msgstr ""
 
-#: classes/class-admin.php:2989
+#: classes/class-admin.php:3041
 msgid "Padding"
 msgstr ""
 
-#: classes/class-admin.php:2992
+#: classes/class-admin.php:3044
 msgid "Margin"
 msgstr ""
 
-#: classes/class-admin.php:2995
+#: classes/class-admin.php:3047
 msgid "Items Gap"
 msgstr ""
 
-#: classes/class-admin.php:3071
-#: classes/class-settings.php:576
+#: classes/class-admin.php:3123
+#: classes/class-settings.php:577
 msgid "Disabled"
 msgstr ""
 
-#: classes/class-admin.php:3081
+#: classes/class-admin.php:3133
 msgid "Popup"
 msgstr ""
 
-#: classes/class-admin.php:3098
+#: classes/class-admin.php:3150
 msgid "Target"
 msgstr ""
 
-#: classes/class-admin.php:3105
+#: classes/class-admin.php:3157
 msgid "New Tab (_blank)"
 msgstr ""
 
-#: classes/class-admin.php:3106
+#: classes/class-admin.php:3158
 msgid "Top Frame (_top)"
 msgstr ""
 
-#: classes/class-admin.php:3120
+#: classes/class-admin.php:3172
 msgid "Rel"
 msgstr ""
 
-#: classes/class-admin.php:3139
+#: classes/class-admin.php:3191
 msgid "Link URL click priority"
 msgstr ""
 
-#: classes/class-admin.php:3155
+#: classes/class-admin.php:3207
 msgid "Title Source"
 msgstr ""
 
-#: classes/class-admin.php:3168
-#: classes/class-admin.php:3196
+#: classes/class-admin.php:3220
+#: classes/class-admin.php:3248
 #: gutenberg/blocks/loop/lightbox-panel.js:25
 msgid "Item Excerpt"
 msgstr ""
 
-#: classes/class-admin.php:3169
-#: classes/class-admin.php:3197
+#: classes/class-admin.php:3221
+#: classes/class-admin.php:3249
 #: gutenberg/blocks/loop/lightbox-panel.js:26
 msgid "Item Author"
 msgstr ""
 
-#: classes/class-admin.php:3183
+#: classes/class-admin.php:3235
 msgid "Description Source"
 msgstr ""
 
-#: classes/class-admin.php:3213
+#: classes/class-admin.php:3265
 msgid "Manage media object priority"
 msgstr ""
 
-#: classes/class-admin.php:3214
+#: classes/class-admin.php:3266
 msgid "Quick View for posts and pages"
 msgstr ""
 
-#: classes/class-admin.php:3215
+#: classes/class-admin.php:3267
 msgid "Popup media item deep linking"
 msgstr ""
 
-#: classes/class-admin.php:3233
+#: classes/class-admin.php:3285
 msgid "Deeply customize actions of clicks on different types of items and links."
 msgstr ""
 
-#: classes/class-admin.php:3255
-#: gutenberg/blocks/item-template/edit.js:110
+#: classes/class-admin.php:3307
+#: gutenberg/blocks/item-template/edit.js:111
 msgid "Start"
 msgstr ""
 
-#: classes/class-admin.php:3264
+#: classes/class-admin.php:3316
 msgid "Middle"
 msgstr ""
 
-#: classes/class-admin.php:3267
+#: classes/class-admin.php:3319
 msgid "End"
 msgstr ""
 
-#: classes/class-admin.php:3297
+#: classes/class-admin.php:3349
 #: gutenberg/blocks/loop-sort/index.php:178
 #: gutenberg/layouts-editor/block/index.js:102
 msgid "Sort"
 msgstr ""
 
-#: classes/class-admin.php:3303
-#: classes/class-admin.php:3572
+#: classes/class-admin.php:3355
+#: classes/class-admin.php:3624
 #: gutenberg/blocks/loop-search/edit.js:95
 #: gutenberg/blocks/loop-search/edit.js:110
 msgid "Search"
 msgstr ""
 
-#: classes/class-admin.php:3309
+#: classes/class-admin.php:3361
 msgid "Layout Items"
 msgstr ""
 
-#: classes/class-admin.php:3314
+#: classes/class-admin.php:3366
 #: gutenberg/blocks/loop-pagination/index.php:118
 #: gutenberg/components/setup-wizard/index.js:227
 msgid "Pagination"
 msgstr ""
 
-#: classes/class-admin.php:3330
-#: classes/class-admin.php:3460
-#: classes/class-admin.php:3586
+#: classes/class-admin.php:3382
+#: classes/class-admin.php:3512
+#: classes/class-admin.php:3638
 msgid "Minimal"
 msgstr ""
 
-#: classes/class-admin.php:3344
-#: classes/class-admin.php:3474
+#: classes/class-admin.php:3396
+#: classes/class-admin.php:3526
 #: gutenberg/blocks/loop-filter/edit.js:49
 msgid "Dropdown"
 msgstr ""
 
-#: classes/class-admin.php:3437
+#: classes/class-admin.php:3489
 #: gutenberg/blocks/loop-filter/edit.js:720
 #: gutenberg/blocks/loop-filter/edit.js:726
 msgid "Display Count"
 msgstr ""
 
-#: classes/class-admin.php:3446
+#: classes/class-admin.php:3498
 msgid "All Button Text"
 msgstr ""
 
-#: classes/class-admin.php:3448
+#: classes/class-admin.php:3500
 #: classes/class-dashboard.php:264
-#: classes/class-get-portfolio.php:1668
-#: classes/class-rest.php:230
-#: classes/class-shortcode.php:58
+#: classes/class-get-portfolio.php:1766
+#: classes/class-rest.php:243
+#: classes/class-shortcode.php:60
 #: gutenberg/blocks/loop-filter/index.php:84
 #: assets/admin/pages/saved-layouts/library.js:475
 #: gutenberg/blocks/loop-filter/edit.js:178
@@ -1540,346 +1552,342 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: classes/class-admin.php:3573
+#: classes/class-admin.php:3625
 msgid "The search module is only available for Pro users."
 msgstr ""
 
-#: classes/class-admin.php:3680
+#: classes/class-admin.php:3732
 msgid "Type"
 msgstr ""
 
-#: classes/class-admin.php:3687
+#: classes/class-admin.php:3739
 msgid "Paged"
 msgstr ""
 
-#: classes/class-admin.php:3692
-#: classes/class-admin.php:3725
-#: classes/class-admin.php:3780
+#: classes/class-admin.php:3744
+#: classes/class-admin.php:3777
+#: classes/class-admin.php:3832
 #: gutenberg/blocks/loop-pagination-trigger/index.php:56
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:124
 #: gutenberg/blocks/loop-pagination-trigger/variations.js:24
 msgid "Load More"
 msgstr ""
 
-#: classes/class-admin.php:3697
+#: classes/class-admin.php:3749
 #: gutenberg/blocks/loop-pagination-trigger/variations.js:39
 msgid "Infinite"
 msgstr ""
 
-#: classes/class-admin.php:3707
+#: classes/class-admin.php:3759
 msgid "Note: you will see the \"Load More\" pagination in the preview. \"Infinite\" pagination will be visible on the site."
 msgstr ""
 
-#: classes/class-admin.php:3722
-#: classes/class-admin.php:3777
+#: classes/class-admin.php:3774
+#: classes/class-admin.php:3829
 msgid "Texts"
 msgstr ""
 
-#: classes/class-admin.php:3726
-#: classes/class-admin.php:3781
+#: classes/class-admin.php:3778
+#: classes/class-admin.php:3833
 msgid "Load more button label"
 msgstr ""
 
-#: classes/class-admin.php:3743
-#: classes/class-admin.php:3798
+#: classes/class-admin.php:3795
+#: classes/class-admin.php:3850
 msgid "Loading More..."
 msgstr ""
 
-#: classes/class-admin.php:3744
-#: classes/class-admin.php:3799
+#: classes/class-admin.php:3796
+#: classes/class-admin.php:3851
 msgid "Loading more button label"
 msgstr ""
 
-#: classes/class-admin.php:3761
-#: classes/class-admin.php:3816
+#: classes/class-admin.php:3813
+#: classes/class-admin.php:3868
 #: gutenberg/blocks/loop-pagination-end/edit.js:11
 msgid "You’ve reached the end of the list"
 msgstr ""
 
-#: classes/class-admin.php:3762
-#: classes/class-admin.php:3817
+#: classes/class-admin.php:3814
+#: classes/class-admin.php:3869
 msgid "End of the list text"
 msgstr ""
 
-#: classes/class-admin.php:3847
+#: classes/class-admin.php:3899
 msgid "Display Numbers"
 msgstr ""
 
-#: classes/class-admin.php:3862
+#: classes/class-admin.php:3914
 msgid "Scroll to Top"
 msgstr ""
 
-#: classes/class-admin.php:3879
+#: classes/class-admin.php:3931
 msgid "Scroll to Top Offset"
 msgstr ""
 
-#: classes/class-admin.php:3899
+#: classes/class-admin.php:3951
 msgid "Hide on Reached End"
 msgstr ""
 
-#: classes/class-admin.php:3918
+#: classes/class-admin.php:3970
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:30
 msgid "Load More on startup"
 msgstr ""
 
-#: classes/class-admin.php:3919
+#: classes/class-admin.php:3971
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:31
 msgid "Load the next page as soon as the gallery is shown."
 msgstr ""
 
-#: classes/class-admin.php:3922
+#: classes/class-admin.php:3974
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:39
 msgid "Pause every"
 msgstr ""
 
-#: classes/class-admin.php:3923
+#: classes/class-admin.php:3975
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:40
 msgid "Stop after a few pages and wait for a click."
 msgstr ""
 
-#: classes/class-admin.php:3926
+#: classes/class-admin.php:3978
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:48
 msgid "Threshold Distance"
 msgstr ""
 
-#: classes/class-admin.php:3927
+#: classes/class-admin.php:3979
 #: gutenberg/blocks/loop-pagination-trigger/edit.js:49
 msgid "How far from the end of the gallery the next page starts to load."
 msgstr ""
 
-#: classes/class-admin.php:3958
+#: classes/class-admin.php:4010
 msgid "Use <code>selector</code> rule to change block styles."
 msgstr ""
 
-#: classes/class-admin.php:3959
+#: classes/class-admin.php:4011
 msgid "Example:"
 msgstr ""
 
-#: classes/class-admin.php:4005
+#: classes/class-admin.php:4057
 #: gutenberg/loop-sources/posts.js:346
 msgid "Post Types Set"
 msgstr ""
 
-#: classes/class-admin.php:4020
+#: classes/class-admin.php:4072
 #: gutenberg/loop-sources/posts.js:358
 msgid "Current Query"
 msgstr ""
 
 #. translators: %s - taxonomy name.
-#: classes/class-archive-mapping.php:444
-#: classes/class-archive-mapping.php:1685
+#: classes/class-archive-mapping.php:445
+#: classes/class-archive-mapping.php:1713
 #, php-format
 msgid "Portfolio Category: %s"
 msgstr ""
 
 #. translators: %s - taxonomy name.
-#: classes/class-archive-mapping.php:450
-#: classes/class-archive-mapping.php:1689
+#: classes/class-archive-mapping.php:453
+#: classes/class-archive-mapping.php:1719
 #, php-format
 msgid "Portfolio Tag: %s"
 msgstr ""
 
-#: classes/class-archive-mapping.php:555
+#: classes/class-archive-mapping.php:559
 msgid "Portfolio permalinks"
 msgstr ""
 
-#: classes/class-archive-mapping.php:562
+#: classes/class-archive-mapping.php:566
 msgid "Portfolio category base"
 msgstr ""
 
-#: classes/class-archive-mapping.php:568
-#: classes/class-archive-mapping.php:606
+#: classes/class-archive-mapping.php:572
+#: classes/class-archive-mapping.php:610
 msgctxt "slug"
 msgid "portfolio-category"
 msgstr ""
 
-#: classes/class-archive-mapping.php:575
+#: classes/class-archive-mapping.php:579
 msgid "Portfolio tag base"
 msgstr ""
 
-#: classes/class-archive-mapping.php:581
-#: classes/class-archive-mapping.php:607
+#: classes/class-archive-mapping.php:585
+#: classes/class-archive-mapping.php:611
 msgctxt "slug"
 msgid "portfolio-tag"
 msgstr ""
 
 #. translators: %s: Home URL
-#: classes/class-archive-mapping.php:673
+#: classes/class-archive-mapping.php:677
 #, php-format
 msgid "If you like, you may enter custom structures for your portfolio URLs here. For example, using <code>portfolio</code> would make your portfolio links like <code>%sportfolio/sample-portfolio/</code>. This setting affects portfolio URLs only, not things such as portfolio categories. We also recommend you use the <code>%%portfolio_page_slug%%</code> slug, which will automatically use the slug of you Portfolio Archive page."
 msgstr ""
 
-#: classes/class-archive-mapping.php:676
-#: classes/class-archive-mapping.php:776
-#: classes/class-archive-mapping.php:1258
+#: classes/class-archive-mapping.php:680
+#: classes/class-archive-mapping.php:780
+#: classes/class-archive-mapping.php:1285
 msgctxt "default-slug"
 msgid "portfolio"
 msgstr ""
 
-#: classes/class-archive-mapping.php:695
+#: classes/class-archive-mapping.php:699
 msgid "Portfolio base"
 msgstr ""
 
-#: classes/class-archive-mapping.php:699
+#: classes/class-archive-mapping.php:703
 msgid "Portfolio base with category"
 msgstr ""
 
-#: classes/class-archive-mapping.php:704
+#: classes/class-archive-mapping.php:708
 msgid "Custom base"
 msgstr ""
 
-#: classes/class-archive-mapping.php:706
+#: classes/class-archive-mapping.php:710
 msgid "Enter a custom base to use. A base must be set or WordPress will use default instead."
 msgstr ""
 
-#: classes/class-archive-mapping.php:1164
+#: classes/class-archive-mapping.php:1191
 msgid "Portfolio"
 msgstr ""
 
-#: classes/class-archive-mapping.php:1240
+#: classes/class-archive-mapping.php:1267
 msgid "Portfolio Page"
 msgstr ""
 
-#: classes/class-archive-mapping.php:1285
+#: classes/class-archive-mapping.php:1312
 msgctxt "default-label"
 msgid "Portfolio"
 msgstr ""
 
-#: classes/class-ask-review.php:75
-msgid "Satisfied using Visual Portfolio?"
+#. translators: %s: Plugin name.
+#: classes/class-ask-review.php:79
+#, php-format
+msgid "Satisfied using %s?"
 msgstr ""
 
 #. translators: %s - Plugin name.
-#: classes/class-ask-review.php:79
+#: classes/class-ask-review.php:87
 #, php-format
 msgid "Hey, we noticed you've been using %s for more than two weeks now – that's awesome!"
 msgstr ""
 
-#. translators: %s - Plugin name.
-#: classes/class-ask-review.php:79
-msgctxt "plugin name inside the review notice"
-msgid "Visual Portfolio"
-msgstr ""
-
-#: classes/class-ask-review.php:82
+#: classes/class-ask-review.php:90
 msgid "Could you please do us a BIG favor and give it a rating on WordPress.org to help us spread the word and boost our motivation?"
 msgstr ""
 
-#: classes/class-ask-review.php:87
+#: classes/class-ask-review.php:95
 msgid "Yes, you deserve it"
 msgstr ""
 
-#: classes/class-ask-review.php:92
+#: classes/class-ask-review.php:100
 msgid "No, maybe later"
 msgstr ""
 
-#: classes/class-ask-review.php:95
+#: classes/class-ask-review.php:103
 msgid "I already did"
 msgstr ""
 
 #. translators: %s - plugin name.
-#: classes/class-assets.php:751
+#: classes/class-assets.php:762
 #, php-format
 msgid "Couldn't retrieve %s ID."
 msgstr ""
 
-#: classes/class-assets.php:753
+#: classes/class-assets.php:764
 msgid "Gallery items updated."
 msgstr ""
 
-#: classes/class-assets.php:755
+#: classes/class-assets.php:766
 msgid "Close (Esc)"
 msgstr ""
 
-#: classes/class-assets.php:756
-#: classes/class-assets.php:778
+#: classes/class-assets.php:767
+#: classes/class-assets.php:789
 msgid "Share"
 msgstr ""
 
-#: classes/class-assets.php:757
+#: classes/class-assets.php:768
 msgid "Facebook"
 msgstr ""
 
-#: classes/class-assets.php:758
+#: classes/class-assets.php:769
 msgid "Pinterest"
 msgstr ""
 
-#: classes/class-assets.php:759
+#: classes/class-assets.php:770
 msgid "Toggle fullscreen"
 msgstr ""
 
-#: classes/class-assets.php:760
+#: classes/class-assets.php:771
 msgid "Zoom in/out"
 msgstr ""
 
-#: classes/class-assets.php:761
+#: classes/class-assets.php:772
 msgid "Previous (arrow left)"
 msgstr ""
 
-#: classes/class-assets.php:762
+#: classes/class-assets.php:773
 msgid "Next (arrow right)"
 msgstr ""
 
-#: classes/class-assets.php:763
+#: classes/class-assets.php:774
 msgid "Share on Facebook"
 msgstr ""
 
-#: classes/class-assets.php:764
+#: classes/class-assets.php:775
 #: classes/class-settings.php:286
 msgid "X"
 msgstr ""
 
-#: classes/class-assets.php:765
+#: classes/class-assets.php:776
 msgid "LinkedIn"
 msgstr ""
 
-#: classes/class-assets.php:766
+#: classes/class-assets.php:777
 msgid "Pin it"
 msgstr ""
 
-#: classes/class-assets.php:767
-#: classes/class-assets.php:777
+#: classes/class-assets.php:778
+#: classes/class-assets.php:788
 msgid "Download"
 msgstr ""
 
-#: classes/class-assets.php:769
+#: classes/class-assets.php:780
 msgid "Close"
 msgstr ""
 
-#: classes/class-assets.php:770
+#: classes/class-assets.php:781
 #: gutenberg/blocks/loop-pagination-next/index.php:63
 #: gutenberg/blocks/loop-pagination-next/edit.js:27
 msgid "Next"
 msgstr ""
 
-#: classes/class-assets.php:771
+#: classes/class-assets.php:782
 #: gutenberg/blocks/loop-pagination-previous/index.php:68
 #: gutenberg/blocks/loop-pagination-previous/edit.js:35
 msgid "Previous"
 msgstr ""
 
-#: classes/class-assets.php:772
+#: classes/class-assets.php:783
 msgid "The requested content cannot be loaded. <br /> Please try again later."
 msgstr ""
 
-#: classes/class-assets.php:773
+#: classes/class-assets.php:784
 msgid "Start slideshow"
 msgstr ""
 
-#: classes/class-assets.php:774
+#: classes/class-assets.php:785
 msgid "Pause slideshow"
 msgstr ""
 
-#: classes/class-assets.php:775
+#: classes/class-assets.php:786
 msgid "Full screen"
 msgstr ""
 
-#: classes/class-assets.php:776
+#: classes/class-assets.php:787
 #: gutenberg/blocks/loop-carousel-thumbnails/edit.js:49
 msgid "Thumbnails"
 msgstr ""
 
-#: classes/class-assets.php:779
+#: classes/class-assets.php:790
 #: gutenberg/blocks/item-template/effects.js:48
 msgid "Zoom"
 msgstr ""
@@ -2058,7 +2066,7 @@ msgid "Shortcode"
 msgstr ""
 
 #: classes/class-custom-post-type.php:887
-#: gutenberg/blocks/loop/start.js:395
+#: gutenberg/blocks/loop/start.js:465
 msgid "All layouts"
 msgstr ""
 
@@ -2072,7 +2080,7 @@ msgstr ""
 
 #: classes/class-custom-post-type.php:1100
 #: classes/class-custom-post-type.php:1101
-#: classes/class-welcome-screen.php:292
+#: classes/class-welcome-screen.php:314
 msgid "Documentation"
 msgstr ""
 
@@ -2086,17 +2094,19 @@ msgstr ""
 msgid "Send a collection of photographs to your client for approval."
 msgstr ""
 
-#: classes/class-custom-post-type.php:1157
-msgid "Proofing comes with Visual Portfolio Pro"
+#. translators: %s: Pro plugin name.
+#: classes/class-custom-post-type.php:1161
+#, php-format
+msgid "Proofing comes with %s"
 msgstr ""
 
-#: classes/class-custom-post-type.php:1158
-#: classes/class-welcome-screen.php:102
+#: classes/class-custom-post-type.php:1166
+#: classes/class-welcome-screen.php:118
 msgid "Collaborate with clients on image selections and benefit from self-healing proofing permalinks."
 msgstr ""
 
-#: classes/class-custom-post-type.php:1161
-#: classes/class-settings.php:416
+#: classes/class-custom-post-type.php:1169
+#: classes/class-settings.php:417
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -2111,8 +2121,8 @@ msgstr ""
 #: classes/class-dashboard.php:152
 #: assets/admin/pages/saved-layouts/actions.js:126
 #: assets/admin/pages/saved-layouts/fields.js:108
-#: gutenberg/extensions/saved-layout-editor.js:281
-#: gutenberg/extensions/saved-layout-editor.js:289
+#: gutenberg/extensions/saved-layout-editor.js:285
+#: gutenberg/extensions/saved-layout-editor.js:293
 msgid "(no title)"
 msgstr ""
 
@@ -2150,8 +2160,10 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: classes/class-deactivate-duplicate-plugin.php:110
-msgid "This version of Visual Portfolio is too old to run next to Visual Portfolio Pro. We've automatically deactivated Visual Portfolio."
+#. translators: %s: Pro plugin name.
+#: classes/class-deactivate-duplicate-plugin.php:112
+#, php-format
+msgid "The free version is too old to run alongside %s. We've automatically deactivated the free version."
 msgstr ""
 
 #: classes/class-deprecated.php:175
@@ -2162,86 +2174,116 @@ msgstr ""
 msgid "Caption Align"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3022
+#: classes/class-get-portfolio.php:3122
 msgid "Default sorting"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3023
+#: classes/class-get-portfolio.php:3123
 msgid "Sort by date (newest)"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3024
+#: classes/class-get-portfolio.php:3124
 msgid "Sort by date (oldest)"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3025
+#: classes/class-get-portfolio.php:3125
 msgid "Sort by title (A-Z)"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3026
+#: classes/class-get-portfolio.php:3126
 msgid "Sort by title (Z-A)"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3186
+#: classes/class-get-portfolio.php:3286
 msgid "video"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3187
+#: classes/class-get-portfolio.php:3287
 msgid "audio"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3188
+#: classes/class-get-portfolio.php:3288
 msgid "gallery"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3203
+#: classes/class-get-portfolio.php:3303
 msgid "Post"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3204
+#: classes/class-get-portfolio.php:3304
 msgid "Page"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3205
+#: classes/class-get-portfolio.php:3305
 msgid "Product"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3206
+#: classes/class-get-portfolio.php:3306
 msgid "Shop"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3207
+#: classes/class-get-portfolio.php:3307
 msgid "Project"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3208
+#: classes/class-get-portfolio.php:3308
 msgid "Work"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3225
+#: classes/class-get-portfolio.php:3325
 msgid "image"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3226
+#: classes/class-get-portfolio.php:3326
 msgid "social post"
 msgstr ""
 
-#: classes/class-get-portfolio.php:3233
+#: classes/class-get-portfolio.php:3333
 msgid "item"
 msgstr ""
 
 #. translators: %s - item type label such as image, post type name, video, etc.
-#: classes/class-get-portfolio.php:3255
+#: classes/class-get-portfolio.php:3355
 #, php-format
 msgid "Open %s"
 msgstr ""
 
 #. translators: %s - published in human format.
 #. translators: %s: human-readable time difference.
-#: classes/class-get-portfolio.php:3326
+#: classes/class-get-portfolio.php:3426
 #: gutenberg/blocks/item-date/index.php:82
 #, php-format
 msgid "%s ago"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-gutenberg.php:49
+#, php-format
+msgid "%s (Legacy)"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-gutenberg.php:54
+#, php-format
+msgid "%s Saved Layout (Legacy)"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-gutenberg.php:56
+#, php-format
+msgid "Display saved %s layouts."
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-gutenberg.php:60
+#, php-format
+msgid "%s Editor"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-gutenberg.php:62
+#, php-format
+msgid "Edit saved %s layouts."
 msgstr ""
 
 #: classes/class-images.php:128
@@ -2262,7 +2304,6 @@ msgstr ""
 
 #: classes/class-loop-gallery.php:60
 #: classes/class-settings.php:227
-#: assets/admin/pages/saved-layouts/fields.js:9
 #: gutenberg/loop-sources/images.js:108
 msgid "Images"
 msgstr ""
@@ -2298,104 +2339,99 @@ msgstr ""
 msgid "This gallery is synced with the Saved Layout %s, which provides its layout. To change the layout, pass `saved_layout: null` in the same call: the gallery then detaches, keeping its current look, and takes the new layout."
 msgstr ""
 
-#: classes/class-loop-gallery.php:445
+#: classes/class-loop-gallery.php:447
 msgid "Images can be added, removed or reordered only in a gallery whose source is `images`."
 msgstr ""
 
 #. translators: %s - Saved Layout title and id, or its id.
-#: classes/class-loop-gallery.php:495
+#: classes/class-loop-gallery.php:497
 #, php-format
 msgid "The Saved Layout %s is locked: a gallery synced with it cannot change the settings the layout provides, such as the columns, the lightbox and the item blocks. Edit the Saved Layout, or pass `saved_layout: null` in the same call to detach the gallery first."
 msgstr ""
 
 #. translators: %1$s - source type, %2$s - list of source types.
-#: classes/class-loop-gallery.php:611
+#: classes/class-loop-gallery.php:615
 #, php-format
 msgid "Unknown source `%1$s`. Use one of: %2$s."
 msgstr ""
 
-#. translators: %1$s - source label, %2$s - URL.
-#: classes/class-loop-gallery.php:624
+#. translators: %1$s: Source label, %2$s: Pro plugin name, %3$s: URL.
+#: classes/class-loop-gallery.php:628
 #, php-format
-msgid "The %1$s source requires Visual Portfolio Pro: %2$s"
+msgid "The %1$s source requires %2$s: %3$s"
 msgstr ""
 
 #. translators: %s - source type.
-#: classes/class-loop-gallery.php:634
+#: classes/class-loop-gallery.php:639
 #, php-format
 msgid "The `%s` source is not available on this site."
 msgstr ""
 
 #. translators: %d - Saved Layout id.
-#: classes/class-loop-gallery.php:1092
+#: classes/class-loop-gallery.php:1132
 #, php-format
 msgid "#%d"
 msgstr ""
 
 #. translators: %1$s - Saved Layout title, %2$d - Saved Layout id.
-#: classes/class-loop-gallery.php:1096
+#: classes/class-loop-gallery.php:1136
 #, php-format
 msgid "“%1$s” (%2$d)"
 msgstr ""
 
-#: classes/class-loop-gallery.php:1134
+#: classes/class-loop-gallery.php:1174
 msgid "This gallery keeps its item template inside another block, where a Saved Layout cannot provide it. Move the item template out of that block in the editor, then sync the gallery."
 msgstr ""
 
 #. translators: %s - Saved Layout title and id, or its id.
-#: classes/class-loop-gallery.php:1143
+#: classes/class-loop-gallery.php:1183
 #, php-format
 msgid "The Saved Layout %s keeps its item template inside another block, so it cannot fill this empty gallery. Give the gallery a layout first, then sync it."
 msgstr ""
 
 #. translators: %d - Saved Layout id.
-#: classes/class-loop-gallery.php:1548
+#: classes/class-loop-gallery.php:1588
 #, php-format
 msgid "Saved Layout %d cannot be synced with: it does not exist, is not built from blocks, or is not published. get-gallery-options lists the Saved Layouts a gallery can sync with."
 msgstr ""
 
 #. translators: %1$s - layout slug, %2$s - list of layouts.
-#: classes/class-loop-gallery.php:1567
+#: classes/class-loop-gallery.php:1607
 #, php-format
 msgid "Unknown layout `%1$s`. Use one of: %2$s."
 msgstr ""
 
-#: classes/class-rest.php:313
-#: classes/class-rest.php:494
+#: classes/class-rest.php:326
+#: classes/class-rest.php:507
 msgid "Required parameters are missing."
 msgstr ""
 
-#: classes/class-rest.php:400
+#: classes/class-rest.php:413
 msgid "Sorry, you are not allowed to get filter items."
 msgstr ""
 
-#: classes/class-rest.php:436
+#: classes/class-rest.php:449
 msgid "Sorry, you are not allowed to get gallery items."
 msgstr ""
 
-#: classes/class-rest.php:632
+#: classes/class-rest.php:654
 msgid "Sorry, you are not allowed to get list of saved layouts."
 msgstr ""
 
-#: classes/class-rest.php:678
-#: classes/class-rest.php:686
+#: classes/class-rest.php:700
+#: classes/class-rest.php:708
 msgid "Sorry, you are not allowed to get saved layouts data."
 msgstr ""
 
-#: classes/class-rest.php:682
+#: classes/class-rest.php:704
 msgid "Saved layout not found."
 msgstr ""
 
-#: classes/class-rest.php:720
-msgid "Post ID is required for this request."
-msgstr ""
-
-#: classes/class-rest.php:725
+#: classes/class-rest.php:743
 msgid "Sorry, you are not allowed to edit saved layouts data."
 msgstr ""
 
-#: classes/class-rest.php:781
-#: classes/class-rest.php:785
+#: classes/class-rest.php:799
 msgid "User don't have permissions to change options."
 msgstr ""
 
@@ -2422,13 +2458,15 @@ msgstr ""
 msgid "%s (copy)"
 msgstr ""
 
-#: classes/class-saved-layouts-rest.php:553
-msgid "This file is not a Visual Portfolio Saved Layouts export."
+#. translators: %s: Plugin name.
+#: classes/class-saved-layouts-rest.php:557
+#, php-format
+msgid "This file is not a %s Saved Layouts export."
 msgstr ""
 
 #: classes/class-settings.php:135
 #: classes/class-settings.php:136
-#: classes/class-settings.php:983
+#: classes/class-settings.php:985
 #: gutenberg/blocks/item-author/edit.js:94
 #: gutenberg/blocks/item-categories/edit.js:116
 #: gutenberg/blocks/item-cover/edit.js:410
@@ -2437,8 +2475,8 @@ msgstr ""
 #: gutenberg/blocks/item-image/edit.js:395
 #: gutenberg/blocks/item-meta/edit.js:70
 #: gutenberg/blocks/item-read-more/edit.js:37
-#: gutenberg/blocks/item-template/edit.js:1100
-#: gutenberg/blocks/item-title/edit.js:75
+#: gutenberg/blocks/item-template/edit.js:1120
+#: gutenberg/blocks/item-title/edit.js:103
 #: gutenberg/blocks/loop-filter-item/edit.js:53
 #: gutenberg/blocks/loop-filter/edit.js:603
 #: gutenberg/blocks/loop-pagination-numbers/edit.js:74
@@ -2533,587 +2571,600 @@ msgstr ""
 msgid "Change the plugin name and logos to your brand."
 msgstr ""
 
-#. translators: %s: name of a settings tab, such as "White Label".
+#. translators: %1$s: Settings tab name, %2$s: Pro plugin name.
 #: classes/class-settings.php:408
 #, php-format
-msgid "%s comes with Visual Portfolio Pro."
-msgstr ""
-
-#: classes/class-settings.php:440
-msgid "Register Portfolio Post Type"
+msgid "%1$s comes with %2$s."
 msgstr ""
 
 #: classes/class-settings.php:441
+msgid "Register Portfolio Post Type"
+msgstr ""
+
+#: classes/class-settings.php:442
 msgid "Add custom post type `portfolio` to showcase your works."
 msgstr ""
 
-#: classes/class-settings.php:447
+#: classes/class-settings.php:448
 msgid "Archive Page"
 msgstr ""
 
-#: classes/class-settings.php:448
+#: classes/class-settings.php:449
 msgid "Base page of your portfolio, where will be placed your works archive."
 msgstr ""
 
-#: classes/class-settings.php:460
+#: classes/class-settings.php:461
 msgid "Archive Page Items Per Page"
 msgstr ""
 
-#: classes/class-settings.php:473
+#: classes/class-settings.php:474
 msgid "Filter Taxonomies"
 msgstr ""
 
-#: classes/class-settings.php:474
+#: classes/class-settings.php:475
 msgid "You can show custom taxonomies in the portfolio Filter. Enter some taxonomies by \",\" separating values. Example: \"product_cat,product_tag\""
 msgstr ""
 
-#: classes/class-settings.php:480
+#: classes/class-settings.php:481
 msgid "Placeholder Image"
 msgstr ""
 
-#: classes/class-settings.php:481
+#: classes/class-settings.php:482
 msgid "This image used on items in layouts where image is not specified."
 msgstr ""
 
-#: classes/class-settings.php:485
+#: classes/class-settings.php:486
 msgid "Choose image"
 msgstr ""
 
-#: classes/class-settings.php:492
+#: classes/class-settings.php:493
 msgid "AJAX Cache and Preload"
 msgstr ""
 
-#: classes/class-settings.php:493
+#: classes/class-settings.php:494
 msgid "Reduce AJAX calls request time."
 msgstr ""
 
-#: classes/class-settings.php:502
+#: classes/class-settings.php:503
 #: assets/admin/js/settings-controls.js:239
 msgid "Responsive Breakpoints"
 msgstr ""
 
-#: classes/class-settings.php:508
-#: classes/class-settings.php:626
+#: classes/class-settings.php:509
+#: classes/class-settings.php:627
 msgid "Extra Large"
 msgstr ""
 
 #. translators: %1$s - default breakpoint.
-#: classes/class-settings.php:515
+#: classes/class-settings.php:516
 #, php-format
 msgid "Sets the breakpoint on extra large screen sizes (Default: %1$spx)."
 msgstr ""
 
-#: classes/class-settings.php:520
-#: classes/class-settings.php:619
-#: classes/class-settings.php:653
+#: classes/class-settings.php:521
+#: classes/class-settings.php:620
+#: classes/class-settings.php:654
 msgid "Large"
 msgstr ""
 
 #. translators: %1$s - default breakpoint.
-#: classes/class-settings.php:527
+#: classes/class-settings.php:528
 #, php-format
 msgid "Sets the breakpoint on large screen sizes (Default: %1$spx)."
 msgstr ""
 
-#: classes/class-settings.php:532
-#: classes/class-settings.php:612
-#: classes/class-settings.php:646
+#: classes/class-settings.php:533
+#: classes/class-settings.php:613
+#: classes/class-settings.php:647
 msgid "Medium"
 msgstr ""
 
 #. translators: %1$s - default breakpoint.
-#: classes/class-settings.php:539
+#: classes/class-settings.php:540
 #, php-format
 msgid "Sets the breakpoint on medium screen sizes (Default: %1$spx)."
 msgstr ""
 
-#: classes/class-settings.php:544
-#: classes/class-settings.php:605
-#: classes/class-settings.php:639
+#: classes/class-settings.php:545
+#: classes/class-settings.php:606
+#: classes/class-settings.php:640
 msgid "Small"
 msgstr ""
 
 #. translators: %1$s - default breakpoint.
-#: classes/class-settings.php:551
+#: classes/class-settings.php:552
 #, php-format
 msgid "Sets the breakpoint on small screen sizes (Default: %1$spx)."
 msgstr ""
 
-#: classes/class-settings.php:556
+#: classes/class-settings.php:557
 msgid "Extra Small"
 msgstr ""
 
 #. translators: %1$s - default breakpoint.
-#: classes/class-settings.php:563
+#: classes/class-settings.php:564
 #, php-format
 msgid "Sets the breakpoint on extra small screen sizes (Default: %1$spx)."
 msgstr ""
 
-#: classes/class-settings.php:570
+#: classes/class-settings.php:571
 msgid "Lazy Loading"
 msgstr ""
 
 #. translators: %s - plugin brand name.
-#: classes/class-settings.php:572
+#: classes/class-settings.php:573
 #, php-format
 msgid "Enable lazy loading for %s layouts only or for the whole website."
 msgstr ""
 
 #. translators: %s - plugin brand name.
-#: classes/class-settings.php:578
+#: classes/class-settings.php:579
 #, php-format
 msgid "%s Only"
 msgstr ""
 
-#: classes/class-settings.php:579
+#: classes/class-settings.php:580
 msgid "All images"
 msgstr ""
 
-#: classes/class-settings.php:584
+#: classes/class-settings.php:585
 msgid "Lazy Loading Excludes"
 msgstr ""
 
 #. translators: %s - link text.
-#: classes/class-settings.php:587
+#: classes/class-settings.php:588
 #, php-format
 msgid "Listed images will not be lazy loaded. Both full URLs and partial strings can be used. One per line. <a href=\"%1$s\">%2$s</a>"
 msgstr ""
 
 #. translators: %s - link text.
-#: classes/class-settings.php:587
+#: classes/class-settings.php:588
 msgid "More info"
 msgstr ""
 
-#: classes/class-settings.php:599
+#: classes/class-settings.php:600
 msgid "Layouts Image Sizes"
 msgstr ""
 
-#: classes/class-settings.php:600
+#: classes/class-settings.php:601
 msgid "Image sizes used in portfolio layouts."
 msgstr ""
 
-#: classes/class-settings.php:633
+#: classes/class-settings.php:634
 msgid "Lightbox Image Sizes"
 msgstr ""
 
-#: classes/class-settings.php:634
+#: classes/class-settings.php:635
 msgid "Image sizes used in lightbox images."
 msgstr ""
 
 #. translators: %s: regenerate thumbnails url.
-#: classes/class-settings.php:661
+#: classes/class-settings.php:662
 #, php-format
 msgid "After publishing your changes, new image sizes may not be shown until you <a href=\"%s\" target=\"_blank\">Regenerate Thumbnails</a>."
 msgstr ""
 
-#: classes/class-settings.php:669
+#: classes/class-settings.php:670
 msgid "Vendor Script"
 msgstr ""
 
-#: classes/class-settings.php:670
+#: classes/class-settings.php:671
 msgid "Choose the lightbox for classic galleries and WordPress images. Gallery Loop uses its own lightbox."
 msgstr ""
 
-#: classes/class-settings.php:673
-msgid "Fancybox"
-msgstr ""
-
 #: classes/class-settings.php:674
-msgid "PhotoSwipe"
+msgid "Visual Portfolio Lightbox"
 msgstr ""
 
-#: classes/class-settings.php:682
+#: classes/class-settings.php:675
+msgid "Legacy Fancybox"
+msgstr ""
+
+#: classes/class-settings.php:676
+msgid "Legacy PhotoSwipe"
+msgstr ""
+
+#: classes/class-settings.php:684
 msgid "Lightbox for WordPress Images"
 msgstr ""
 
-#: classes/class-settings.php:683
+#: classes/class-settings.php:685
 msgid "Enable lightbox for WordPress native galleries and images."
 msgstr ""
 
-#: classes/class-settings.php:697
+#: classes/class-settings.php:699
 msgid "Deep Linking"
 msgstr ""
 
-#: classes/class-settings.php:698
+#: classes/class-settings.php:700
 msgid "Makes URL automatically change to reflect the current opened popup, and you can easily link directly to that image or video."
 msgstr ""
 
-#: classes/class-settings.php:705
+#: classes/class-settings.php:707
 msgid "Use Deep Linking URL to Share Images"
 msgstr ""
 
-#: classes/class-settings.php:706
+#: classes/class-settings.php:708
 msgid "Check to share Deep Linking URLs when sharing images. When disabled, all galleries will share direct links to image files."
 msgstr ""
 
-#: classes/class-settings.php:724
+#: classes/class-settings.php:726
 msgid "Load Next Pages"
 msgstr ""
 
-#: classes/class-settings.php:725
+#: classes/class-settings.php:727
 msgid "Automatically load the next page of items while browsing the gallery when Load More or Infinite pagination is used."
 msgstr ""
 
-#: classes/class-settings.php:734
+#: classes/class-settings.php:736
 msgid "Click to Zoom"
 msgstr ""
 
-#: classes/class-settings.php:742
+#: classes/class-settings.php:744
 msgid "Restore Focus"
 msgstr ""
 
-#: classes/class-settings.php:743
+#: classes/class-settings.php:745
 msgid "Restore focus on the last active item after Popup is closed."
 msgstr ""
 
-#: classes/class-settings.php:751
+#: classes/class-settings.php:753
 msgid "UI Elements"
 msgstr ""
 
-#: classes/class-settings.php:757
+#: classes/class-settings.php:759
 msgid "Arrows to navigate between images."
 msgstr ""
 
-#: classes/class-settings.php:763
+#: classes/class-settings.php:765
 msgid "Display Images Counter"
 msgstr ""
 
-#: classes/class-settings.php:764
+#: classes/class-settings.php:766
 msgid "On the top left corner will be showed images counter."
 msgstr ""
 
-#: classes/class-settings.php:770
+#: classes/class-settings.php:772
 msgid "Display Zoom Button"
 msgstr ""
 
-#: classes/class-settings.php:776
+#: classes/class-settings.php:778
 msgid "Display Fullscreen Button"
 msgstr ""
 
-#: classes/class-settings.php:782
+#: classes/class-settings.php:784
 msgid "Display Share Button"
 msgstr ""
 
-#: classes/class-settings.php:788
+#: classes/class-settings.php:790
 msgid "Display Download Button"
 msgstr ""
 
-#: classes/class-settings.php:794
+#: classes/class-settings.php:796
 msgid "Display Close Button"
 msgstr ""
 
-#: classes/class-settings.php:802
-msgid "Show thumbnail navigation in the Gallery Loop and Fancybox lightboxes."
+#: classes/class-settings.php:804
+msgid "Show thumbnail navigation in Visual Portfolio Lightbox and Legacy Fancybox."
 msgstr ""
 
-#: classes/class-settings.php:808
+#: classes/class-settings.php:810
 msgid "Thumbnails Opened At Startup"
 msgstr ""
 
-#: classes/class-settings.php:809
+#: classes/class-settings.php:811
 msgid "Open the thumbnail strip when the lightbox opens."
 msgstr ""
 
-#: classes/class-settings.php:821
+#: classes/class-settings.php:823
 msgid "Thumbnails Position"
 msgstr ""
 
-#: classes/class-settings.php:822
+#: classes/class-settings.php:824
 msgid "Choose whether thumbnails appear beside or below the image."
 msgstr ""
 
-#: classes/class-settings.php:826
+#: classes/class-settings.php:828
 msgid "Vertical"
 msgstr ""
 
-#: classes/class-settings.php:827
+#: classes/class-settings.php:829
 msgid "Horizontal"
 msgstr ""
 
-#: classes/class-settings.php:838
+#: classes/class-settings.php:840
 msgid "Display Slideshow"
 msgstr ""
 
-#: classes/class-settings.php:839
-msgid "Show the slideshow button in the Gallery Loop and Fancybox lightboxes."
+#: classes/class-settings.php:841
+msgid "Show the slideshow button in Visual Portfolio Lightbox and Legacy Fancybox."
 msgstr ""
 
-#: classes/class-settings.php:847
+#: classes/class-settings.php:849
 #: assets/admin/js/settings-controls.js:307
 msgid "Albums"
 msgstr ""
 
-#: classes/class-settings.php:853
+#: classes/class-settings.php:855
 msgid "Isolated Album Popup"
 msgstr ""
 
-#: classes/class-settings.php:854
+#: classes/class-settings.php:856
 msgid "When enabled, clicking an album opens a popup with only that album's images. Navigation to other items is disabled."
 msgstr ""
 
-#: classes/class-settings.php:861
+#: classes/class-settings.php:863
 msgid "Album Lazy Load Threshold"
 msgstr ""
 
-#: classes/class-settings.php:862
+#: classes/class-settings.php:864
 msgid "Number of album images to render inline. Additional images are loaded via REST API when the popup opens."
 msgstr ""
 
-#: classes/class-settings.php:873
+#: classes/class-settings.php:875
 #: assets/admin/js/settings-controls.js:312
 #: gutenberg/utils/click-actions.js:44
 msgid "Quick View"
 msgstr ""
 
-#: classes/class-settings.php:879
+#: classes/class-settings.php:881
 msgid "Display URL Button"
 msgstr ""
 
-#: classes/class-settings.php:880
+#: classes/class-settings.php:882
 msgid "Button with page URL will be placed in the popup toolbar."
 msgstr ""
 
-#: classes/class-settings.php:887
+#: classes/class-settings.php:889
 msgid "Internal Links"
-msgstr ""
-
-#: classes/class-settings.php:891
-#: classes/class-settings.php:904
-msgid "Open in New Tab"
-msgstr ""
-
-#: classes/class-settings.php:892
-#: classes/class-settings.php:905
-msgid "Open in Current Tab"
 msgstr ""
 
 #: classes/class-settings.php:893
 #: classes/class-settings.php:906
-msgid "Open in Frame (not recommended)"
+msgid "Open in New Tab"
 msgstr ""
 
 #: classes/class-settings.php:894
 #: classes/class-settings.php:907
+msgid "Open in Current Tab"
+msgstr ""
+
+#: classes/class-settings.php:895
+#: classes/class-settings.php:908
+msgid "Open in Frame (not recommended)"
+msgstr ""
+
+#: classes/class-settings.php:896
+#: classes/class-settings.php:909
 msgid "Prevent Click"
 msgstr ""
 
-#: classes/class-settings.php:900
+#: classes/class-settings.php:902
 msgid "External Links"
 msgstr ""
 
-#: classes/class-settings.php:914
+#: classes/class-settings.php:916
 msgid "When you display posts and pages in popup iframe, you may not need some page elements like header and footer. Hide it using custom CSS with classname `.vp-popup-iframe`."
 msgstr ""
 
-#: classes/class-settings.php:936
+#: classes/class-settings.php:938
 msgid "Misc"
 msgstr ""
 
-#: classes/class-settings.php:941
+#: classes/class-settings.php:943
 msgid "Background Color"
 msgstr ""
 
-#: classes/class-settings.php:975
-#: gutenberg/blocks/loop/start.js:314
+#: classes/class-settings.php:977
+#: gutenberg/blocks/loop/start.js:347
 #: gutenberg/components/pro-note/index.js:27
 #: gutenberg/loop-sources/source-picker.js:51
 msgid "Pro"
 msgstr ""
 
-#: classes/class-settings.php:984
+#: classes/class-settings.php:986
 msgid "Defaults for every gallery on this site."
 msgstr ""
 
-#: classes/class-settings.php:985
+#: classes/class-settings.php:987
 msgid "Settings sections"
 msgstr ""
 
-#: classes/class-settings.php:1036
+#: classes/class-settings.php:1038
 msgid "-- Select Page --"
 msgstr ""
 
-#: classes/class-welcome-screen.php:26
-msgid "Visual Portfolio Pro active"
-msgstr ""
-
-#: classes/class-welcome-screen.php:27
-msgid "Your premium portfolio features are already unlocked."
-msgstr ""
-
+#. translators: %s: Plugin name.
 #: classes/class-welcome-screen.php:28
-msgid "Use the same visual workflow for galleries, post grids, and portfolio layouts, now with the additional Pro features already available on this site."
-msgstr ""
-
-#: classes/class-welcome-screen.php:29
-msgid "Core workflow included in Pro"
-msgstr ""
-
-#: classes/class-welcome-screen.php:30
-msgid "These are the essential Visual Portfolio building blocks you can use across both free and Pro setups."
+#, php-format
+msgid "%s active"
 msgstr ""
 
 #: classes/class-welcome-screen.php:31
-msgid "Advantages already included with Pro"
+msgid "Your premium portfolio features are already unlocked."
 msgstr ""
 
 #: classes/class-welcome-screen.php:32
-msgid "These premium capabilities are already enabled because you are using Visual Portfolio Pro."
+msgid "Use the same visual workflow for galleries, post grids, and portfolio layouts, now with the additional Pro features already available on this site."
 msgstr ""
 
-#: classes/class-welcome-screen.php:37
-msgid "Free version active"
+#: classes/class-welcome-screen.php:33
+msgid "Core workflow included in Pro"
 msgstr ""
 
-#: classes/class-welcome-screen.php:38
-msgid "Build a modern portfolio experience in WordPress."
+#. translators: %s: Plugin name.
+#: classes/class-welcome-screen.php:36
+#, php-format
+msgid "These are the essential %s building blocks you can use across both free and Pro setups."
 msgstr ""
 
 #: classes/class-welcome-screen.php:39
+msgid "Advantages already included with Pro"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/class-welcome-screen.php:42
+#, php-format
+msgid "These premium capabilities are already enabled because you are using %s."
+msgstr ""
+
+#: classes/class-welcome-screen.php:49
+msgid "Free version active"
+msgstr ""
+
+#: classes/class-welcome-screen.php:50
+msgid "Build a modern portfolio experience in WordPress."
+msgstr ""
+
+#: classes/class-welcome-screen.php:51
 msgid "Create galleries, post grids, and polished portfolio layouts with a workflow that stays visual from setup to launch."
 msgstr ""
 
-#: classes/class-welcome-screen.php:40
+#: classes/class-welcome-screen.php:52
 msgid "Everything you can build right away"
 msgstr ""
 
-#: classes/class-welcome-screen.php:41
-msgid "Start with the core Visual Portfolio workflow and expand later only if your projects need more advanced features."
+#. translators: %s: Plugin name.
+#: classes/class-welcome-screen.php:55
+#, php-format
+msgid "Start with the core %s workflow and expand later only if your projects need more advanced features."
 msgstr ""
 
-#: classes/class-welcome-screen.php:42
+#: classes/class-welcome-screen.php:58
 msgid "Need more advanced portfolio features?"
 msgstr ""
 
-#: classes/class-welcome-screen.php:43
+#: classes/class-welcome-screen.php:59
 msgid "Pro expands the same workflow with features aimed at client work, content protection, social sources, and deeper customization."
 msgstr ""
 
-#: classes/class-welcome-screen.php:55
+#: classes/class-welcome-screen.php:71
 msgid "Visual gallery builder"
 msgstr ""
 
-#: classes/class-welcome-screen.php:56
+#: classes/class-welcome-screen.php:72
 msgid "Create galleries, portfolios, and post grids visually with gallery blocks, live preview, and flexible controls."
 msgstr ""
 
-#: classes/class-welcome-screen.php:59
+#: classes/class-welcome-screen.php:75
 msgid "Flexible layouts and styles"
 msgstr ""
 
-#: classes/class-welcome-screen.php:60
+#: classes/class-welcome-screen.php:76
 msgid "Mix grid, masonry, justified, slider, and tiles layouts with polished hover styles for different creative workflows."
 msgstr ""
 
-#: classes/class-welcome-screen.php:63
+#: classes/class-welcome-screen.php:79
 msgid "Dynamic query builder"
 msgstr ""
 
-#: classes/class-welcome-screen.php:64
+#: classes/class-welcome-screen.php:80
 msgid "Display portfolio items, blog posts, or any post type and filter them by taxonomy, author, date, and more."
 msgstr ""
 
-#: classes/class-welcome-screen.php:67
+#: classes/class-welcome-screen.php:83
 msgid "Fast by design"
 msgstr ""
 
-#: classes/class-welcome-screen.php:68
+#: classes/class-welcome-screen.php:84
 msgid "Assets are loaded only where needed, so galleries stay lightweight and feel native on the front end."
 msgstr ""
 
-#: classes/class-welcome-screen.php:71
+#: classes/class-welcome-screen.php:87
 msgid "Advanced media experience"
 msgstr ""
 
-#: classes/class-welcome-screen.php:72
+#: classes/class-welcome-screen.php:88
 msgid "Present images, videos, and audio in one portfolio with responsive lightbox behavior and touch-friendly navigation."
 msgstr ""
 
-#: classes/class-welcome-screen.php:75
+#: classes/class-welcome-screen.php:91
 msgid "Filtering, sorting, and pagination"
 msgstr ""
 
-#: classes/class-welcome-screen.php:76
+#: classes/class-welcome-screen.php:92
 msgid "Help visitors explore larger collections with category filters, sort controls, load more, and infinite scrolling."
 msgstr ""
 
-#: classes/class-welcome-screen.php:89
+#: classes/class-welcome-screen.php:105
 msgid "Video items"
 msgstr ""
 
-#: classes/class-welcome-screen.php:90
+#: classes/class-welcome-screen.php:106
 msgid "Add video items to image galleries and post grids, then autoplay them on open or trigger playback on hover."
 msgstr ""
 
-#: classes/class-welcome-screen.php:93
+#: classes/class-welcome-screen.php:109
 msgid "Albums and gallery format"
 msgstr ""
 
-#: classes/class-welcome-screen.php:94
+#: classes/class-welcome-screen.php:110
 msgid "Build nested galleries and output album-style content across image galleries, posts, and taxonomy grids."
 msgstr ""
 
-#: classes/class-welcome-screen.php:97
+#: classes/class-welcome-screen.php:113
 msgid "Taxonomy grids"
 msgstr ""
 
-#: classes/class-welcome-screen.php:98
+#: classes/class-welcome-screen.php:114
 msgid "Use taxonomy terms as a dedicated gallery source and turn categories, tags, or custom taxonomies into visual grids."
 msgstr ""
 
-#: classes/class-welcome-screen.php:101
+#: classes/class-welcome-screen.php:117
 msgid "Proofing workflows"
 msgstr ""
 
-#: classes/class-welcome-screen.php:105
+#: classes/class-welcome-screen.php:121
 msgid "Content protection"
 msgstr ""
 
-#: classes/class-welcome-screen.php:106
+#: classes/class-welcome-screen.php:122
 msgid "Protect galleries with watermarks, age gate rules, and right click protection."
 msgstr ""
 
-#: classes/class-welcome-screen.php:109
+#: classes/class-welcome-screen.php:125
 msgid "Advanced popups"
 msgstr ""
 
-#: classes/class-welcome-screen.php:110
+#: classes/class-welcome-screen.php:126
 msgid "Use deep linking and open posts or pages in popups alongside your media galleries."
 msgstr ""
 
-#: classes/class-welcome-screen.php:113
+#: classes/class-welcome-screen.php:129
 msgid "Social sources and query controls"
 msgstr ""
 
-#: classes/class-welcome-screen.php:114
+#: classes/class-welcome-screen.php:130
 msgid "Extend projects with social feeds, advanced query controls, and AJAX-driven performance improvements."
 msgstr ""
 
-#: classes/class-welcome-screen.php:117
+#: classes/class-welcome-screen.php:133
 msgid "Branding and effects"
 msgstr ""
 
-#: classes/class-welcome-screen.php:118
+#: classes/class-welcome-screen.php:134
 msgid "Unlock hover images, extra visual effects, white label options, and developer-friendly extensibility."
 msgstr ""
 
-#: classes/class-welcome-screen.php:121
+#: classes/class-welcome-screen.php:137
 msgid "And more..."
 msgstr ""
 
-#: classes/class-welcome-screen.php:122
+#: classes/class-welcome-screen.php:138
 msgid "Get access to many more Pro features for layout control, client work, integrations, performance, and advanced customization."
 msgstr ""
 
-#: classes/class-welcome-screen.php:219
-#: classes/class-welcome-screen.php:220
-msgid "Visual Portfolio Welcome Screen"
+#. translators: %s: Plugin name.
+#: classes/class-welcome-screen.php:235
+#, php-format
+msgid "%s Welcome Screen"
 msgstr ""
 
-#: classes/class-welcome-screen.php:290
+#: classes/class-welcome-screen.php:312
 msgid "Compare Free vs Pro"
 msgstr ""
 
-#: classes/class-welcome-screen.php:317
+#: classes/class-welcome-screen.php:339
 msgid "See Pro details"
 msgstr ""
 
@@ -3175,7 +3226,7 @@ msgstr ""
 msgid "Read more"
 msgstr ""
 
-#: gutenberg/blocks/item-template/index.php:1340
+#: gutenberg/blocks/item-template/index.php:1459
 msgid "Gallery carousel"
 msgstr ""
 
@@ -3225,7 +3276,7 @@ msgid "%1$s (%2$s)"
 msgstr ""
 
 #: gutenberg/blocks/loop-filter-item/index.php:168
-#: gutenberg/blocks/loop/edit.js:323
+#: gutenberg/blocks/loop/edit.js:430
 msgid "Display all items"
 msgstr ""
 
@@ -3291,9 +3342,9 @@ msgstr ""
 msgid "Select sorting"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.php:27
+#: gutenberg/utils/item-format-badge/index.php:24
 #: gutenberg/loop-sources/posts.js:62
-#: gutenberg/utils/item-format-badge/index.js:36
+#: gutenberg/utils/item-format-badge/index.js:27
 msgid "Audio"
 msgstr ""
 
@@ -3443,7 +3494,7 @@ msgstr[1] ""
 
 #: assets/admin/pages/saved-layouts/actions.js:281
 #: gutenberg/extensions/saved-layout-sync/panel.js:50
-#: gutenberg/loop-sources/gallery-import/index.js:311
+#: gutenberg/loop-sources/gallery-import/index.js:179
 msgid "Cancel"
 msgstr ""
 
@@ -3522,7 +3573,7 @@ msgid "Move layouts to the trash?"
 msgstr ""
 
 #: assets/admin/pages/saved-layouts/fields.js:19
-#: gutenberg/blocks/item-template/edit.js:1399
+#: gutenberg/blocks/item-template/edit.js:1419
 #: gutenberg/blocks/item-template/variations.js:107
 msgid "Carousel"
 msgstr ""
@@ -3604,7 +3655,7 @@ msgid "Source"
 msgstr ""
 
 #: assets/admin/pages/saved-layouts/fields.js:187
-#: gutenberg/extensions/saved-layout-editor.js:250
+#: gutenberg/extensions/saved-layout-editor.js:254
 msgid "Used on"
 msgstr ""
 
@@ -3652,9 +3703,6 @@ msgstr[1] ""
 
 #: assets/admin/pages/saved-layouts/library.js:276
 #: assets/admin/pages/saved-layouts/library.js:281
-#: gutenberg/blocks/loop/start.js:261
-#: gutenberg/loop-sources/gallery-import/index.js:202
-#: gutenberg/loop-sources/gallery-manager/index.js:319
 msgid "Import"
 msgstr ""
 
@@ -3742,20 +3790,20 @@ msgstr ""
 #: gutenberg/blocks/item-image/edit.js:459
 #: gutenberg/blocks/item-read-more/edit.js:88
 #: gutenberg/blocks/item-read-more/edit.js:100
-#: gutenberg/blocks/item-title/edit.js:108
-#: gutenberg/blocks/item-title/edit.js:121
+#: gutenberg/blocks/item-title/edit.js:136
+#: gutenberg/blocks/item-title/edit.js:149
 msgid "Open in new tab"
 msgstr ""
 
 #: gutenberg/blocks/item-author/edit.js:214
 #: gutenberg/blocks/item-author/edit.js:225
-#: gutenberg/blocks/item-title/edit.js:136
-#: gutenberg/blocks/item-title/edit.js:147
+#: gutenberg/blocks/item-title/edit.js:164
+#: gutenberg/blocks/item-title/edit.js:175
 msgid "Link relation"
 msgstr ""
 
 #: gutenberg/blocks/item-author/edit.js:230
-#: gutenberg/blocks/item-title/edit.js:152
+#: gutenberg/blocks/item-title/edit.js:180
 msgid "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
 msgstr ""
 
@@ -3872,8 +3920,8 @@ msgstr ""
 #: gutenberg/blocks/item-image/edit.js:435
 #: gutenberg/blocks/item-read-more/edit.js:69
 #: gutenberg/blocks/item-read-more/edit.js:77
-#: gutenberg/blocks/item-title/edit.js:89
-#: gutenberg/blocks/item-title/edit.js:97
+#: gutenberg/blocks/item-title/edit.js:117
+#: gutenberg/blocks/item-title/edit.js:125
 msgid "On click"
 msgstr ""
 
@@ -4023,27 +4071,27 @@ msgid "Link to comments"
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:55
-msgid "Gallery Item Comments (Experimental)"
+msgid "Gallery Item Comments"
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:56
-msgid "Displays the number of comments of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the number of comments of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:65
-msgid "Gallery Item Views (Experimental)"
+msgid "Gallery Item Views"
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:66
-msgid "Displays the number of views of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the number of views of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:73
-msgid "Gallery Item Reading Time (Experimental)"
+msgid "Gallery Item Reading Time"
 msgstr ""
 
 #: gutenberg/blocks/item-meta/variations.js:74
-msgid "Displays the reading time of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the reading time of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-read-more/edit.js:51
@@ -4057,188 +4105,187 @@ msgstr ""
 msgid "“Read more” link text"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:102
+#: gutenberg/blocks/item-template/edit.js:103
 msgid "Justify"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:134
+#: gutenberg/blocks/item-template/edit.js:135
 msgctxt "Alignment option"
 msgid "None"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:139
+#: gutenberg/blocks/item-template/edit.js:140
 msgid "Wide width"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:144
+#: gutenberg/blocks/item-template/edit.js:145
 msgid "Full width"
 msgstr ""
 
 #. translators: %s: a CSS length, such as 640px.
-#: gutenberg/blocks/item-template/edit.js:174
+#: gutenberg/blocks/item-template/edit.js:175
 #, js-format
 msgid "Max %s wide"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:195
+#: gutenberg/blocks/item-template/edit.js:196
 msgid "A carousel that repeats has no edge for its slides to start from."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:202
+#: gutenberg/blocks/item-template/edit.js:203
 msgid "Slides that rest in the middle have no edge to start from."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:279
+#: gutenberg/blocks/item-template/edit.js:280
 msgid "This effect pins its slides in place, so the carousel cannot run round."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:286
+#: gutenberg/blocks/item-template/edit.js:287
 msgid "A right-to-left carousel cannot run round, so it stops at its ends."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:292
+#: gutenberg/blocks/item-template/edit.js:293
 msgid "The carousel runs on without an end, in both directions."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:309
+#: gutenberg/blocks/item-template/edit.js:307
+msgid "Marquee"
+msgstr ""
+
+#: gutenberg/blocks/item-template/edit.js:310
+msgid "Slide by slide"
+msgstr ""
+
+#: gutenberg/blocks/item-template/edit.js:330
 msgid "A marquee moves the carousel on without stopping, at a steady speed."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:318
+#: gutenberg/blocks/item-template/edit.js:339
 msgid "A marquee runs round, and this carousel cannot, so it moves slide by slide."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:324
+#: gutenberg/blocks/item-template/edit.js:345
 msgid "Slide by slide holds each slide for the delay. A marquee moves on without stopping, and the arrows, dots and dragging still work."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:360
-#: gutenberg/blocks/item-template/edit.js:1230
+#: gutenberg/blocks/item-template/edit.js:381
+#: gutenberg/blocks/item-template/edit.js:1250
 msgid "Min. column width"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:392
+#: gutenberg/blocks/item-template/edit.js:413
 msgid "Columns wrap to fewer per row when they can no longer keep the minimum width."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:411
-#: gutenberg/blocks/item-template/edit.js:1214
+#: gutenberg/blocks/item-template/edit.js:432
+#: gutenberg/blocks/item-template/edit.js:1234
 msgid "Max. columns"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:449
+#: gutenberg/blocks/item-template/edit.js:470
 msgid "Zero lets the gallery use every column that fits."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1047
+#: gutenberg/blocks/item-template/edit.js:1067
 msgid "Slides per view"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1067
-#: gutenberg/blocks/item-template/edit.js:1076
-#: gutenberg/blocks/item-template/edit.js:1118
+#: gutenberg/blocks/item-template/edit.js:1087
+#: gutenberg/blocks/item-template/edit.js:1096
+#: gutenberg/blocks/item-template/edit.js:1138
 #: gutenberg/blocks/item-template/tiles-presets.js:163
 msgid "Pattern"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1080
+#: gutenberg/blocks/item-template/edit.js:1100
 msgid "Give a tablet and a phone a tiles pattern of their own, set for the screen you are previewing."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1087
+#: gutenberg/blocks/item-template/edit.js:1107
 msgid "Give a tablet and a phone a column count of their own, set for the screen you are previewing."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1142
+#: gutenberg/blocks/item-template/edit.js:1162
 #: gutenberg/blocks/item-template/tiles-presets.js:121
 msgid "Custom pattern"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1146
+#: gutenberg/blocks/item-template/edit.js:1166
 msgid "Draw a pattern of your own: resize, move and double the tiles on a canvas."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1174
+#: gutenberg/blocks/item-template/edit.js:1194
 msgid "Auto fits as many columns as the width allows. Manual keeps the count you set."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1247
-#: gutenberg/blocks/item-template/edit.js:1251
+#: gutenberg/blocks/item-template/edit.js:1267
+#: gutenberg/blocks/item-template/edit.js:1271
 msgid "Fill available space"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1252
+#: gutenberg/blocks/item-template/edit.js:1272
 msgid "A row that cannot be filled drops its empty columns instead of keeping them."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1284
-#: gutenberg/blocks/item-template/edit.js:1288
+#: gutenberg/blocks/item-template/edit.js:1304
+#: gutenberg/blocks/item-template/edit.js:1308
 msgid "Row height"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1289
+#: gutenberg/blocks/item-template/edit.js:1309
 msgid "The height every row aims for."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1304
-#: gutenberg/blocks/item-template/edit.js:1310
+#: gutenberg/blocks/item-template/edit.js:1324
+#: gutenberg/blocks/item-template/edit.js:1330
 msgid "Row height tolerance"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1311
-msgid "How far a row may drift from that height to keep items uncropped."
-msgstr ""
-
-#: gutenberg/blocks/item-template/edit.js:1327
 #: gutenberg/blocks/item-template/edit.js:1331
-msgid "Maximum rows"
-msgstr ""
-
-#: gutenberg/blocks/item-template/edit.js:1332
-msgid "Zero shows every row the items make."
+msgid "How far a row may drift from that height to keep items uncropped."
 msgstr ""
 
 #: gutenberg/blocks/item-template/edit.js:1347
 #: gutenberg/blocks/item-template/edit.js:1351
-msgid "Last row"
+msgid "Maximum rows"
 msgstr ""
 
 #: gutenberg/blocks/item-template/edit.js:1352
+msgid "Zero shows every row the items make."
+msgstr ""
+
+#: gutenberg/blocks/item-template/edit.js:1367
+#: gutenberg/blocks/item-template/edit.js:1371
+msgid "Last row"
+msgstr ""
+
+#: gutenberg/blocks/item-template/edit.js:1372
 msgid "What happens to a row that has too few items to fill it."
 msgstr ""
 
 #. translators: %d: number of effects that come with Pro.
-#: gutenberg/blocks/item-template/edit.js:1432
+#: gutenberg/blocks/item-template/edit.js:1452
 #, js-format
 msgid "How one slide gives way to the next. %d more effect comes with Pro."
 msgid_plural "How one slide gives way to the next. %d more effects come with Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: gutenberg/blocks/item-template/edit.js:1442
+#: gutenberg/blocks/item-template/edit.js:1462
 msgid "How one slide gives way to the next."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1458
-#: gutenberg/blocks/item-template/edit.js:1474
+#: gutenberg/blocks/item-template/edit.js:1478
+#: gutenberg/blocks/item-template/edit.js:1494
 msgid "Autoplay"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1475
+#: gutenberg/blocks/item-template/edit.js:1495
 msgid "Pauses while the visitor is on the carousel, and never runs for a visitor who asked for less motion."
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1491
+#: gutenberg/blocks/item-template/edit.js:1511
 msgid "Mode"
-msgstr ""
-
-#: gutenberg/blocks/item-template/edit.js:1496
-msgid "Slide by slide"
-msgstr ""
-
-#: gutenberg/blocks/item-template/edit.js:1504
-#: gutenberg/blocks/item-template/edit.js:1506
-msgid "Marquee"
 msgstr ""
 
 #: gutenberg/blocks/item-template/edit.js:1541
@@ -4344,7 +4391,11 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: gutenberg/blocks/item-template/edit.js:1874
+#: gutenberg/blocks/item-template/edit.js:1875
+msgid "No items to show. Publish some, or change the source or the filters in the Gallery Loop settings."
+msgstr ""
+
+#: gutenberg/blocks/item-template/edit.js:1879
 msgid "No results found."
 msgstr ""
 
@@ -4434,7 +4485,7 @@ msgstr ""
 msgid "A single row the visitor scrolls through."
 msgstr ""
 
-#: gutenberg/blocks/item-title/edit.js:54
+#: gutenberg/blocks/item-title/edit.js:58
 msgid "Gallery item title"
 msgstr ""
 
@@ -4467,27 +4518,27 @@ msgid "The bar answers a drag, and the arrow keys, Home and End when focused. Sw
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:11
-msgid "Carousel Dots (Experimental)"
+msgid "Carousel Dots"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:12
-msgid "One dot per slide, filled as the carousel moves. Block is experimental and will change in future releases. Please use with caution."
+msgid "One dot per slide, filled as the carousel moves."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:26
-msgid "Carousel Progress Bar (Experimental)"
+msgid "Carousel Progress Bar"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:27
-msgid "A single bar that fills as the carousel scrolls. Block is experimental and will change in future releases. Please use with caution."
+msgid "A single bar that fills as the carousel scrolls."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:41
-msgid "Carousel Counter (Experimental)"
+msgid "Carousel Counter"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/variations.js:42
-msgid "The slide on screen and how many there are, as a pair of numbers. Block is experimental and will change in future releases. Please use with caution."
+msgid "The slide on screen and how many there are, as a pair of numbers."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-nav/edit.js:93
@@ -4689,27 +4740,27 @@ msgid "Show label text"
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:11
-msgid "Pagination Paged (Experimental)"
+msgid "Pagination Paged"
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:12
-msgid "Displays paged pagination for Gallery Loop. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays paged pagination for Gallery Loop."
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:32
-msgid "Pagination Load More (Experimental)"
+msgid "Pagination Load More"
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:33
-msgid "Displays a load more button for pagination. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays a load more button for pagination."
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:50
-msgid "Pagination Infinite (Experimental)"
+msgid "Pagination Infinite"
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/variations.js:51
-msgid "Displays an infinite scroll pagination. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays an infinite scroll pagination."
 msgstr ""
 
 #: gutenberg/blocks/loop-query-total/edit.js:38
@@ -4772,71 +4823,90 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:57
+#: gutenberg/blocks/loop/edit.js:62
 msgid "Right-click Protection"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:58
+#: gutenberg/blocks/loop/edit.js:63
 msgid "Keep visitors from saving the pictures with a right click or by dragging them."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:217
+#: gutenberg/blocks/loop/edit.js:230
 #: gutenberg/extensions/items-count-all.js:93
 msgid "Ok, I understand"
 msgstr ""
 
 #. translators: %d: number of items a page should stay under.
-#: gutenberg/blocks/loop/edit.js:234
+#: gutenberg/blocks/loop/edit.js:247
 #, js-format
 msgid "Large galleries slow the page down. Keep the items per page under %d and add Load More or Infinite Scroll pagination."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:270
+#: gutenberg/blocks/loop/edit.js:332
+msgid "Add Load More"
+msgstr ""
+
+#. translators: %d: number of items shown on the first page.
+#: gutenberg/blocks/loop/edit.js:339
+#, js-format
+msgid "Only the first %d items show. Visitors cannot reach the rest without pagination."
+msgstr ""
+
+#: gutenberg/blocks/loop/edit.js:375
 msgid "A random order is held still by a seed in the page links, which page caches store as separate pages. Display all items, or order the gallery some other way, if the site is cached."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:317
-#: gutenberg/blocks/loop/edit.js:336
+#: gutenberg/blocks/loop/edit.js:424
+#: gutenberg/blocks/loop/edit.js:443
 msgid "Items per page"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:324
+#: gutenberg/blocks/loop/edit.js:431
 msgid "Render the whole gallery on a single page."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:337
+#: gutenberg/blocks/loop/edit.js:444
 msgid "How many items one page of the gallery carries."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:362
-#: gutenberg/blocks/loop/edit.js:371
+#: gutenberg/blocks/loop/edit.js:476
+#: gutenberg/blocks/loop/edit.js:485
 msgctxt "Number of posts to skip in a query"
 msgid "Offset"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:376
+#: gutenberg/blocks/loop/edit.js:490
 msgid "Skip this many items before the gallery begins."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:390
-#: gutenberg/blocks/loop/edit.js:395
+#: gutenberg/blocks/loop/edit.js:504
+#: gutenberg/blocks/loop/edit.js:509
 msgid "Max pages to show"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:396
+#: gutenberg/blocks/loop/edit.js:510
 msgid "Limit the pages you want to show, even if the query has more results. To show all pages use 0 (zero)."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:453
+#: gutenberg/blocks/loop/edit.js:567
 msgid "Source Settings"
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:456
+#: gutenberg/blocks/loop/edit.js:570
 msgid "This source is set up and working. Editing it here arrives in the next update."
 msgstr ""
 
-#: gutenberg/blocks/loop/edit.js:589
+#: gutenberg/blocks/loop/edit.js:758
 msgid "Change layout"
+msgstr ""
+
+#: gutenberg/blocks/loop/edit.js:765
+msgid "Items per page, pagination and what a click opens stay as they are."
+msgstr ""
+
+#: gutenberg/blocks/loop/index.js:23
+#: gutenberg/blocks/loop/start.js:264
+msgid "Gallery Loop"
 msgstr ""
 
 #: gutenberg/blocks/loop/lightbox-panel.js:79
@@ -4851,90 +4921,148 @@ msgstr ""
 msgid "Lightbox"
 msgstr ""
 
-#: gutenberg/blocks/loop/pattern-setup.js:175
+#: gutenberg/blocks/loop/pattern-setup.js:200
 msgid "Gallery layouts"
 msgstr ""
 
-#: gutenberg/blocks/loop/pattern-setup.js:214
-#: gutenberg/blocks/loop/start.js:373
+#: gutenberg/blocks/loop/pattern-setup.js:241
+#: gutenberg/blocks/loop/start.js:450
 msgid "Choose a layout"
 msgstr ""
 
-#: gutenberg/blocks/loop/pattern-setup.js:222
+#: gutenberg/blocks/loop/pattern-setup.js:249
 msgid "Search for a layout"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:50
+#: gutenberg/blocks/loop/start.js:51
 msgid "Posts, pages, portfolio items or any other post type."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:54
+#: gutenberg/blocks/loop/start.js:55
 msgid "Categories, tags or other terms, each with its image."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:58
+#: gutenberg/blocks/loop/start.js:59
 msgid "A feed from Instagram, YouTube, Flickr and more."
 msgstr ""
 
-#. translators: %s - what the source shows.
-#: gutenberg/blocks/loop/start.js:115
+#. translators: %1$s: What the source shows, %2$s: Pro plugin name.
+#: gutenberg/blocks/loop/start.js:139
 #, js-format
-msgid "%s Comes with Visual Portfolio Pro."
+msgid "%1$s Comes with %2$s."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:126
+#: gutenberg/blocks/loop/start.js:151
 msgid "Get Pro"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:133
+#: gutenberg/blocks/loop/start.js:158
 msgid "Back"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:216
-msgid "Gallery Loop"
-msgstr ""
-
-#: gutenberg/blocks/loop/start.js:217
+#: gutenberg/blocks/loop/start.js:265
 msgid "Choose where the gallery takes its items from."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:236
+#: gutenberg/blocks/loop/start.js:284
 msgid "Add images"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:237
-msgid "Upload images, a folder or a ZIP archive, choose them from the Media Library, or drop them here."
+#: gutenberg/blocks/loop/start.js:287
+msgid "Drop images, a folder or a ZIP archive here, or upload them."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:252
-msgid "Upload"
+#: gutenberg/blocks/loop/start.js:291
+msgid "Your account cannot upload files. Add an image by its URL."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:278
-msgid "Media Library"
-msgstr ""
-
-#: gutenberg/blocks/loop/start.js:286
-#: gutenberg/blocks/loop/start.js:288
+#: gutenberg/blocks/loop/start.js:319
+#: gutenberg/blocks/loop/start.js:321
 msgid "Other sources"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:300
+#: gutenberg/blocks/loop/start.js:333
 msgid "Show instead"
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:341
+#: gutenberg/blocks/loop/start.js:381
 msgid "Drop images to add them"
 msgstr ""
 
-#. translators: %d - number of images.
-#: gutenberg/blocks/loop/start.js:378
+#. translators: %1$d - images a preview shows, %2$d - number of images.
+#: gutenberg/blocks/loop/start.js:407
 #, js-format
-msgid "Your %d images in each layout. You can change it later."
+msgid "%1$d of your %2$d image in each layout. You can change it later."
+msgid_plural "%1$d of your %2$d images in each layout. You can change it later."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d - number of images.
+#: gutenberg/blocks/loop/start.js:420
+#, js-format
+msgid "Your %d image in each layout. You can change it later."
+msgid_plural "Your %d images in each layout. You can change it later."
+msgstr[0] ""
+msgstr[1] ""
+
+#: gutenberg/blocks/loop/start.js:454
+msgid "Your items in each layout. You can change it later."
 msgstr ""
 
-#: gutenberg/blocks/loop/start.js:384
-msgid "Your items in each layout. You can change it later."
+#: gutenberg/blocks/loop/variations.js:74
+msgid "Grid Gallery"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:75
+msgid "Images in equal cells of a fixed grid."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:82
+msgid "Masonry Gallery"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:83
+msgid "Columns of equal width, each image at its own height."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:90
+msgid "Tiles Gallery"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:91
+msgid "A mosaic of tiles in different sizes."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:98
+msgid "Justified Gallery"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:99
+msgid "Rows of an even height that fill the width, each image at its own proportions."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:108
+msgid "Carousel Gallery"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:109
+msgid "A row of slides the visitor scrolls through."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:120
+msgid "Posts Grid"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:121
+msgid "Your latest blog posts in a grid, each with its image, title, categories and date."
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:134
+msgid "Portfolio Grid"
+msgstr ""
+
+#: gutenberg/blocks/loop/variations.js:135
+msgid "Your latest portfolio projects in a grid, each with its image, title, categories and date."
 msgstr ""
 
 #: gutenberg/components/aspect-ratio/index.js:9
@@ -5017,32 +5145,32 @@ msgid "Add Media"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:402
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:77
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:81
 msgid "Additional media info"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:436
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:101
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:105
 msgid "File URL"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:447
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:112
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:116
 msgid "Attachment page"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:458
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:122
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:126
 msgid "Edit details"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:674
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:267
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:271
 msgid "Previous image"
 msgstr ""
 
 #: gutenberg/components/gallery-control/index.js:691
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:282
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:286
 msgid "Next image"
 msgstr ""
 
@@ -5100,9 +5228,11 @@ msgstr ""
 msgid "Less"
 msgstr ""
 
-#: gutenberg/components/pro-note/index.js:38
-msgid "This comes with Visual Portfolio Pro."
-msgid_plural "These come with Visual Portfolio Pro."
+#. translators: %s: Pro plugin name.
+#: gutenberg/components/pro-note/index.js:40
+#, js-format
+msgid "This comes with %s."
+msgid_plural "These come with %s."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -5144,15 +5274,15 @@ msgstr ""
 msgid "Popup Gallery"
 msgstr ""
 
-#: gutenberg/components/setup-wizard/index.js:284
+#: gutenberg/components/setup-wizard/index.js:281
 msgid "Skip Setup"
 msgstr ""
 
-#: gutenberg/components/setup-wizard/index.js:285
+#: gutenberg/components/setup-wizard/index.js:282
 msgid "Previous Step"
 msgstr ""
 
-#: gutenberg/components/setup-wizard/index.js:310
+#: gutenberg/components/setup-wizard/index.js:307
 msgid "Continue"
 msgstr ""
 
@@ -5168,8 +5298,10 @@ msgstr ""
 msgid "Reset to Saved Layout"
 msgstr ""
 
-#: gutenberg/custom-post-meta/image-focal-point.js:30
-msgid "Focal point will be used in Visual Portfolio layouts only:"
+#. translators: %s: Plugin name.
+#: gutenberg/custom-post-meta/image-focal-point.js:32
+#, js-format
+msgid "Focal point will be used in %s layouts only:"
 msgstr ""
 
 #. translators: %s: plugin name.
@@ -5236,39 +5368,41 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:241
-msgid "Or add the Saved Layout block to a page, or sync a Gallery Loop with it from the block’s menu."
+#. translators: %s: Plugin name.
+#: gutenberg/extensions/saved-layout-editor.js:243
+#, js-format
+msgid "Insert %s Saved Layout (Legacy) on a page or sync a Gallery Loop with this layout from the block menu."
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:256
+#: gutenberg/extensions/saved-layout-editor.js:260
 msgid "Not used on any page yet."
 msgstr ""
 
 #. translators: %d - number of pages.
-#: gutenberg/extensions/saved-layout-editor.js:265
+#: gutenberg/extensions/saved-layout-editor.js:269
 #, js-format
 msgid "Saving updates the synced gallery on %d page."
 msgid_plural "Saving updates the synced galleries on %d pages."
 msgstr[0] ""
 msgstr[1] ""
 
-#: gutenberg/extensions/saved-layout-editor.js:304
+#: gutenberg/extensions/saved-layout-editor.js:308
 msgid "Shortcodes inside page builders are not counted."
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:313
+#: gutenberg/extensions/saved-layout-editor.js:317
 msgid "Syncing"
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:317
+#: gutenberg/extensions/saved-layout-editor.js:321
 msgid "Galleries can change settings"
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:323
+#: gutenberg/extensions/saved-layout-editor.js:327
 msgid "Synced galleries always match this layout. Their settings are locked."
 msgstr ""
 
-#: gutenberg/extensions/saved-layout-editor.js:327
+#: gutenberg/extensions/saved-layout-editor.js:331
 msgid "A synced gallery can change any setting. Settings it did not change follow this layout."
 msgstr ""
 
@@ -5406,38 +5540,67 @@ msgstr ""
 msgid "Show Additional Shortcodes"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:49
-msgid "This is not a ZIP archive, or it is damaged."
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-import/index.js:53
-msgid "Encrypted files are not supported."
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-import/index.js:54
-msgid "This file is compressed in a way the browser cannot unpack."
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-import/index.js:215
+#: gutenberg/loop-sources/add-images/index.js:128
 msgid "Upload files or ZIP"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:227
+#: gutenberg/loop-sources/add-images/index.js:137
 msgid "Upload folder"
 msgstr ""
 
+#: gutenberg/loop-sources/add-images/index.js:142
+#: gutenberg/loop-sources/add-images/index.js:236
+msgid "Insert from URL"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/index.js:161
+msgid "Upload"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/index.js:165
+msgid "Add media"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/index.js:170
+msgid "More ways to add images"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/index.js:221
+msgid "Media Library"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/url-popover.js:40
+msgid "Paste or type URL"
+msgstr ""
+
+#: gutenberg/loop-sources/add-images/url-popover.js:48
+msgid "Apply"
+msgstr ""
+
+#: gutenberg/loop-sources/gallery-import/index.js:40
+msgid "This is not a ZIP archive, or it is damaged."
+msgstr ""
+
+#: gutenberg/loop-sources/gallery-import/index.js:44
+msgid "Encrypted files are not supported."
+msgstr ""
+
+#: gutenberg/loop-sources/gallery-import/index.js:45
+msgid "This file is compressed in a way the browser cannot unpack."
+msgstr ""
+
 #. translators: %1$d: files uploaded, %2$d: files in the import.
-#: gutenberg/loop-sources/gallery-import/index.js:299
+#: gutenberg/loop-sources/gallery-import/index.js:167
 #, js-format
 msgid "Uploaded %1$d of %2$d"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:303
+#: gutenberg/loop-sources/gallery-import/index.js:171
 msgid "Reading files…"
 msgstr ""
 
 #. translators: %d: number of files.
-#: gutenberg/loop-sources/gallery-import/index.js:323
+#: gutenberg/loop-sources/gallery-import/index.js:191
 #, js-format
 msgid "%d duplicate skipped."
 msgid_plural "%d duplicates skipped."
@@ -5445,7 +5608,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files.
-#: gutenberg/loop-sources/gallery-import/index.js:334
+#: gutenberg/loop-sources/gallery-import/index.js:202
 #, js-format
 msgid "%d unsupported file skipped."
 msgid_plural "%d unsupported files skipped."
@@ -5453,24 +5616,24 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files.
-#: gutenberg/loop-sources/gallery-import/index.js:345
+#: gutenberg/loop-sources/gallery-import/index.js:213
 #, js-format
 msgid "%d file canceled."
 msgid_plural "%d files canceled."
 msgstr[0] ""
 msgstr[1] ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:359
+#: gutenberg/loop-sources/gallery-import/index.js:227
 msgid "No images or videos found."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:363
-#: gutenberg/loop-sources/gallery-import/index.js:423
+#: gutenberg/loop-sources/gallery-import/index.js:231
+#: gutenberg/loop-sources/gallery-import/index.js:291
 msgid "Dismiss"
 msgstr ""
 
 #. translators: %d: number of images.
-#: gutenberg/loop-sources/gallery-import/index.js:376
+#: gutenberg/loop-sources/gallery-import/index.js:244
 #, js-format
 msgid "%d file added."
 msgid_plural "%d files added."
@@ -5478,14 +5641,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files.
-#: gutenberg/loop-sources/gallery-import/index.js:392
+#: gutenberg/loop-sources/gallery-import/index.js:260
 #, js-format
 msgid "%d file failed:"
 msgid_plural "%d files failed:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gutenberg/loop-sources/gallery-import/index.js:419
+#: gutenberg/loop-sources/gallery-import/index.js:287
 msgid "Retry failed"
 msgstr ""
 
@@ -5514,110 +5677,94 @@ msgid "Remove %s"
 msgstr ""
 
 #. translators: %1$d: image width, %2$d: image height.
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:91
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:95
 #, js-format
 msgid "%1$d by %2$d pixels"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:183
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:187
 msgid "Image uploaded to the Media Library."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:193
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:197
 msgid "The image could not be uploaded."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:211
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:215
 msgid "Upload to Media Library"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:262
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:266
 msgid "Image Settings"
 msgstr ""
 
 #. translators: %1$d: current image, %2$d: number of images.
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:274
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:278
 #, js-format
 msgid "Image %1$d of %2$d"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:370
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:373
 msgid "Alt text"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:371
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:374
 msgid "Describes the picture to someone who cannot see it. Left empty, the alt text from the media library is used."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:389
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:392
 msgid "What the gallery filter offers. Type anything and press Enter."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:421
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:424
 msgid "Link URL"
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:422
+#: gutenberg/loop-sources/gallery-manager/image-settings-modal.js:425
 msgid "Where the item links to. Left empty, it opens the image in the popup."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/index.js:66
+#: gutenberg/loop-sources/gallery-manager/index.js:57
 msgid "To reorder an image, press Space or Enter, move it with the arrow keys, then press Space or Enter again. Press Escape to cancel."
 msgstr ""
 
 #. translators: %d: position of the image in the gallery.
-#: gutenberg/loop-sources/gallery-manager/index.js:75
+#: gutenberg/loop-sources/gallery-manager/index.js:66
 #, js-format
 msgid "Picked up image %d."
 msgstr ""
 
 #. translators: %d: position the image would move to.
-#: gutenberg/loop-sources/gallery-manager/index.js:82
+#: gutenberg/loop-sources/gallery-manager/index.js:73
 #, js-format
 msgid "Image moved to position %d."
 msgstr ""
 
 #. translators: %d: final position of the image.
-#: gutenberg/loop-sources/gallery-manager/index.js:93
+#: gutenberg/loop-sources/gallery-manager/index.js:84
 #, js-format
 msgid "Image dropped at position %d."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/index.js:99
+#: gutenberg/loop-sources/gallery-manager/index.js:90
 msgid "Image dropped."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/index.js:101
+#: gutenberg/loop-sources/gallery-manager/index.js:92
 msgid "Reordering cancelled."
 msgstr ""
 
-#: gutenberg/loop-sources/gallery-manager/index.js:245
-msgid "Drag images, a folder or a ZIP archive, upload new ones or pick from your media library."
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-manager/index.js:303
-msgid "Add media"
+#: gutenberg/loop-sources/gallery-manager/index.js:247
+msgid "or drop images, a folder or a ZIP here"
 msgstr ""
 
 #. translators: %d: number of images in the gallery.
-#: gutenberg/loop-sources/gallery-manager/index.js:336
+#: gutenberg/loop-sources/gallery-manager/index.js:308
 #, js-format
 msgid "%d image"
 msgid_plural "%d images"
 msgstr[0] ""
 msgstr[1] ""
-
-#: gutenberg/loop-sources/gallery-manager/insert-from-url.js:41
-msgid "Insert from URL"
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-manager/insert-from-url.js:62
-msgid "Paste or type URL"
-msgstr ""
-
-#: gutenberg/loop-sources/gallery-manager/insert-from-url.js:73
-msgid "Apply"
-msgstr ""
 
 #: gutenberg/loop-sources/images.js:44
 #: gutenberg/loop-sources/posts.js:93
@@ -5739,7 +5886,7 @@ msgstr ""
 
 #: gutenberg/loop-sources/posts.js:749
 #: gutenberg/loop-sources/posts.js:754
-#: gutenberg/utils/item-format-badge/index.js:213
+#: gutenberg/utils/item-format-badge/index.js:139
 msgid "Formats"
 msgstr ""
 
@@ -5842,38 +5989,38 @@ msgctxt "Image scaling options"
 msgid "Scale"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:92
+#: gutenberg/utils/item-format-badge/index.js:41
 msgid "Top left"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:93
+#: gutenberg/utils/item-format-badge/index.js:42
 msgid "Top right"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:94
+#: gutenberg/utils/item-format-badge/index.js:43
 msgid "Bottom left"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:95
+#: gutenberg/utils/item-format-badge/index.js:44
 msgid "Bottom right"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:261
-#: gutenberg/utils/item-format-badge/index.js:267
+#: gutenberg/utils/item-format-badge/index.js:187
+#: gutenberg/utils/item-format-badge/index.js:193
 msgid "Format badge"
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:268
+#: gutenberg/utils/item-format-badge/index.js:194
 msgid "Marks video, audio and gallery items with an icon."
 msgstr ""
 
-#: gutenberg/utils/item-format-badge/index.js:285
+#: gutenberg/utils/item-format-badge/index.js:211
 msgid "Badge position"
 msgstr ""
 
 #: gutenberg/block-saved/block.json
 msgctxt "block title"
-msgid "Visual Portfolio Saved Layout"
+msgid "Visual Portfolio Saved Layout (Legacy)"
 msgstr ""
 
 #: gutenberg/block-saved/block.json
@@ -5902,7 +6049,7 @@ msgstr ""
 
 #: gutenberg/block/block.json
 msgctxt "block title"
-msgid "Visual Portfolio"
+msgid "Visual Portfolio (Legacy)"
 msgstr ""
 
 #: gutenberg/block/block.json
@@ -5930,82 +6077,88 @@ msgstr ""
 
 #: gutenberg/blocks/item-author/block.json
 msgctxt "block title"
-msgid "Gallery Item Author (Experimental)"
+msgid "Gallery Item Author"
 msgstr ""
 
 #: gutenberg/blocks/item-author/block.json
 msgctxt "block description"
-msgid "Displays the author of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the author of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-categories/block.json
 msgctxt "block title"
-msgid "Gallery Item Categories (Experimental)"
+msgid "Gallery Item Categories"
 msgstr ""
 
 #: gutenberg/blocks/item-categories/block.json
 msgctxt "block description"
-msgid "Displays the categories of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the categories of a gallery item."
+msgstr ""
+
+#: gutenberg/blocks/item-categories/block.json
+#: gutenberg/blocks/item-title/block.json
+msgctxt "block style label"
+msgid "Animated underline"
 msgstr ""
 
 #: gutenberg/blocks/item-cover/block.json
 msgctxt "block title"
-msgid "Gallery Item Cover (Experimental)"
+msgid "Gallery Item Cover"
 msgstr ""
 
 #: gutenberg/blocks/item-cover/block.json
 msgctxt "block description"
-msgid "Displays the image of a gallery item as a background, with blocks on top of it. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the image of a gallery item as a background, with blocks on top of it."
 msgstr ""
 
 #: gutenberg/blocks/item-date/block.json
 msgctxt "block title"
-msgid "Gallery Item Date (Experimental)"
+msgid "Gallery Item Date"
 msgstr ""
 
 #: gutenberg/blocks/item-date/block.json
 msgctxt "block description"
-msgid "Displays the publish or last modified date of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the publish or last modified date of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-description/block.json
 msgctxt "block title"
-msgid "Gallery Item Description (Experimental)"
+msgid "Gallery Item Description"
 msgstr ""
 
 #: gutenberg/blocks/item-description/block.json
 msgctxt "block description"
-msgid "Displays the description of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the description of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-image/block.json
 msgctxt "block title"
-msgid "Gallery Item Image (Experimental)"
+msgid "Gallery Item Image"
 msgstr ""
 
 #: gutenberg/blocks/item-image/block.json
 msgctxt "block description"
-msgid "Displays the image of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the image of a gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-meta/block.json
 msgctxt "block title"
-msgid "Gallery Item Meta (Experimental)"
+msgid "Gallery Item Meta"
 msgstr ""
 
 #: gutenberg/blocks/item-meta/block.json
 msgctxt "block description"
-msgid "Displays a meta value of a gallery item, such as its comments, views or reading time. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays a meta value of a gallery item, such as its comments, views or reading time."
 msgstr ""
 
 #: gutenberg/blocks/item-read-more/block.json
 msgctxt "block title"
-msgid "Gallery Item Read More (Experimental)"
+msgid "Gallery Item Read More"
 msgstr ""
 
 #: gutenberg/blocks/item-read-more/block.json
 msgctxt "block description"
-msgid "Displays a link to the gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays a link to the gallery item."
 msgstr ""
 
 #: gutenberg/blocks/item-read-more/block.json
@@ -6022,32 +6175,37 @@ msgstr ""
 
 #: gutenberg/blocks/item-template/block.json
 msgctxt "block title"
-msgid "Gallery Item Template (Experimental)"
+msgid "Gallery Item Template"
 msgstr ""
 
 #: gutenberg/blocks/item-template/block.json
 msgctxt "block description"
-msgid "Contains the block elements used to render a gallery item, like the image, title, description and more. Block is experimental and will change in future releases. Please use with caution."
+msgid "Contains the block elements used to render a gallery item, like the image, title, description and more."
 msgstr ""
 
 #: gutenberg/blocks/item-title/block.json
 msgctxt "block title"
-msgid "Gallery Item Title (Experimental)"
+msgid "Gallery Item Title"
 msgstr ""
 
 #: gutenberg/blocks/item-title/block.json
 msgctxt "block description"
-msgid "Displays the title of a gallery item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays the title of a gallery item."
+msgstr ""
+
+#: gutenberg/blocks/item-title/block.json
+msgctxt "block style label"
+msgid "Numbered"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-autoplay/block.json
 msgctxt "block title"
-msgid "Carousel Play and Pause (Experimental)"
+msgid "Carousel Play and Pause"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-autoplay/block.json
 msgctxt "block description"
-msgid "Stops a carousel gallery that moves on its own, and starts it again. Block is experimental and will change in future releases. Please use with caution."
+msgid "Stops a carousel gallery that moves on its own, and starts it again."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-autoplay/block.json
@@ -6112,12 +6270,12 @@ msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/block.json
 msgctxt "block title"
-msgid "Carousel Indicator (Experimental)"
+msgid "Carousel Indicator"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/block.json
 msgctxt "block description"
-msgid "Says which slide of a carousel gallery is on screen, as dots or as a bar. Block is experimental and will change in future releases. Please use with caution."
+msgid "Says which slide of a carousel gallery is on screen, as dots or as a bar."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-indicator/block.json
@@ -6143,12 +6301,12 @@ msgstr ""
 
 #: gutenberg/blocks/loop-carousel-nav/block.json
 msgctxt "block title"
-msgid "Carousel Navigation (Experimental)"
+msgid "Carousel Navigation"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-nav/block.json
 msgctxt "block description"
-msgid "Holds the controls of a carousel gallery in one row. Block is experimental and will change in future releases. Please use with caution."
+msgid "Holds the controls of a carousel gallery in one row."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-nav/block.json
@@ -6163,12 +6321,12 @@ msgstr ""
 
 #: gutenberg/blocks/loop-carousel-next/block.json
 msgctxt "block title"
-msgid "Carousel Next Slide (Experimental)"
+msgid "Carousel Next Slide"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-next/block.json
 msgctxt "block description"
-msgid "Moves a carousel gallery on one slide. Block is experimental and will change in future releases. Please use with caution."
+msgid "Moves a carousel gallery on one slide."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-next/block.json
@@ -6184,12 +6342,12 @@ msgstr ""
 
 #: gutenberg/blocks/loop-carousel-previous/block.json
 msgctxt "block title"
-msgid "Carousel Previous Slide (Experimental)"
+msgid "Carousel Previous Slide"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-previous/block.json
 msgctxt "block description"
-msgid "Moves a carousel gallery back one slide. Block is experimental and will change in future releases. Please use with caution."
+msgid "Moves a carousel gallery back one slide."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-previous/block.json
@@ -6199,12 +6357,12 @@ msgstr ""
 
 #: gutenberg/blocks/loop-carousel-thumbnails/block.json
 msgctxt "block title"
-msgid "Carousel Thumbnails (Experimental)"
+msgid "Carousel Thumbnails"
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-thumbnails/block.json
 msgctxt "block description"
-msgid "A strip of small pictures a carousel gallery can be steered by. Block is experimental and will change in future releases. Please use with caution."
+msgid "A strip of small pictures a carousel gallery can be steered by."
 msgstr ""
 
 #: gutenberg/blocks/loop-carousel-thumbnails/block.json
@@ -6229,27 +6387,27 @@ msgstr ""
 
 #: gutenberg/blocks/loop-filter-item/block.json
 msgctxt "block description"
-msgid "Displays individual filter item. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays individual filter item."
 msgstr ""
 
 #: gutenberg/blocks/loop-filter/block.json
 msgctxt "block title"
-msgid "Gallery Filter (Experimental)"
+msgid "Gallery Filter"
 msgstr ""
 
 #: gutenberg/blocks/loop-filter/block.json
 msgctxt "block description"
-msgid "Displays category filter buttons for the gallery loop. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays category filter buttons for the gallery loop."
 msgstr ""
 
 #: gutenberg/blocks/loop-no-results/block.json
 msgctxt "block title"
-msgid "No Results (Experimental)"
+msgid "No Results"
 msgstr ""
 
 #: gutenberg/blocks/loop-no-results/block.json
 msgctxt "block description"
-msgid "Contains the block elements used to render content when no gallery items are found. Block is experimental and will change in future releases. Please use with caution."
+msgid "Contains the block elements used to render content when no gallery items are found."
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination-end/block.json
@@ -6304,52 +6462,52 @@ msgstr ""
 
 #: gutenberg/blocks/loop-pagination/block.json
 msgctxt "block title"
-msgid "Gallery Pagination (Experimental)"
+msgid "Gallery Pagination"
 msgstr ""
 
 #: gutenberg/blocks/loop-pagination/block.json
 msgctxt "block description"
-msgid "Displays pagination wrapper which can include paged, load more and infinite scroll pagination. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays pagination wrapper which can include paged, load more and infinite scroll pagination."
 msgstr ""
 
 #: gutenberg/blocks/loop-query-total/block.json
 msgctxt "block title"
-msgid "Gallery Query Total (Experimental)"
+msgid "Gallery Query Total"
 msgstr ""
 
 #: gutenberg/blocks/loop-query-total/block.json
 msgctxt "block description"
-msgid "Displays how many items the gallery found, or which of them are on screen. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays how many items the gallery found, or which of them are on screen."
 msgstr ""
 
 #: gutenberg/blocks/loop-search/block.json
 msgctxt "block title"
-msgid "Gallery Search (Experimental)"
+msgid "Gallery Search"
 msgstr ""
 
 #: gutenberg/blocks/loop-search/block.json
 msgctxt "block description"
-msgid "Lets visitors search the items of Gallery Loop. Block is experimental and will change in future releases. Please use with caution."
+msgid "Lets visitors search the items of Gallery Loop."
 msgstr ""
 
 #: gutenberg/blocks/loop-sort/block.json
 msgctxt "block title"
-msgid "Gallery Sort (Experimental)"
+msgid "Gallery Sort"
 msgstr ""
 
 #: gutenberg/blocks/loop-sort/block.json
 msgctxt "block description"
-msgid "Displays sort options for Gallery Loop. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays sort options for Gallery Loop."
 msgstr ""
 
 #: gutenberg/blocks/loop/block.json
 msgctxt "block title"
-msgid "Gallery Loop (Experimental)"
+msgid "Gallery Loop"
 msgstr ""
 
 #: gutenberg/blocks/loop/block.json
 msgctxt "block description"
-msgid "Display gallery loop. Block is experimental and will change in future releases. Please use with caution."
+msgid "Displays images, posts or other content as a gallery in a grid, masonry, tiles, justified or carousel layout."
 msgstr ""
 
 #: gutenberg/blocks/loop/block.json

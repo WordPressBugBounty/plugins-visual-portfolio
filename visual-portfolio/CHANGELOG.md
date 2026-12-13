@@ -2,6 +2,48 @@
 
 All notable changes to this project will be documented in this file.
 
+= 4.0.0 - Dec 13, 2026 =
+
+* made Gallery Loop the main block for new galleries on WordPress 7.1 and later
+* renamed the older blocks to Visual Portfolio (Legacy) and Visual Portfolio Saved Layout (Legacy). Existing galleries keep working without conversion
+* added a warning on WordPress 6.6 through 7.0 when a page contains a Gallery Loop that needs WordPress 7.1 to display
+* improved Gallery Loop:
+  * added Grid Gallery, Masonry Gallery, Tiles Gallery, Justified Gallery and Carousel Gallery to the block inserter in place of the old layout shortcuts
+  * added Posts Grid and Portfolio Grid to start a gallery with the latest posts or projects
+  * changed new galleries to start at wide width and kept the width of existing galleries
+  * added the option to start with an image URL and grouped upload and import options beside the Media Library button
+  * changed layout previews to show up to twelve of your own images
+  * fixed Change layout losing the gallery name, pagination, number of items per page and what happens when you click an image
+  * added Animated underline to item titles and categories and Numbered to item titles
+  * added a prompt to insert Load More when a gallery has more items than fit on one page
+  * fixed photos jumping as Justified galleries load and losing your place when loading more photos in long galleries
+  * fixed carousels covering sticky menus and the current slide indicator blending into dark backgrounds
+  * fixed galleries showing unrelated posts when their content source was unavailable
+  * fixed missing gallery styles on blank page builder templates and in Elementor previews
+  * reduced the scripts and styles loaded by galleries without a carousel and by Saved Layout shortcodes
+* made the built-in lightbox the default for older galleries and WordPress image links, keeping existing lightbox choices
+* fixed gallery links opening the image file instead of the lightbox when a cache plugin combines scripts
+* fixed unpublished Saved Layouts appearing on public pages
+* fixed shortcodes, Elementor and WPBakery showing the original Saved Layout on translated WPML pages
+* fixed Legacy galleries losing custom Fade colors when saved again
+* fixed Portfolio archives using the wrong page template and missing project categories after conversion to Gallery Loop
+* fixed unknown portfolio category and tag URLs showing an archive instead of a 404 page
+* security: kept square brackets in gallery links as text when a theme or plugin filters the gallery markup
+* **Pro:**
+* made Pro settings read-only without an active license after the 14-day grace period. Published galleries keep working
+* added Carousel Caption to show the current slide's category and title beside the controls, with optional animation
+* added Focus, Folio and Hybrid styles for Justified galleries
+* improved Photo Proofing:
+  * added selection and submission from the lightbox
+  * added Load More to new proofing galleries
+  * kept photos in the order you picked them and showed them as they upload
+  * kept original filenames for clients and for copying selections even when WordPress renames a file
+  * fixed drafts failing to save below the minimum selection and incorrect selection counts in galleries with other content
+* added Visual Portfolio Lightbox support to Legacy Pro galleries
+* fixed deleting the free plugin removing access to Projects and Saved Layouts while Pro was active
+* fixed White Label showing the original plugin name in the editor and admin notices
+* security: kept social feed content and visitor input as text when other plugins filter the output
+
 = 3.12.2 - Dec 11, 2026 =
 
 * security: fixed shortcode execution in gallery links and in Gallery Loop filter and sort dropdowns
@@ -16,7 +58,7 @@ All notable changes to this project will be documented in this file.
 
 = 3.12.0 - Nov 23, 2026 =
 
-* improved the experimental Gallery Loop blocks:
+* improved the Gallery Loop blocks:
   * updated Justified and Masonry layouts to reflow as the window resizes
   * added an option to stretch the last row of a Justified gallery across the full width
   * enabled Repeat for carousel slides of different widths
@@ -38,7 +80,7 @@ All notable changes to this project will be documented in this file.
 
 = 3.11.0 - Nov 17, 2026 =
 
-* improved the experimental Gallery Loop blocks:
+* improved the Gallery Loop blocks:
   * added Saved Layouts built from Gallery Loop blocks. A gallery syncs with one from its block menu, takes the layout's item design and lightbox, and keeps its own images or posts. A setting changed on the page is marked and can be reset to the layout, and a locked layout allows no changes
   * added the Saved Layouts library, with live previews, the pages each layout is used on, filters, duplicate, copy shortcode, export and import. A layout deleted for good leaves the galleries synced with it looking as they did
   * added Gallery Loop to the block switcher of the Visual Portfolio and Saved Layout blocks, which converts a legacy gallery with its source, layout, skin, filter, sort, search and pagination
@@ -91,7 +133,7 @@ All notable changes to this project will be documented in this file.
 
 = 3.10.0 - Nov 9, 2026 =
 
-* improved the experimental Gallery Loop blocks:
+* improved the Gallery Loop blocks:
   * changed the start of a new gallery: add its images first, by upload, Media Library or a drop, then pick a layout from previews drawn with those images. Posts, Taxonomies and Social sit in an "Other sources" menu
   * changed a new image gallery to show all its images on one page and open a picture larger
   * changed "Change layout" in the toolbar to show on every loop with blocks. Picking a layout replaces the blocks, and undo works
@@ -147,7 +189,7 @@ All notable changes to this project will be documented in this file.
 
 * added WordPress 7.2 compatibility
 * raised the minimum PHP requirement to 8.3
-* improved the experimental Gallery Loop blocks:
+* improved the Gallery Loop blocks:
   * added Carousel Navigation, Previous, Next, Indicator, Autoplay and Thumbnails blocks, placed anywhere inside the loop
   * added Query Total and End of List blocks, and a Gallery Search block whose search comes with Pro
   * added the Fade carousel effect, and carousel effects in browsers without scroll-driven animations
@@ -170,7 +212,7 @@ All notable changes to this project will be documented in this file.
 * fixed the block editor preview breaking on galleries with a few hundred images
 * fixed the welcome screen being skipped right after activation
 * **Pro:**
-* improved the experimental Gallery Loop blocks:
+* improved the Gallery Loop blocks:
   * added albums, image effects, tilt, caption move, hover media, video thumbnails, deep links, right-click protection, watermarks and Quick View
   * added a marquee mode to the carousel autoplay
   * added the Cover, Reveal, Warp, Drop and Stack carousel effects, with more transitions and rows
@@ -200,7 +242,7 @@ All notable changes to this project will be documented in this file.
 
 = 3.8.0 - Aug 26, 2026 =
 
-* added Gallery Item blocks for building the item template inside the experimental Gallery Loop: Image, Title, Description, Date, Author, Categories, Read More, Cover and Meta
+* added Gallery Item blocks for building the item template inside the Gallery Loop: Image, Title, Description, Date, Author, Categories, Read More, Cover and Meta
 * added WordPress 7.1 compatibility
 * improved gallery loading speed on portfolios with many images
 * fixed Load More fetching the next page and adding nothing, on sites whose markup contains `<body` inside inline CSS or JavaScript
@@ -323,7 +365,7 @@ All notable changes to this project will be documented in this file.
 * fixed RSS feed generation for portfolio archives
 * fixed controls persistence and rendering in Saved Layouts
 * fixed taxonomy filter counts to use actual query results
-* fixed experimental filter block to work with nested loop blocks
+* fixed the filter block to work with nested loop blocks
 * skip lazy loading from applying to images with fetchpriority="high" attribute
 * **Pro:**
 * migrated VK to new api domain
@@ -333,8 +375,7 @@ All notable changes to this project will be documented in this file.
 
 = 3.3.16 - Jun 26, 2025 =
 
-* started our way to transition to modern blocks. Added new **experimental** blocks:
-  * DON'T USE THESE BLOCKS ON PRODUCTION! Development is still in progress and we may break these blocks.
+* started our way to transition to modern blocks. Added these blocks:
   * Gallery Loop
   * Filter by Category
   * Pagination Wrapper

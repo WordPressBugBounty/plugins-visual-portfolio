@@ -1,5 +1,4 @@
 import { LOOP_POPUP_OPEN } from './open';
-import { openReuse } from './reuse';
 
 const { VPData } = window;
 const useReuse = !VPData.pro || VPData.loopLightbox === 'reuse';
@@ -11,6 +10,9 @@ const LOOP_SELECTOR = '.vp-block-loop';
 
 const galleries = new WeakMap();
 let lastUid = 0;
+if (useReuse) {
+	window.VPPopupAPI.preloadReuse();
+}
 
 /**
  * The stand-in for the gallery instance of a loop, one per loop element.
@@ -40,11 +42,22 @@ function getGallery(loop) {
 				const $item = window.jQuery?.(loop);
 				$item?.trigger(`${event}.vpf`, args);
 				$item?.trigger(`${event}.vpf-uid-${gallery.uid}`, args);
+
+				const name = event.replace(
+					/[A-Z]/g,
+					(letter) => `-${letter.toLowerCase()}`
+				);
+				loop.dispatchEvent(
+					new window.CustomEvent(`vp-${name}`, {
+						bubbles: true,
+						detail: args,
+					})
+				);
 			},
 		};
 
 		if (useReuse) {
-			gallery[LOOP_POPUP_OPEN] = openReuse;
+			gallery[LOOP_POPUP_OPEN] = window.VPPopupAPI.openReuse;
 		}
 
 		galleries.set(loop, gallery);
@@ -101,7 +114,18 @@ document.addEventListener('click', (event) => {
 	if (!useReuse) {
 		event.preventDefault();
 		VPPopupAPI.open(items, index, gallery);
-	} else if (VPPopupAPI.open(items, index, gallery) !== false) {
-		event.preventDefault();
+		return;
 	}
+
+	const opened = VPPopupAPI.open(items, index, gallery);
+	if (opened === false) {
+		return;
+	}
+
+	event.preventDefault();
+	Promise.resolve(opened).then((result) => {
+		if (result === false && trigger.isConnected) {
+			window.location.assign(trigger.href);
+		}
+	});
 });

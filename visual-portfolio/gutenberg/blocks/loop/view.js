@@ -5,6 +5,8 @@ import {
 	withSyncEvent,
 } from '@wordpress/interactivity';
 
+import { watchImages } from './image-loading';
+
 /**
  * The front end of the whole Gallery Loop family - the loop wrapper, its filter,
  * sort and pagination controls and the item template all run on this one store.
@@ -24,8 +26,9 @@ const PAGINATION_SELECTOR = '.vp-block-loop-pagination';
 const TRIGGER_SELECTOR = '.vp-block-loop-pagination-trigger';
 const END_SELECTOR = '.vp-block-loop-pagination-end';
 const RANGE_SELECTOR = '.vp-block-loop-query-total[data-vp-range-text]';
-const THUMBS_SELECTOR = '.vp-block-loop-carousel-thumbnails';
-const THUMB_SELECTOR = '.vp-block-loop-carousel-thumb';
+const SLIDE_CONTROLS_SELECTOR =
+	'.vp-block-loop-carousel-thumbnails, [data-vp-carousel-control][data-vp-append-slides]';
+const SLIDE_TARGET_SELECTOR = ':scope > [data-vp-slide]';
 
 // What a fetch of the next page came to. Only the infinite observer reads them:
 // it has to know whether asking again could ever answer differently.
@@ -136,21 +139,22 @@ function isPlainActivation(event) {
  * Hand the focus to the first link or button inside an element, or to the
  * element itself when it holds none.
  *
- * @param {HTMLElement} element The list after a swap, or the first item a Load
- *                             More appended.
+ * @param {HTMLElement} element   The list after a swap, or the first item a
+ *                               Load More appended.
+ * @param {Object}      [options] Focus options.
  */
-function focusIn(element) {
+function focusIn(element, options) {
 	const target = element.querySelector('a[href], button');
 
 	if (target) {
-		target.focus();
+		target.focus(options);
 		return;
 	}
 
 	// Items that hold no link at all still have to catch the focus rather than
 	// drop it on the body.
 	element.setAttribute('tabindex', '-1');
-	element.focus();
+	element.focus(options);
 }
 
 /**
@@ -339,8 +343,8 @@ function appendItems(list, nextList) {
 }
 
 /**
- * The Load More and infinite triggers of a loop, leaving out those of a loop
- * nested in one of its items. A loop may hold several, all leading to one page.
+ * The Load More and infinite triggers of a loop, excluding nested loops.
+ * A loop may hold several, all leading to one page.
  *
  * @param {HTMLElement} loop Loop wrapper.
  *
@@ -377,7 +381,7 @@ function rearmInfiniteTriggers(loop) {
  * @param {HTMLElement} loop     Loop wrapper.
  */
 function advanceTrigger(trigger, nextLoop, loop) {
-	const next = nextLoop.querySelector(TRIGGER_SELECTOR);
+	const [next] = getLoopTriggers(nextLoop);
 	const href = next ? next.getAttribute('href') : '';
 	const previousHref = trigger.getAttribute('href');
 
@@ -458,20 +462,15 @@ function advanceRanges(loop, nextLoop) {
 }
 
 /**
- * Give every Carousel Thumbnails strip of a loop the thumbnails of the page
- * just loaded.
- *
- * The fetched page rendered a strip for its own items, with the pictures,
- * sizes and loading attributes the server gives this one, so its buttons are
- * moved over and only renamed: the slides they name follow the ones already
- * here.
+ * Each strip renders one target per slide, numbered from zero on every
+ * page. Keep the server markup, but count from the end of the current strip.
  *
  * @param {HTMLElement} loop     Loop wrapper.
  * @param {HTMLElement} nextLoop Loop of the fetched page.
  */
-function advanceThumbnails(loop, nextLoop) {
+function advanceSlideControls(loop, nextLoop) {
 	const own = (root) =>
-		Array.from(root.querySelectorAll(THUMBS_SELECTOR)).filter(
+		Array.from(root.querySelectorAll(SLIDE_CONTROLS_SELECTOR)).filter(
 			(strip) => strip.closest(LOOP_SELECTOR) === root
 		);
 	const nextStrips = own(nextLoop);
@@ -479,29 +478,34 @@ function advanceThumbnails(loop, nextLoop) {
 	own(loop).forEach((strip, index) => {
 		const next = nextStrips[index];
 
-		if (!next) {
+		if (
+			!next ||
+			next.dataset.vpCarouselControl !== strip.dataset.vpCarouselControl
+		) {
 			return;
 		}
 
-		const offset = strip.querySelectorAll(THUMB_SELECTOR).length;
-		const label = strip.dataset.vpThumbLabel || '';
-		const added = Array.from(next.querySelectorAll(THUMB_SELECTOR));
+		const offset = strip.querySelectorAll(SLIDE_TARGET_SELECTOR).length;
+		const label = strip.dataset.vpThumbLabel;
+		const added = Array.from(next.querySelectorAll(SLIDE_TARGET_SELECTOR));
 
-		added.forEach((thumb, position) => {
+		added.forEach((target, position) => {
 			const slide = offset + position;
 
-			thumb.dataset.vpSlide = String(slide);
-			thumb.setAttribute('aria-current', 'false');
-			thumb.setAttribute(
-				'aria-label',
-				label.replace('%d', String(slide + 1))
-			);
-			strip.appendChild(thumb);
+			target.dataset.vpSlide = String(slide);
+			target.setAttribute('aria-current', 'false');
+			if (label) {
+				target.setAttribute(
+					'aria-label',
+					label.replace('%d', String(slide + 1))
+				);
+			}
+			strip.appendChild(target);
 		});
 
 		registerUndo(loop, () => {
-			added.forEach((thumb) => {
-				thumb.remove();
+			added.forEach((target) => {
+				target.remove();
 			});
 		});
 	});
@@ -593,6 +597,13 @@ async function loadNextPage(trigger, context, byClick) {
 			throw new Error('The loaded page carries no gallery items.');
 		}
 
+		// Laying the list out again moves its items for a moment, and Chrome's
+		// scroll anchoring moves the page after the item it anchors to. The
+		// last item shown so far, next to where the reader is, is read first,
+		// so a page the browser scrolled can bring it back to the same place.
+		const shown = list.lastElementChild;
+		const shownTop = shown?.getBoundingClientRect().top;
+		const { scrollY } = window;
 		const added = appendItems(list, nextList);
 
 		registerUndo(loop, () => {
@@ -608,6 +619,10 @@ async function loadNextPage(trigger, context, byClick) {
 		// the view to the new items.
 		const hadFocus =
 			byClick && trigger.contains(window.document.activeElement);
+		const followsFocus =
+			window.document.activeElement.matches(':focus-visible') ||
+			trigger.compareDocumentPosition(list) &
+				window.Node.DOCUMENT_POSITION_FOLLOWING;
 
 		getLoopTriggers(loop).forEach((loopTrigger) => {
 			// On the last page, the pagination of an earlier one may have taken
@@ -617,14 +632,31 @@ async function loadNextPage(trigger, context, byClick) {
 			}
 		});
 		advanceRanges(loop, nextLoop);
-		advanceThumbnails(loop, nextLoop);
+		advanceSlideControls(loop, nextLoop);
 		refreshLayout(list);
+
+		const shift = shown ? shown.getBoundingClientRect().top - shownTop : 0;
+
+		if (window.scrollY !== scrollY && Math.abs(shift) >= 1) {
+			window.scrollTo({
+				left: window.scrollX,
+				top: window.scrollY + shift,
+				behavior: 'instant',
+			});
+		}
+
 		announceUpdate(context);
 
 		// The last page took the trigger away. The first of the items that
-		// arrived is where the visitor was going.
+		// arrived is where the visitor was going. When it arrived below the
+		// screen, the view follows it for a keyboard and from a Load More above
+		// the items. A click under the items leaves the reader where they are.
 		if (hadFocus && !trigger.isConnected && added.length) {
-			focusIn(added[0]);
+			focusIn(added[0], {
+				preventScroll:
+					!followsFocus ||
+					added[0].getBoundingClientRect().top < window.innerHeight,
+			});
 		}
 
 		announceLoaded(loop, href, 'append');
@@ -902,6 +934,8 @@ store('visual-portfolio/loop', {
 		}),
 	},
 	callbacks: {
+		watchImages: () => watchImages(getElement().ref),
+
 		/**
 		 * Load the next page as the trigger comes into view.
 		 *

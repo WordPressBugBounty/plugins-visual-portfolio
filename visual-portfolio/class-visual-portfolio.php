@@ -2,8 +2,9 @@
 /**
  * Plugin Name:  Visual Portfolio
  * Description:  Gallery and portfolio plugin with gallery blocks and layouts for the editor.
- * Version:      3.12.2
+ * Version:      4.0.0
  * Requires at least: 6.6
+ * Requires PHP:  8.3
  * Plugin URI:   https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
  * Author:       Visual Portfolio Team
  * Author URI:   https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
@@ -79,8 +80,32 @@ if (
 
 unset( $vpf_active_plugins );
 
+if ( PHP_VERSION_ID < 80300 && ! defined( 'VISUAL_PORTFOLIO_PRO' ) ) {
+	add_action(
+		'all_admin_notices',
+		static function () {
+			$plugin = plugin_basename( __FILE__ );
+			if ( ! is_plugin_active( $plugin ) ) {
+				return;
+			}
+
+			$network_active = is_plugin_active_for_network( $plugin );
+			if ( ! current_user_can( $network_active ? 'manage_network_plugins' : 'activate_plugins' ) ) {
+				return;
+			}
+
+			deactivate_plugins( $plugin, true );
+			wp_admin_notice(
+				esc_html__( 'Visual Portfolio was deactivated because it requires PHP 8.3 or later.', 'visual-portfolio' ),
+				array( 'type' => 'warning' )
+			);
+		}
+	);
+	return;
+}
+
 if ( ! defined( 'VISUAL_PORTFOLIO_VERSION' ) ) {
-	define( 'VISUAL_PORTFOLIO_VERSION', '3.12.2' );
+	define( 'VISUAL_PORTFOLIO_VERSION', '4.0.0' );
 }
 
 if ( ! class_exists( 'Visual_Portfolio' ) ) :
@@ -166,6 +191,19 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 		}
 
 		/**
+		 * Get the Pro product name for plain text and editor settings.
+		 *
+		 * @return string
+		 */
+		public function get_pro_plugin_name() {
+			if ( $this->is_pro() && Visual_Portfolio_Settings::get_option( 'enable', 'vp_white_label' ) ) {
+				return wp_specialchars_decode( $this->plugin_name, ENT_QUOTES );
+			}
+
+			return __( 'Visual Portfolio Pro', 'visual-portfolio' );
+		}
+
+		/**
 		 * Check if the Gallery Loop block family can be registered.
 		 *
 		 * The family is written against the current editor rather than the oldest
@@ -177,9 +215,6 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 		 *
 		 * One gate for the whole family, so no file inside it needs a version
 		 * branch or a `function_exists` guard of its own.
-		 *
-		 * The plugin minimum stays where it is - the legacy blocks hold it, and
-		 * they keep working on every version they always did.
 		 *
 		 * @return bool
 		 */

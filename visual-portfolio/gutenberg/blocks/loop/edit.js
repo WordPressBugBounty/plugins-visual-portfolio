@@ -6,6 +6,7 @@ import {
 	useBlockProps,
 	useInnerBlocksProps,
 } from '@wordpress/block-editor';
+import { createBlock } from '@wordpress/blocks';
 import {
 	Notice,
 	__experimentalNumberControl as NumberControl,
@@ -15,7 +16,7 @@ import {
 	ToolbarButton,
 	__experimentalVStack as VStack,
 } from '@wordpress/components';
-import { useDispatch, useSelect } from '@wordpress/data';
+import { useDispatch, useRegistry, useSelect } from '@wordpress/data';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, _x, sprintf } from '@wordpress/i18n';
 import { ProTeaserPanel } from '../../components/pro-teaser';
@@ -27,9 +28,13 @@ import {
 	useToolsPanelDropdownMenuProps,
 } from '../../utils/tools-panel';
 import { useIsPreview } from '../../utils/use-is-preview';
-import { applyLayoutDefaults, getLayoutAttributes } from './layout-defaults';
+import {
+	applyLayoutDefaults,
+	getLayoutAttributes,
+	keepGallerySettings,
+} from './layout-defaults';
 import LightboxPanel from './lightbox-panel';
-import PatternSetup from './pattern-setup';
+import PatternSetup, { useLayouts } from './pattern-setup';
 import { LayoutStart, SourceStart } from './start';
 
 // The protection Pro adds to a gallery, for an install without it.
@@ -74,6 +79,14 @@ const NOTICE_LIMIT = parseInt(itemsCountNoticeLimit, 10);
 const NOTICE_AFTER = NOTICE_LIMIT + 5;
 
 const PER_PAGE_ALL = -1;
+
+const PAGINATION_WRAPPER = 'visual-portfolio/loop-pagination';
+const PAGINATION_TRIGGER = 'visual-portfolio/loop-pagination-trigger';
+const PAGINATION_CONTROLS = [
+	PAGINATION_TRIGGER,
+	'visual-portfolio/loop-pagination-numbers',
+	'visual-portfolio/loop-pagination-next',
+];
 
 // The patterns this plugin ships, named the way their files register them.
 const LAYOUT_PREFIX = 'visual-portfolio/';
@@ -241,6 +254,98 @@ function ItemsCountNotice({ perPage, queryType, imagesCount }) {
 	);
 }
 
+function getLoopPagination(blocks) {
+	let wrapperId;
+
+	function hasControl(descendants) {
+		return descendants.some(({ name, clientId, innerBlocks }) => {
+			if ('visual-portfolio/loop' === name) {
+				return false;
+			}
+
+			if (PAGINATION_WRAPPER === name) {
+				wrapperId ??= clientId;
+			}
+
+			return (
+				PAGINATION_CONTROLS.includes(name) || hasControl(innerBlocks)
+			);
+		});
+	}
+
+	return { hasPagination: hasControl(blocks), wrapperId };
+}
+
+function PaginationNotice({ clientId, perPage, queryType, imagesCount }) {
+	const needsPagination =
+		Number.isFinite(perPage) &&
+		perPage > 0 &&
+		('images' !== queryType || imagesCount > perPage);
+	const hasPagination = useSelect(
+		(select) =>
+			needsPagination &&
+			getLoopPagination(select(blockEditorStore).getBlocks(clientId))
+				.hasPagination,
+		[clientId, needsPagination]
+	);
+	const registry = useRegistry();
+	const { insertBlock } = useDispatch(blockEditorStore);
+
+	if (!needsPagination || hasPagination) {
+		return null;
+	}
+
+	const addLoadMore = () => {
+		const { getBlocks } = registry.select(blockEditorStore);
+		const blocks = getBlocks(clientId);
+		const pagination = getLoopPagination(blocks);
+
+		if (pagination.hasPagination) {
+			return;
+		}
+
+		const trigger = createBlock(PAGINATION_TRIGGER);
+
+		if (pagination.wrapperId) {
+			insertBlock(trigger, undefined, pagination.wrapperId, false);
+			return;
+		}
+
+		const templateIndex = blocks.findIndex(
+			({ name }) => 'visual-portfolio/item-template' === name
+		);
+
+		insertBlock(
+			createBlock(PAGINATION_WRAPPER, {}, [trigger]),
+			templateIndex < 0 ? blocks.length : templateIndex + 1,
+			clientId,
+			false
+		);
+	};
+
+	return (
+		<Notice
+			status="info"
+			isDismissible={false}
+			actions={[
+				{
+					label: __('Add Load More', 'visual-portfolio'),
+					onClick: addLoadMore,
+				},
+			]}
+		>
+			{sprintf(
+				// translators: %d: number of items shown on the first page.
+				__(
+					'Only the first %d items show. Visitors cannot reach the rest without pagination.',
+					'visual-portfolio'
+				),
+				perPage
+			)}
+		</Notice>
+	);
+}
+
 /**
  * Warn about a random order that is also paged.
  *
@@ -286,11 +391,13 @@ function RandomOrderNotice({ attributes }) {
  * @param {Object}   props               - component props.
  * @param {Object}   props.attributes    - block attributes.
  * @param {Function} props.setAttributes - block attribute setter.
+ * @param {string}   props.clientId      - block client id.
  * @return {Element} component.
  */
-function DisplayPanel({ attributes, setAttributes }) {
+function DisplayPanel({ attributes, setAttributes, clientId }) {
 	const { baseQuery, queryType, imagesQuery, postsQuery } = attributes;
 	const perPage = baseQuery?.perPage;
+	const imagesCount = imagesQuery?.images?.length || 0;
 	const isPosts = 'images' !== queryType;
 
 	const setBase = (values) =>
@@ -347,10 +454,17 @@ function DisplayPanel({ attributes, setAttributes }) {
 						/>
 					)}
 
+					<PaginationNotice
+						clientId={clientId}
+						perPage={perPage}
+						queryType={queryType}
+						imagesCount={imagesCount}
+					/>
+
 					<ItemsCountNotice
 						perPage={perPage}
 						queryType={queryType}
-						imagesCount={imagesQuery?.images?.length || 0}
+						imagesCount={imagesCount}
 					/>
 
 					<RandomOrderNotice attributes={attributes} />
@@ -542,6 +656,29 @@ function buildLayout(layout, attributes) {
 function LoopPlaceholder({ attributes, setAttributes, clientId }) {
 	const [step, setStep] = useState('source');
 	const { replaceInnerBlocks } = useDispatch(blockEditorStore);
+	const { layouts } = useLayouts(clientId, attributes);
+
+	// An inserter entry names its layout; the chooser is for the others. Read
+	// once, so an undo that brings the attribute back does not apply it again.
+	const [entryLayout] = useState(attributes.startLayout);
+	const startLayout = layouts.find(({ name }) => entryLayout === name);
+
+	const choose = (layout) => {
+		const made = buildLayout(layout, attributes);
+
+		setAttributes({ ...made.attributes, startLayout: undefined });
+		replaceInnerBlocks(clientId, made.blocks);
+	};
+
+	const chooseRef = useRef(choose);
+
+	chooseRef.current = choose;
+
+	useEffect(() => {
+		if ('layout' === step && startLayout) {
+			chooseRef.current(startLayout);
+		}
+	}, [startLayout, step]);
 
 	if ('source' === step) {
 		return (
@@ -549,21 +686,21 @@ function LoopPlaceholder({ attributes, setAttributes, clientId }) {
 				attributes={attributes}
 				setAttributes={setAttributes}
 				clientId={clientId}
+				layout={startLayout}
 				onSource={() => setStep('layout')}
 			/>
 		);
+	}
+
+	if (startLayout) {
+		return null;
 	}
 
 	return (
 		<LayoutStart
 			attributes={attributes}
 			clientId={clientId}
-			onChoose={(layout) => {
-				const made = buildLayout(layout, attributes);
-
-				setAttributes(made.attributes);
-				replaceInnerBlocks(clientId, made.blocks);
-			}}
+			onChoose={choose}
 		/>
 	);
 }
@@ -580,7 +717,39 @@ function LoopPlaceholder({ attributes, setAttributes, clientId }) {
  */
 function ChangeLayout({ attributes, setAttributes, clientId }) {
 	const [isOpen, setIsOpen] = useState(false);
+	const registry = useRegistry();
 	const { replaceInnerBlocks } = useDispatch(blockEditorStore);
+
+	const choose = (layout) => {
+		const { getBlocks, getBlockRootClientId, getPatternsByBlockTypes } =
+			registry.select(blockEditorStore);
+		const name = attributes.metadata?.name;
+		// A name a layout gave goes with it; a name the user gave stays.
+		const isLayoutName =
+			!name ||
+			getPatternsByBlockTypes(
+				'visual-portfolio/loop',
+				getBlockRootClientId(clientId)
+			).some(({ title }) => name === title);
+
+		setIsOpen(false);
+		setAttributes({
+			metadata: withoutPatternName({
+				...attributes.metadata,
+				name: isLayoutName
+					? layout.blocks[0].attributes.metadata?.name
+					: name,
+			}),
+		});
+		replaceInnerBlocks(
+			clientId,
+			keepGallerySettings(
+				layout.innerBlocks,
+				getBlocks(clientId),
+				attributes.queryType
+			)
+		);
+	};
 
 	return (
 		<>
@@ -593,13 +762,11 @@ function ChangeLayout({ attributes, setAttributes, clientId }) {
 				<PatternSetup
 					attributes={attributes}
 					clientId={clientId}
-					onChoose={(layout) => {
-						const made = buildLayout(layout, attributes);
-
-						setIsOpen(false);
-						setAttributes(made.attributes);
-						replaceInnerBlocks(clientId, made.blocks);
-					}}
+					help={__(
+						'Items per page, pagination and what a click opens stay as they are.',
+						'visual-portfolio'
+					)}
+					onChoose={choose}
 					onCancel={() => setIsOpen(false)}
 				/>
 			) : null}
@@ -680,6 +847,7 @@ export default function BlockEdit(props) {
 				<DisplayPanel
 					attributes={attributes}
 					setAttributes={setAttributes}
+					clientId={clientId}
 				/>
 
 				<SourceFiltersPanel

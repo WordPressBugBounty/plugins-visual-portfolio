@@ -43,6 +43,9 @@ class Visual_Portfolio_Block_Loop {
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_block' ), 11 );
 
+		add_filter( 'template_include', array( $this, 'prepare_canvas_imports' ), PHP_INT_MAX );
+		add_action( 'vpf_preview_template', array( $this, 'prepare_canvas_imports' ) );
+
 		// front-end behaviour, see `gutenberg/blocks/loop/view.js`.
 		add_filter( 'render_block_visual-portfolio/loop', array( $this, 'add_directives' ), 10, 2 );
 	}
@@ -73,6 +76,36 @@ class Visual_Portfolio_Block_Loop {
 		register_block_type_from_metadata(
 			visual_portfolio()->plugin_path . 'gutenberg/blocks/loop'
 		);
+	}
+
+	/**
+	 * Include the gallery modules in the import map when a PHP canvas renders blocks after wp_head().
+	 *
+	 * @param string $template Selected template path, empty for the plugin preview.
+	 * @return string
+	 */
+	public function prepare_canvas_imports( $template = '' ) {
+		if ( wp_is_block_theme() && ABSPATH . WPINC . '/template-canvas.php' !== $template ) {
+			// A source-less handle declares imports without loading a gallery on pages that have none.
+			wp_register_script(
+				'visual-portfolio-loop-imports',
+				false,
+				array(),
+				null,
+				array(
+					'in_footer'           => true,
+					'module_dependencies' => array(
+						'visual-portfolio-block-loop-view',
+						Visual_Portfolio_Block_Item_Template::VIEW_MODULE,
+						Visual_Portfolio_Block_Item_Template::LAYOUTS_MODULE,
+						Visual_Portfolio_Block_Item_Cover::VIEW_MODULE,
+					),
+				)
+			);
+			wp_enqueue_script( 'visual-portfolio-loop-imports' );
+		}
+
+		return $template;
 	}
 
 	/**
@@ -280,12 +313,9 @@ class Visual_Portfolio_Block_Loop {
 	/**
 	 * Rebuild the context a loop provides, out of its saved attributes.
 	 *
-	 * `wp_head` runs long before any block is rendered, so whatever has to
-	 * answer for a loop up there - the pagination links of the document head -
-	 * resolves its context by hand. Going through the registered block type is
-	 * what makes the result identical to the context the render pipeline builds
-	 * further down, defaults and all, so the page count is calculated once and
-	 * serves both.
+	 * Classic themes call `wp_head` before rendering the content. Use the
+	 * registered block type's mappings and defaults to resolve the same
+	 * query attributes when generating head links.
 	 *
 	 * @param array $attributes - saved attributes of a loop block.
 	 *
@@ -464,11 +494,12 @@ class Visual_Portfolio_Block_Loop {
 
 			// Core runs shortcodes over the rendered blocks, attributes
 			// included, so brackets from the URL are written as entities. The
-			// leading zero matters: core turns `&#91;` back into a bracket in
-			// what a shortcode returns.
+			// hexadecimal form matters: core turns `&#91;` back into a bracket
+			// in what a shortcode returns, and `wp_kses()` of WordPress 7.2
+			// writes `&#091;` that way.
 			$html .= str_replace(
 				array( '[', ']' ),
-				array( '&#091;', '&#093;' ),
+				array( '&#x5B;', '&#x5D;' ),
 				sprintf(
 					'<input type="hidden" name="%1$s" value="%2$s" />',
 					esc_attr( $field ),

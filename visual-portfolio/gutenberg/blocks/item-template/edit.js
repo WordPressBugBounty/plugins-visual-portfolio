@@ -69,6 +69,7 @@ import {
 	getEffectSelectOptions,
 	isDrawnEffect,
 } from './effects';
+import SkeletonItems from './skeleton-items';
 import { getTileStyles, getTilesColumns } from './tiles';
 import { TilesPresetsSelect, TilesPresetsToolbarButton } from './tiles-presets';
 import useEditorLayout from './use-editor-layout';
@@ -296,6 +297,26 @@ function getRepeatHelp(attributes) {
 }
 
 /**
+ * The modes of the carousel's autoplay.
+ *
+ * @param {boolean} repeatable - whether the carousel can run round.
+ *
+ * @return {Array} select options.
+ */
+function getAutoplayModeOptions(repeatable) {
+	const marquee = __('Marquee', 'visual-portfolio');
+
+	return applyFilters('vpf.carouselAutoplayModes', [
+		{ label: __('Slide by slide', 'visual-portfolio'), value: 'step' },
+		{
+			label: isProPlugin ? marquee : getProLabel(marquee),
+			value: 'marquee',
+			disabled: !isProPlugin || !repeatable,
+		},
+	]);
+}
+
+/**
  * What the autoplay mode does, or why it cannot be a marquee.
  *
  * @param {boolean} repeatable - whether the carousel can run round.
@@ -485,16 +506,15 @@ const TEMPLATE = [
 /**
  * Turn a REST item into the block context of a single gallery item.
  *
- * The endpoint answers with the same map the render callback injects, minus the
- * `vp/` namespace. `imageSizes` is the one addition: the front end resolves the
- * size on the server, the editor has to pick a URL on its own.
+ * The endpoint leaves the `vp/` namespace off gallery keys and adds image sizes
+ * for the editor to pick from. Core post context keeps its original keys.
  *
  * @param {Object} item - item from the REST response.
  * @return {Object} block context.
  */
 function getItemContext(item) {
-	const { imageSizes, ...values } = item;
-	const context = { 'vp/itemImageSizes': imageSizes || {} };
+	const { imageSizes, postId = null, postType = null, ...values } = item;
+	const context = { postId, postType, 'vp/itemImageSizes': imageSizes || {} };
 
 	Object.keys(values).forEach((key) => {
 		context[`vp/${key}`] = values[key];
@@ -1095,7 +1115,7 @@ export default function BlockEdit({
 			</InspectorControls>
 		);
 
-	const layoutControls = (
+	const layoutControls = (hasColumns || 'tiles' === layoutType) && (
 		<ToolsPanel
 			label={__('Settings', 'visual-portfolio')}
 			dropdownMenuProps={dropdownMenuProps}
@@ -1491,27 +1511,7 @@ export default function BlockEdit({
 							label={__('Mode', 'visual-portfolio')}
 							help={getAutoplayModeHelp(repeatable)}
 							value={marquee ? 'marquee' : 'step'}
-							options={[
-								{
-									label: __(
-										'Slide by slide',
-										'visual-portfolio'
-									),
-									value: 'step',
-								},
-								{
-									label: isProPlugin
-										? __('Marquee', 'visual-portfolio')
-										: getProLabel(
-												__(
-													'Marquee',
-													'visual-portfolio'
-												)
-											),
-									value: 'marquee',
-									disabled: !isProPlugin || !repeatable,
-								},
-							]}
+							options={getAutoplayModeOptions(repeatable)}
 							onChange={(value) =>
 								setAttributes(
 									'marquee' === value
@@ -1871,7 +1871,12 @@ export default function BlockEdit({
 				{blockControls}
 				{inspectorControls}
 				<p {...blockProps}>
-					{__('No results found.', 'visual-portfolio')}
+					{'posts' === queryType
+						? __(
+								'No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.',
+								'visual-portfolio'
+							)
+						: __('No results found.', 'visual-portfolio')}
 				</p>
 			</>
 		);
@@ -1887,23 +1892,10 @@ export default function BlockEdit({
 				{inspectorControls}
 				{withChrome(
 					<ul {...blockProps} aria-busy="true">
-						{Array.from(
-							{ length: skeletonCount },
-							(item, index) => (
-								<li
-									// Placeholders differ in nothing but their place.
-									key={index}
-									className={`${ITEM_CLASS_NAME} wp-block-visual-portfolio-item-template__skeleton`}
-									style={
-										tileStyles.length
-											? tileStyles[
-													index % tileStyles.length
-												]
-											: undefined
-									}
-								/>
-							)
-						)}
+						<SkeletonItems
+							count={skeletonCount}
+							styles={tileStyles}
+						/>
 					</ul>
 				)}
 			</>

@@ -5,13 +5,88 @@ import { iframe } from '@reuse-sh/lightbox/iframe';
 import { video } from '@reuse-sh/lightbox/video';
 import '@reuse-sh/lightbox/unlayered/base.css';
 import '@reuse-sh/lightbox/unlayered/theme.css';
+import '@reuse-sh/lightbox/unlayered/themes/dark.css';
 import './reuse.scss';
 
 const { __, settingsPopupGallery: settings } = window.VPData;
 let active;
 
-function toSlide(item) {
-	const image = item.el?.querySelector('img');
+const LOOP_SELECTOR = '.vp-block-loop';
+const ITEM_SELECTOR = '.wp-block-visual-portfolio-item-template__item';
+const CAROUSEL_SELECTOR = '[data-vp-carousel-src]';
+
+function getItemLink(item, isLoop) {
+	return (
+		item?.linkEl ||
+		(!isLoop && item?.el?.querySelector('.vp-portfolio__item-img > a'))
+	);
+}
+
+function isVisibleFocusTarget(link) {
+	if (
+		!link?.isConnected ||
+		link.checkVisibility?.({ visibilityProperty: true }) === false
+	) {
+		return false;
+	}
+
+	const frame = link.closest(CAROUSEL_SELECTOR)?.getBoundingClientRect();
+	const rect = link.getBoundingClientRect();
+	return (
+		rect.width > 0 &&
+		rect.height > 0 &&
+		Math.min(
+			rect.right,
+			frame?.right ?? window.innerWidth,
+			window.innerWidth
+		) > Math.max(rect.left, frame?.left ?? 0, 0) &&
+		Math.min(
+			rect.bottom,
+			frame?.bottom ?? window.innerHeight,
+			window.innerHeight
+		) > Math.max(rect.top, frame?.top ?? 0, 0)
+	);
+}
+
+function revealCarouselLink(link, carousel) {
+	const slide = link?.closest(ITEM_SELECTOR);
+	if (
+		!link?.isConnected ||
+		slide?.parentElement !== carousel ||
+		link.closest(CAROUSEL_SELECTOR) !== carousel ||
+		link.checkVisibility?.() === false ||
+		isVisibleFocusTarget(link)
+	) {
+		return;
+	}
+
+	const index = Array.from(carousel.children)
+		.filter((item) => item.matches(ITEM_SELECTOR))
+		.indexOf(slide);
+	carousel.dispatchEvent(
+		new window.CustomEvent('vp-carousel-go-to', {
+			detail: { index, behavior: 'instant' },
+		})
+	);
+}
+
+function getFocusTarget(link, opener) {
+	if (isVisibleFocusTarget(link)) {
+		return link;
+	}
+
+	const carousel = opener?.closest(CAROUSEL_SELECTOR);
+	if (carousel) {
+		revealCarouselLink(opener, carousel);
+	}
+	return opener;
+}
+
+function toSlide(item, isLoop, opener) {
+	const image = item.el?.matches('img')
+		? item.el
+		: item.el?.querySelector('img');
+	const link = getItemLink(item, isLoop);
 	const template = window.VPPopupAPI.parseItem(item.el);
 	const caption = document.createElement('template');
 	caption.innerHTML =
@@ -31,10 +106,19 @@ function toSlide(item) {
 					!item.isAlbumImage &&
 					image?.naturalWidth
 						? image
-						: item.linkEl
+						: link || null
 			: null,
+		focusTarget: settings.restore_focus
+			? () => getFocusTarget(link, opener)
+			: undefined,
 		previewSrc: poster || image?.currentSrc || item.srcSmall,
-		thumbnailSrc: item.srcSmall,
+		thumbnailSrc:
+			item.srcSmall ||
+			(!isLoop &&
+				(poster ||
+					image?.currentSrc ||
+					(item.type === 'image' && item.src))) ||
+			undefined,
 		raw: item,
 	};
 
@@ -98,7 +182,7 @@ function toSlide(item) {
 	return { ...slide, src, srcset };
 }
 
-function captionSlot({ document: doc, lightbox }) {
+function captionSlot({ document: doc }) {
 	const node = doc.createElement('div');
 	node.className = 're-lightbox-caption vp-loop-lightbox-caption';
 	node.hidden = true;
@@ -112,66 +196,17 @@ function captionSlot({ document: doc, lightbox }) {
 		}
 	});
 	let previous;
-	let room = 0;
-	let layoutPending = false;
-	let frame;
-	const win = doc.defaultView;
-	const dialog = lightbox.getSlide(0).closest('dialog');
-	const stage = dialog.querySelector('.re-lightbox-stage');
-	const refreshLayout = () => {
-		if (!layoutPending || frame) return;
-		frame = win.requestAnimationFrame(() => {
-			frame = undefined;
-			if (
-				dialog.dataset.phase !== 'open' ||
-				lightbox.getState().isAnimating
-			) {
-				return;
-			}
-			layoutPending = false;
-			// Reuse 0.2 reads new bottom room on window resize. Remove this when it observes slot geometry.
-			win.dispatchEvent(new win.Event('resize'));
-		});
-	};
-	const measureRoom = () => {
-		const nextRoom = node.hidden
-			? 0
-			: Math.ceil(
-					stage.getBoundingClientRect().bottom -
-						node.getBoundingClientRect().top
-				);
-		if (nextRoom !== room) {
-			room = nextRoom;
-			stage.style.setProperty(
-				'--vp-loop-lightbox-caption-room',
-				`${room}px`
-			);
-			layoutPending = true;
-		}
-		refreshLayout();
-	};
-	const observer = new win.ResizeObserver(measureRoom);
-	observer.observe(stage);
-	const stopOpened = lightbox.on('opened', measureRoom);
 
 	return {
 		node,
 		update({ item }) {
 			if (item !== previous) {
-				if (!previous) observer.observe(node.parentElement);
 				previous = item;
 				node.replaceChildren(
 					item?.captionMarkup?.cloneNode(true) ?? item?.caption ?? ''
 				);
 				node.hidden = !item?.caption;
-				measureRoom();
 			}
-			refreshLayout();
-		},
-		destroy() {
-			win.cancelAnimationFrame(frame);
-			observer.disconnect();
-			stopOpened();
 		},
 	};
 }
@@ -324,8 +359,15 @@ function toolbarSlot(context, shareUrl) {
 
 export function openReuse(items, index, gallery) {
 	const api = window.VPPopupAPI;
+	const root = gallery?.$item[0];
+	const isLoop = root?.matches(LOOP_SELECTOR);
 	const selected = items[index];
-	const slides = items.map(toSlide).filter(Boolean);
+	const opener = getItemLink(selected, isLoop);
+	const list = isLoop ? selected?.el?.closest(CAROUSEL_SELECTOR) : null;
+	const carousel = list?.closest(LOOP_SELECTOR) === root ? list : null;
+	const slides = items
+		.map((item) => toSlide(item, isLoop, opener))
+		.filter(Boolean);
 	const start = slides.findIndex(({ raw }) => raw === selected);
 
 	if (start < 0) {
@@ -346,9 +388,17 @@ export function openReuse(items, index, gallery) {
 		content: [embed(), iframe(), video(), html()],
 		controls,
 		imageClick: settings.click_to_zoom ? 'zoom' : 'none',
-		thumbnails: settings.show_thumbs ? 'bottom' : false,
-		thumbnailsVisible: !!settings.thumbs_auto_start,
-		loop: true,
+		thumbnails: settings.show_thumbs
+			? !isLoop &&
+				window.VPData.pro &&
+				settings.thumbs_position === 'vertical'
+				? 'side'
+				: 'bottom'
+			: false,
+		thumbnailsVisible: !!(isLoop
+			? settings.thumbs_auto_start
+			: settings.classic_thumbs_auto_start),
+		loop: !!isLoop || settings.loop !== false,
 		history: false,
 		slots: {
 			footer: captionSlot,
@@ -374,7 +424,23 @@ export function openReuse(items, index, gallery) {
 		},
 	};
 
-	gallery.emitEvent('beforeInitPopup', [options, slides, start]);
+	function emit(event, args) {
+		api.emitEvent(event, args, gallery);
+		if (!isLoop) {
+			const name = event.replace(
+				/[A-Z]/g,
+				(letter) => `-${letter.toLowerCase()}`
+			);
+			(root || document).dispatchEvent(
+				new window.CustomEvent(`vp-${name}`, {
+					bubbles: true,
+					detail: [gallery ?? null, ...args],
+				})
+			);
+		}
+	}
+
+	emit('beforeInitPopup', [options, slides, start]);
 	active?.destroy();
 	if (api.instance) {
 		api.close();
@@ -383,9 +449,10 @@ export function openReuse(items, index, gallery) {
 	const viewerOptions = { ...options };
 	delete viewerOptions.shareUrl;
 	const lightbox = createLightbox(viewerOptions);
-	const stopsSlideshowAtEnd = window.VPData.pro
-		? settings.loop === false
-		: options.loop === false;
+	const stopsSlideshowAtEnd =
+		isLoop && window.VPData.pro
+			? settings.loop === false
+			: options.loop === false;
 	if (stopsSlideshowAtEnd) {
 		lightbox.subscribe((state) => {
 			if (state.isPlaying && !state.canNext) lightbox.pause();
@@ -395,7 +462,9 @@ export function openReuse(items, index, gallery) {
 	const { close, append } = api;
 	const closeReuse = () => lightbox.close();
 	const appendReuse = (more = []) => {
-		const added = more.map(toSlide).filter(Boolean);
+		const added = more
+			.map((item) => toSlide(item, isLoop, opener))
+			.filter(Boolean);
 		lightbox.append(added);
 		rawItems.push(...added.map(({ raw }) => raw));
 	};
@@ -416,7 +485,16 @@ export function openReuse(items, index, gallery) {
 		}
 	};
 
+	const setCarouselPlaying = (playing) => {
+		carousel?.dispatchEvent(
+			new window.CustomEvent('vp-carousel-autoplay', {
+				detail: { playing },
+			})
+		);
+	};
+
 	lightbox.on('open', ({ slide }) => {
+		setCarouselPlaying(false);
 		if (CSS.supports('background-color', settings.background_color)) {
 			slide
 				.closest('.re-lightbox')
@@ -427,32 +505,30 @@ export function openReuse(items, index, gallery) {
 		}
 	});
 	lightbox.on('beforechange', (event) =>
-		gallery.emitEvent('beforeChangePopup', [lightbox, event])
+		emit('beforeChangePopup', [lightbox, event])
 	);
 	lightbox.on('change', (event) =>
-		gallery.emitEvent('afterChangePopup', [lightbox, event])
+		emit('afterChangePopup', [lightbox, event])
 	);
-	lightbox.on('beforeclose', (event) =>
-		gallery.emitEvent('beforeClosePopup', [lightbox, event])
-	);
-	lightbox.on('closed', (event) => {
-		const item = lightbox.getState().item?.raw;
-		const focused = document.activeElement;
-		if (
-			settings.restore_focus &&
-			item?.linkEl?.isConnected &&
-			(focused === document.body || item.el?.contains(focused))
-		) {
-			item.linkEl.focus({ preventScroll: true });
+	lightbox.on('beforeclose', (event) => {
+		emit('beforeClosePopup', [lightbox, event]);
+		if (!settings.restore_focus || event.defaultPrevented || !carousel) {
+			return;
 		}
+
+		const current = lightbox.getState().item?.raw;
+		revealCarouselLink(getItemLink(current, isLoop), carousel);
+	});
+	lightbox.on('closed', (event) => {
+		setCarouselPlaying(true);
 		clear();
-		gallery.emitEvent('destroyPopup', [lightbox, event]);
+		emit('destroyPopup', [lightbox, event]);
 	});
 
 	// Reuse falls back to the element focused before open when there is no origin.
 	if (
 		!settings.restore_focus &&
-		gallery.$item[0].contains(document.activeElement)
+		(root || selected.linkEl)?.contains(document.activeElement)
 	) {
 		document.activeElement.blur();
 	}
@@ -474,6 +550,6 @@ export function openReuse(items, index, gallery) {
 		return false;
 	}
 
-	gallery.emitEvent('initPopup', [options, slides, start, lightbox]);
+	emit('initPopup', [options, slides, start, lightbox]);
 	return true;
 }

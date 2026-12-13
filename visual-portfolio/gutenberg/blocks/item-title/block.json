@@ -2,12 +2,17 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/item-title",
-	"title": "Gallery Item Title (Experimental)",
+	"title": "Gallery Item Title",
 	"category": "media",
-	"description": "Displays the title of a gallery item. Block is experimental and will change in future releases. Please use with caution.",
+	"description": "Displays the title of a gallery item.",
 	"ancestor": ["visual-portfolio/item-template"],
 	"textdomain": "visual-portfolio",
-	"usesContext": ["vp/itemTitle", "vp/itemUrl", "vp/itemPopupData"],
+	"usesContext": [
+		"vp/itemTitle",
+		"vp/itemNumber",
+		"vp/itemUrl",
+		"vp/itemPopupData"
+	],
 	"attributes": {
 		"level": {
 			"type": "number",
@@ -41,6 +46,10 @@
 			"default": {}
 		}
 	},
+	"styles": [
+		{ "name": "vp-underline", "label": "Animated underline" },
+		{ "name": "vp-numbered", "label": "Numbered" }
+	],
 	"example": {
 		"viewportWidth": 350
 	},

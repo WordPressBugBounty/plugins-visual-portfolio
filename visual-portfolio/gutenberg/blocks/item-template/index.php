@@ -24,6 +24,11 @@ class Visual_Portfolio_Block_Item_Template {
 	const VIEW_MODULE = 'visual-portfolio-block-item-template-view';
 
 	/**
+	 * Identifier of the masonry and justified script module.
+	 */
+	const LAYOUTS_MODULE = 'visual-portfolio-block-item-template-layouts-view';
+
+	/**
 	 * Interactivity store of the layouts.
 	 *
 	 * A store of its own rather than the family store: the layouts are the one
@@ -36,6 +41,11 @@ class Visual_Portfolio_Block_Item_Template {
 	 * Handle of the carousel stylesheet.
 	 */
 	const CAROUSEL_STYLE = 'visual-portfolio-reuse-carousel';
+
+	/**
+	 * Version of the vendored carousel assets.
+	 */
+	private const CAROUSEL_VERSION = '0.2.4';
 
 	/**
 	 * Handle of the script that keeps the timelines of an effect where the
@@ -56,6 +66,20 @@ class Visual_Portfolio_Block_Item_Template {
 		// Pro's screen counts, printed at the same weight, come after the
 		// ladder steps and win over them.
 		add_action( 'enqueue_block_assets', array( $this, 'add_screen_style' ), 5 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_classic_carousel_style' ) );
+	}
+
+	/**
+	 * Load carousel CSS before paint on classic templates that print late styles in the footer.
+	 *
+	 * @return void
+	 */
+	public function enqueue_classic_carousel_style() {
+		if ( wp_is_block_theme() || ( wp_should_load_block_assets_on_demand() && has_action( 'wp_template_enhancement_output_buffer_started', 'wp_hoist_late_printed_styles' ) ) ) {
+			return;
+		}
+
+		wp_enqueue_style( self::STYLE . '-carousel' );
 	}
 
 	/**
@@ -232,14 +256,17 @@ class Visual_Portfolio_Block_Item_Template {
 		Visual_Portfolio_Assets::register_style( self::STYLE, 'build/gutenberg/blocks/item-template/style' );
 		wp_style_add_data( self::STYLE, 'rtl', 'replace' );
 
-		Visual_Portfolio_Assets::register_style( self::STYLE . '-editor', 'build/gutenberg/blocks/item-template/editor' );
+		Visual_Portfolio_Assets::register_style( self::STYLE . '-carousel', 'build/gutenberg/blocks/item-template/carousel', array( self::STYLE ) );
+		wp_style_add_data( self::STYLE . '-carousel', 'rtl', 'replace' );
+
+		Visual_Portfolio_Assets::register_style( self::STYLE . '-editor', 'build/gutenberg/blocks/item-template/editor', array( self::STYLE . '-carousel' ) );
 		wp_style_add_data( self::STYLE . '-editor', 'rtl', 'replace' );
 
 		wp_register_style(
 			self::CAROUSEL_STYLE,
 			visual_portfolio()->plugin_url . 'assets/vendor/reuse-carousel/styles.css',
 			array(),
-			'0.2.1'
+			self::CAROUSEL_VERSION
 		);
 
 		// A classic script rather than a part of the view module, so it runs
@@ -247,17 +274,18 @@ class Visual_Portfolio_Block_Item_Template {
 		// announces, and does nothing where the browser has the timelines.
 		Visual_Portfolio_Assets::register_script( self::TIMELINES, 'build/gutenberg/blocks/item-template/timelines' );
 
-		$view_module = 'build/gutenberg/blocks/item-template/view';
-		$asset       = Visual_Portfolio_Assets::get_asset_file( $view_module, 'script' );
-
-		// Registered, never declared as `viewScriptModule`: metadata would load
-		// it for every gallery, and grid and tiles are stylesheet alone.
-		wp_register_script_module(
-			self::VIEW_MODULE,
-			visual_portfolio()->plugin_url . $view_module . '.js',
-			$asset['dependencies'],
-			$asset['version']
+		$modules = array(
+			self::VIEW_MODULE    => 'view',
+			self::LAYOUTS_MODULE => 'layouts-view',
 		);
+
+		foreach ( $modules as $module => $name ) {
+			$path  = 'build/gutenberg/blocks/item-template/' . $name;
+			$asset = Visual_Portfolio_Assets::get_asset_file( $path, 'script' );
+
+			wp_register_script_module( $module, visual_portfolio()->plugin_url . $path . '.js', $asset['dependencies'], $asset['version'] );
+			wp_interactivity()->add_client_navigation_support_to_script_module( $module );
+		}
 
 		register_block_type_from_metadata(
 			visual_portfolio()->plugin_path . 'gutenberg/blocks/item-template',
@@ -396,6 +424,7 @@ class Visual_Portfolio_Block_Item_Template {
 			'vp/itemFocalPoint'    => $item['focal_point'] ?? '',
 			'vp/itemUrl'           => $item['url'] ?? '',
 			'vp/itemAriaLabel'     => Visual_Portfolio_Get::get_item_aria_label( $item ),
+			'vp/itemNumber'        => $item['number'] ?? 0,
 			'vp/itemTitle'         => $item['title'] ?? '',
 			'vp/itemContent'       => $item['content'] ?? '',
 			'vp/itemExcerpt'       => $item['excerpt'] ?? '',
@@ -456,6 +485,56 @@ class Visual_Portfolio_Block_Item_Template {
 	}
 
 	/**
+	 * Core post context for an item in a rendered or editor gallery.
+	 *
+	 * @param array $item    - resolved item data.
+	 * @param array $options - portfolio options the item was resolved with.
+	 * @return array
+	 */
+	public static function get_item_post_context( $item, $options ) {
+		$post_id   = (int) ( $item['post_id'] ?? 0 );
+		$post_type = $item['post_type'] ?? '';
+
+		if ( ! $post_id && 'images' === ( $options['content_source'] ?? '' ) ) {
+			$image_id = (int) ( $item['image_id'] ?? 0 );
+
+			if ( $image_id > 0 && 'attachment' === get_post_type( $image_id ) ) {
+				$post_id   = $image_id;
+				$post_type = 'attachment';
+			}
+		}
+
+		if ( $post_id > 0 && ! $post_type ) {
+			$post_type = get_post_type( $post_id );
+		}
+
+		return array(
+			'postId'   => $post_id > 0 ? $post_id : null,
+			'postType' => $post_id > 0 && $post_type ? $post_type : null,
+		);
+	}
+
+	/**
+	 * Whether the template includes a block that consumes core post context.
+	 *
+	 * @param array $blocks - parsed inner blocks.
+	 * @return bool
+	 */
+	private static function uses_post_context( $blocks ) {
+		$registry = WP_Block_Type_Registry::get_instance();
+
+		foreach ( $blocks as $block ) {
+			$type = $registry->get_registered( $block['blockName'] ?? '' );
+
+			if ( array_intersect( array( 'postId', 'postType' ), $type->uses_context ?? array() ) || self::uses_post_context( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Every context key a gallery item can carry.
 	 *
 	 * Written out rather than read off `map_item_to_context()`: the block
@@ -483,6 +562,7 @@ class Visual_Portfolio_Block_Item_Template {
 			'vp/itemFocalPoint',
 			'vp/itemUrl',
 			'vp/itemAriaLabel',
+			'vp/itemNumber',
 			'vp/itemTitle',
 			'vp/itemContent',
 			'vp/itemExcerpt',
@@ -902,6 +982,24 @@ class Visual_Portfolio_Block_Item_Template {
 	}
 
 	/**
+	 * Get the row initializer that runs as the parser reaches it.
+	 *
+	 * @return string
+	 */
+	private function get_justified_paint_script() {
+		static $source;
+
+		if ( null === $source ) {
+			$path = visual_portfolio()->plugin_path . '/build/gutenberg/blocks/item-template/justified-paint.js';
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read the generated local script.
+			$source = is_readable( $path ) ? file_get_contents( $path ) : false;
+		}
+
+		// WordPress texturizes inline operators in block output outside HTML comments.
+		return $source ? wp_get_inline_script_tag( "<!--\n" . $source . "\n//-->", array( 'data-cfasync' => 'false' ) ) : '';
+	}
+
+	/**
 	 * Rules of a tiles pattern, ready to be printed next to the list.
 	 *
 	 * Scoped by a class derived from the pattern, so the rules are written once
@@ -1056,13 +1154,21 @@ class Visual_Portfolio_Block_Item_Template {
 	 * @return string
 	 */
 	public function block_render( $attributes, $content, $block ) {
+		global $post;
+
 		$atts = Visual_Portfolio_Gutenberg::transform_context_to_attributes( $block->context );
 
 		// Options are resolved before the query so that a gallery whose output is
 		// replaced - Pro content protection - never runs one.
-		$options = empty( $atts ) ? false : Visual_Portfolio_Get::get_options( $atts );
+		$options       = empty( $atts ) ? false : Visual_Portfolio_Get::get_options( $atts );
+		$query_options = $options;
 
 		if ( $options ) {
+			// Replacement callbacks may change the options that the query resolves.
+			if ( has_filter( 'vpf_loop_custom_output' ) || has_filter( 'all' ) ) {
+				$query_options = null;
+			}
+
 			/**
 			 * Filters the entire output of the item template.
 			 *
@@ -1080,7 +1186,7 @@ class Visual_Portfolio_Block_Item_Template {
 			}
 		}
 
-		$result = $options ? Visual_Portfolio_Get::get_loop_items( $atts, Visual_Portfolio_Block_Loop::get_query_id( $block->context ) ) : false;
+		$result = $options ? Visual_Portfolio_Get::get_loop_items_with_options( $atts, Visual_Portfolio_Block_Loop::get_query_id( $block->context ), $query_options ) : false;
 
 		// An empty list is still printed: it is the node the front end replaces
 		// when the loop navigates. A no results block is a later phase.
@@ -1147,6 +1253,7 @@ class Visual_Portfolio_Block_Item_Template {
 		// The controls are rendered once, after the list, with the context of
 		// the gallery rather than of an item.
 		list( $template, $controls ) = self::split_controls( $block->parsed_block );
+		$uses_post_context           = self::uses_post_context( $template['innerBlocks'] );
 
 		$controls_content = '';
 
@@ -1156,8 +1263,10 @@ class Visual_Portfolio_Block_Item_Template {
 
 		foreach ( $items as $item ) {
 			$popup        = $with_popup ? Visual_Portfolio_Popup::get_item_popup( $item, $result['options'], $sources, $lightbox ) : array();
+			$post_context = self::get_item_post_context( $item, $result['options'] );
 			$item_context = array_merge(
 				self::map_item_to_context( $item, $result['options'], 'vp/', $popup ),
+				$post_context,
 				array( 'vp/itemImageLoading' => $this->get_image_loading_attributes( $index, $first_row, $warm && $index > $last - $warm ) )
 			);
 
@@ -1177,12 +1286,21 @@ class Visual_Portfolio_Block_Item_Template {
 			// the item values.
 			add_filter( 'render_block_context', $filter_block_context, 1 );
 
-			// `dynamic` off renders the inner blocks only, without calling this
-			// callback again and without a wrapper of their own. The loop's
-			// context goes along, as it does in the editor.
-			$item_content = ( new WP_Block( $block_instance, $block->context ) )->render( array( 'dynamic' => false ) );
+			// Core's Post Title still gets its text from the global post.
+			$previous_post = $post;
+			if ( $uses_post_context ) {
+				$post = $post_context['postId'] ? get_post( $post_context['postId'] ) : null;
+			}
 
-			remove_filter( 'render_block_context', $filter_block_context, 1 );
+			try {
+				// `dynamic` off renders the inner blocks only, without calling this
+				// callback again and without a wrapper of their own. The loop's
+				// context goes along, as it does in the editor.
+				$item_content = ( new WP_Block( $block_instance, $block->context ) )->render( array( 'dynamic' => false ) );
+			} finally {
+				$post = $previous_post;
+				remove_filter( 'render_block_context', $filter_block_context, 1 );
+			}
 
 			// A child of the item, where the lightbox looks first, and the last
 			// one, so no `:first-child` rule of an item block meets it.
@@ -1236,10 +1354,7 @@ class Visual_Portfolio_Block_Item_Template {
 
 		switch ( $layout_type ) {
 			case 'masonry':
-				// Grid Lanes lays masonry out in the stylesheet; elsewhere the
-				// module places the items the same way.
-				$this->enqueue_view_module();
-
+				wp_enqueue_script_module( self::LAYOUTS_MODULE );
 				$init = self::VIEW_MODULE_STORE . '::callbacks.initLayout';
 				break;
 
@@ -1250,9 +1365,12 @@ class Visual_Portfolio_Block_Item_Template {
 				break;
 
 			case 'justified':
-				$this->enqueue_view_module();
-
+				wp_enqueue_script_module( self::LAYOUTS_MODULE );
 				$init = self::VIEW_MODULE_STORE . '::callbacks.initLayout';
+
+				if ( $items && ! wp_is_serving_rest_request() && ! wp_doing_ajax() && ! is_feed() ) {
+					$after = $this->get_justified_paint_script() . $after;
+				}
 
 				$last_row = isset( $attributes['justifiedLastRow'] ) ? (string) $attributes['justifiedLastRow'] : 'left';
 
@@ -1262,6 +1380,7 @@ class Visual_Portfolio_Block_Item_Template {
 				break;
 
 			case 'carousel':
+				wp_enqueue_style( self::STYLE . '-carousel' );
 				wp_enqueue_style( self::CAROUSEL_STYLE );
 				$this->enqueue_view_module();
 
@@ -1339,7 +1458,7 @@ class Visual_Portfolio_Block_Item_Template {
 				$extra['tabindex']   = '0';
 				$extra['aria-label'] = __( 'Gallery carousel', 'visual-portfolio' );
 
-				$extra['data-vp-carousel-src'] = visual_portfolio()->plugin_url . 'assets/vendor/reuse-carousel/carousel.js?ver=0.2.1';
+				$extra['data-vp-carousel-src'] = visual_portfolio()->plugin_url . 'assets/vendor/reuse-carousel/carousel.js?ver=' . self::CAROUSEL_VERSION;
 
 				$init = self::VIEW_MODULE_STORE . '::callbacks.initLayout';
 
@@ -1384,6 +1503,7 @@ class Visual_Portfolio_Block_Item_Template {
 					array(
 						'data-wp-interactive'     => Visual_Portfolio_Block_Loop::STORE,
 						'data-wp-init'            => $init,
+						'data-wp-init---images'   => 'callbacks.watchImages',
 						'data-wp-bind--aria-busy' => 'state.isLoading',
 					)
 				)

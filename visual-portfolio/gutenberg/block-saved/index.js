@@ -9,12 +9,12 @@ import edit from './edit';
 import save from './save';
 import transforms from './transforms';
 
-const { name, title } = metadata;
+const { name } = metadata;
 const legacyBlockName = 'nk/visual-portfolio';
 
 const settings = {
 	icon: {
-		foreground: '#2540CC',
+		foreground: '#757575',
 		src: <BlockIcon width="20" height="20" />,
 	},
 	edit,
@@ -22,16 +22,27 @@ const settings = {
 	transforms,
 };
 
-registerBlockType(name, settings);
+registerBlockType(name, {
+	...settings,
+	// A new one starts wide, as the Gallery Loop does. The entry is active, so the
+	// editor counts its use.
+	variations: [
+		{
+			name: 'saved',
+			isDefault: true,
+			scope: ['inserter'],
+			attributes: { align: 'wide' },
+			isActive: () => true,
+		},
+	],
+});
 
 // Fallback.
 registerBlockType(legacyBlockName, {
 	...settings,
 	apiVersion: metadata.apiVersion,
 	category: metadata.category,
-	description: metadata.description,
 	keywords: metadata.keywords,
-	title,
 	attributes: {
 		id: {
 			type: 'string',

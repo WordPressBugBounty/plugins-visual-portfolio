@@ -404,9 +404,10 @@ class Visual_Portfolio_Settings {
 			<p>
 				<?php
 				printf(
-					/* translators: %s: name of a settings tab, such as "White Label". */
-					esc_html__( '%s comes with Visual Portfolio Pro.', 'visual-portfolio' ),
-					'<strong>' . esc_html( $section['title'] ) . '</strong>'
+					/* translators: %1$s: Settings tab name, %2$s: Pro plugin name. */
+					esc_html__( '%1$s comes with %2$s.', 'visual-portfolio' ),
+					'<strong>' . esc_html( $section['title'] ) . '</strong>',
+					esc_html( visual_portfolio()->get_pro_plugin_name() )
 				);
 				echo ' ' . esc_html( $preview['line'] );
 				?>
@@ -670,10 +671,11 @@ class Visual_Portfolio_Settings {
 					'desc'    => esc_html__( 'Choose the lightbox for classic galleries and WordPress images. Gallery Loop uses its own lightbox.', 'visual-portfolio' ),
 					'type'    => 'select',
 					'options' => array(
-						'fancybox'   => esc_html__( 'Fancybox', 'visual-portfolio' ),
-						'photoswipe' => esc_html__( 'PhotoSwipe', 'visual-portfolio' ),
+						'reuse'      => esc_html__( 'Visual Portfolio Lightbox', 'visual-portfolio' ),
+						'fancybox'   => esc_html__( 'Legacy Fancybox', 'visual-portfolio' ),
+						'photoswipe' => esc_html__( 'Legacy PhotoSwipe', 'visual-portfolio' ),
 					),
-					'default' => 'fancybox',
+					'default' => 'reuse',
 				),
 
 				// Default WordPress Images.
@@ -799,7 +801,7 @@ class Visual_Portfolio_Settings {
 				array(
 					'name'    => 'show_thumbs',
 					'label'   => esc_html__( 'Display Thumbnails', 'visual-portfolio' ),
-					'desc'    => esc_html__( 'Show thumbnail navigation in the Gallery Loop and Fancybox lightboxes.', 'visual-portfolio' ),
+					'desc'    => esc_html__( 'Show thumbnail navigation in Visual Portfolio Lightbox and Legacy Fancybox.', 'visual-portfolio' ),
 					'type'    => 'toggle',
 					'default' => 'on',
 				),
@@ -836,7 +838,7 @@ class Visual_Portfolio_Settings {
 				array(
 					'name'    => 'show_slideshow',
 					'label'   => esc_html__( 'Display Slideshow', 'visual-portfolio' ),
-					'desc'    => esc_html__( 'Show the slideshow button in the Gallery Loop and Fancybox lightboxes.', 'visual-portfolio' ),
+					'desc'    => esc_html__( 'Show the slideshow button in Visual Portfolio Lightbox and Legacy Fancybox.', 'visual-portfolio' ),
 					'type'    => 'toggle',
 					'default' => 'off',
 				),

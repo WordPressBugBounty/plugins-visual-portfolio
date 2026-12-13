@@ -32,6 +32,13 @@ class Visual_Portfolio_Assets {
 	private static $head_css_included = false;
 
 	/**
+	 * Whether the frontend data selects Reuse for Gallery Loop.
+	 *
+	 * @var bool
+	 */
+	private $loop_popup_uses_reuse = false;
+
+	/**
 	 * Visual_Portfolio_Assets constructor.
 	 */
 	public function __construct() {
@@ -478,13 +485,16 @@ class Visual_Portfolio_Assets {
 	/**
 	 * Enqueue popup assets.
 	 *
+	 * @param bool $classic_gallery - whether a classic gallery needs its click handler.
+	 *
 	 * @return void
 	 */
-	public static function enqueue_popup_assets() {
+	public static function enqueue_popup_assets( $classic_gallery = true ) {
 		$popup_vendor = Visual_Portfolio_Settings::get_option( 'vendor', 'vp_popup_gallery' );
 
-		// Photoswipe.
-		if ( 'photoswipe' === $popup_vendor && apply_filters( 'vpf_enqueue_plugin_photoswipe', true ) ) {
+		if ( 'reuse' === $popup_vendor ) {
+			self::store_used_assets( $classic_gallery ? 'visual-portfolio-popup-gallery' : 'visual-portfolio-popup-gallery-data', true, 'script' );
+		} elseif ( 'photoswipe' === $popup_vendor && apply_filters( 'vpf_enqueue_plugin_photoswipe', true ) ) {
 			self::store_used_assets( 'visual-portfolio-plugin-photoswipe', true, 'script' );
 			self::store_used_assets( 'visual-portfolio-popup-photoswipe', true, 'style' );
 
@@ -732,7 +742,7 @@ class Visual_Portfolio_Assets {
 	 */
 	public function assets_for_default_wordpress_images() {
 		if ( Visual_Portfolio_Settings::get_option( 'enable_on_wordpress_images', 'vp_popup_gallery' ) ) {
-			self::enqueue_popup_assets();
+			self::enqueue_popup_assets( false );
 		}
 		if ( 'full' === Visual_Portfolio_Settings::get_option( 'lazy_loading', 'vp_images' ) ) {
 			self::enqueue_lazyload_assets();
@@ -746,6 +756,7 @@ class Visual_Portfolio_Assets {
 		$data = array(
 			'version'              => VISUAL_PORTFOLIO_VERSION,
 			'pro'                  => visual_portfolio()->is_pro(),
+			'buildUrl'             => visual_portfolio()->plugin_url . 'build/',
 			'__'                   => array(
 				// translators: %s - plugin name.
 				'couldnt_retrieve_vp'  => sprintf( __( 'Couldn\'t retrieve %s ID.', 'visual-portfolio' ), visual_portfolio()->plugin_name ),
@@ -797,8 +808,9 @@ class Visual_Portfolio_Assets {
 				'show_share_button'                => Visual_Portfolio_Settings::get_option( 'show_share_button', 'vp_popup_gallery' ),
 				'show_close_button'                => Visual_Portfolio_Settings::get_option( 'show_close_button', 'vp_popup_gallery' ),
 
-				// Fancybox.
 				'show_thumbs'                      => Visual_Portfolio_Settings::get_option( 'show_thumbs', 'vp_popup_gallery' ),
+				'classic_thumbs_auto_start'        => Visual_Portfolio_Settings::get_option( 'thumbs_auto_start', 'vp_popup_gallery' ),
+				'thumbs_position'                  => Visual_Portfolio_Settings::get_option( 'thumbs_position', 'vp_popup_gallery' ),
 				'show_download_button'             => Visual_Portfolio_Settings::get_option( 'show_download_button', 'vp_popup_gallery' ),
 				'show_slideshow'                   => Visual_Portfolio_Settings::get_option( 'show_slideshow', 'vp_popup_gallery' ),
 
@@ -814,6 +826,9 @@ class Visual_Portfolio_Assets {
 		);
 
 		$data = apply_filters( 'vpf_global_data', $data );
+
+		$loop_data                   = (array) $data;
+		$this->loop_popup_uses_reuse = empty( $loop_data['pro'] ) || 'reuse' === ( $loop_data['loopLightbox'] ?? null );
 
 		echo "<script type='text/javascript'>\n";
 		echo "/* <![CDATA[ */\n";
@@ -836,6 +851,10 @@ class Visual_Portfolio_Assets {
 	 * Enqueue scripts and styles in foot.
 	 */
 	public function wp_enqueue_foot_assets() {
+		if ( did_action( 'vpf_loop_popup_enqueue' ) && visual_portfolio()->is_pro() && ! $this->loop_popup_uses_reuse ) {
+			self::enqueue_popup_assets( false );
+		}
+
 		self::enqueue_stored_assets( 'style' );
 		self::enqueue_stored_assets( 'template_style' );
 		self::enqueue_stored_assets( 'script' );
@@ -957,7 +976,10 @@ class Visual_Portfolio_Assets {
 
 		if ( ! empty( $layout_ids ) ) {
 			foreach ( $layout_ids as $id ) {
-				self::enqueue( array( 'id' => $id ) );
+				$id = Visual_Portfolio_3rd_WPML::get_layout_id( $id );
+				if ( $id && Visual_Portfolio_Saved_Layouts::is_visible( $id ) && ! Visual_Portfolio_Saved_Layouts::is_block_layout( (int) $id ) ) {
+					self::enqueue( array( 'id' => $id ) );
+				}
 			}
 		}
 	}

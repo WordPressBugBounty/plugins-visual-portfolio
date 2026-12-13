@@ -17,6 +17,12 @@
          "Visual Portfolio Team": [
             ""
          ],
+         "Visual Portfolio was deactivated because it requires PHP 8.3 or later.": [
+            ""
+         ],
+         "Visual Portfolio Pro": [
+            ""
+         ],
          "-- Select Layout --": [
             ""
          ],
@@ -225,6 +231,9 @@
             ""
          ],
          "and": [
+            ""
+         ],
+         "Gallery Loop blocks require WordPress 7.1 or later.": [
             ""
          ],
          "All projects": [
@@ -1022,7 +1031,7 @@
          "Portfolio Page": [
             ""
          ],
-         "Satisfied using Visual Portfolio?": [
+         "Satisfied using %s?": [
             ""
          ],
          "Hey, we noticed you've been using %s for more than two weeks now – that's awesome!": [
@@ -1229,7 +1238,7 @@
          "Send a collection of photographs to your client for approval.": [
             ""
          ],
-         "Proofing comes with Visual Portfolio Pro": [
+         "Proofing comes with %s": [
             ""
          ],
          "Collaborate with clients on image selections and benefit from self-healing proofing permalinks.": [
@@ -1268,7 +1277,7 @@
          "Pending": [
             ""
          ],
-         "This version of Visual Portfolio is too old to run next to Visual Portfolio Pro. We've automatically deactivated Visual Portfolio.": [
+         "The free version is too old to run alongside %s. We've automatically deactivated the free version.": [
             ""
          ],
          "Media Rounded Corners": [
@@ -1334,6 +1343,21 @@
          "%s ago": [
             ""
          ],
+         "%s (Legacy)": [
+            ""
+         ],
+         "%s Saved Layout (Legacy)": [
+            ""
+         ],
+         "Display saved %s layouts.": [
+            ""
+         ],
+         "%s Editor": [
+            ""
+         ],
+         "Edit saved %s layouts.": [
+            ""
+         ],
          "Small (VP)": [
             ""
          ],
@@ -1379,7 +1403,7 @@
          "Unknown source `%1$s`. Use one of: %2$s.": [
             ""
          ],
-         "The %1$s source requires Visual Portfolio Pro: %2$s": [
+         "The %1$s source requires %2$s: %3$s": [
             ""
          ],
          "The `%s` source is not available on this site.": [
@@ -1421,9 +1445,6 @@
          "Saved layout not found.": [
             ""
          ],
-         "Post ID is required for this request.": [
-            ""
-         ],
          "Sorry, you are not allowed to edit saved layouts data.": [
             ""
          ],
@@ -1445,7 +1466,7 @@
          "%s (copy)": [
             ""
          ],
-         "This file is not a Visual Portfolio Saved Layouts export.": [
+         "This file is not a %s Saved Layouts export.": [
             ""
          ],
          "Settings": [
@@ -1511,7 +1532,7 @@
          "Change the plugin name and logos to your brand.": [
             ""
          ],
-         "%s comes with Visual Portfolio Pro.": [
+         "%1$s comes with %2$s.": [
             ""
          ],
          "Register Portfolio Post Type": [
@@ -1625,10 +1646,13 @@
          "Choose the lightbox for classic galleries and WordPress images. Gallery Loop uses its own lightbox.": [
             ""
          ],
-         "Fancybox": [
+         "Visual Portfolio Lightbox": [
             ""
          ],
-         "PhotoSwipe": [
+         "Legacy Fancybox": [
+            ""
+         ],
+         "Legacy PhotoSwipe": [
             ""
          ],
          "Lightbox for WordPress Images": [
@@ -1691,7 +1715,7 @@
          "Display Close Button": [
             ""
          ],
-         "Show thumbnail navigation in the Gallery Loop and Fancybox lightboxes.": [
+         "Show thumbnail navigation in Visual Portfolio Lightbox and Legacy Fancybox.": [
             ""
          ],
          "Thumbnails Opened At Startup": [
@@ -1715,7 +1739,7 @@
          "Display Slideshow": [
             ""
          ],
-         "Show the slideshow button in the Gallery Loop and Fancybox lightboxes.": [
+         "Show the slideshow button in Visual Portfolio Lightbox and Legacy Fancybox.": [
             ""
          ],
          "Albums": [
@@ -1781,7 +1805,7 @@
          "-- Select Page --": [
             ""
          ],
-         "Visual Portfolio Pro active": [
+         "%s active": [
             ""
          ],
          "Your premium portfolio features are already unlocked.": [
@@ -1793,13 +1817,13 @@
          "Core workflow included in Pro": [
             ""
          ],
-         "These are the essential Visual Portfolio building blocks you can use across both free and Pro setups.": [
+         "These are the essential %s building blocks you can use across both free and Pro setups.": [
             ""
          ],
          "Advantages already included with Pro": [
             ""
          ],
-         "These premium capabilities are already enabled because you are using Visual Portfolio Pro.": [
+         "These premium capabilities are already enabled because you are using %s.": [
             ""
          ],
          "Free version active": [
@@ -1814,7 +1838,7 @@
          "Everything you can build right away": [
             ""
          ],
-         "Start with the core Visual Portfolio workflow and expand later only if your projects need more advanced features.": [
+         "Start with the core %s workflow and expand later only if your projects need more advanced features.": [
             ""
          ],
          "Need more advanced portfolio features?": [
@@ -1910,7 +1934,7 @@
          "Get access to many more Pro features for layout control, client work, integrations, performance, and advanced customization.": [
             ""
          ],
-         "Visual Portfolio Welcome Screen": [
+         "%s Welcome Screen": [
             ""
          ],
          "Compare Free vs Pro": [
@@ -2466,22 +2490,22 @@
          "Link to comments": [
             ""
          ],
-         "Gallery Item Comments (Experimental)": [
+         "Gallery Item Comments": [
             ""
          ],
-         "Displays the number of comments of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays the number of comments of a gallery item.": [
             ""
          ],
-         "Gallery Item Views (Experimental)": [
+         "Gallery Item Views": [
             ""
          ],
-         "Displays the number of views of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays the number of views of a gallery item.": [
             ""
          ],
-         "Gallery Item Reading Time (Experimental)": [
+         "Gallery Item Reading Time": [
             ""
          ],
-         "Displays the reading time of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays the reading time of a gallery item.": [
             ""
          ],
          "Show arrow": [
@@ -2515,6 +2539,12 @@
             ""
          ],
          "The carousel runs on without an end, in both directions.": [
+            ""
+         ],
+         "Marquee": [
+            ""
+         ],
+         "Slide by slide": [
             ""
          ],
          "A marquee moves the carousel on without stopping, at a steady speed.": [
@@ -2605,12 +2635,6 @@
          "Mode": [
             ""
          ],
-         "Slide by slide": [
-            ""
-         ],
-         "Marquee": [
-            ""
-         ],
          "Delay, seconds": [
             ""
          ],
@@ -2678,6 +2702,9 @@
             ""
          ],
          "Width": [
+            ""
+         ],
+         "No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.": [
             ""
          ],
          "No results found.": [
@@ -2766,22 +2793,22 @@
          "The bar answers a drag, and the arrow keys, Home and End when focused. Switched off it only says where the carousel is.": [
             ""
          ],
-         "Carousel Dots (Experimental)": [
+         "Carousel Dots": [
             ""
          ],
-         "One dot per slide, filled as the carousel moves. Block is experimental and will change in future releases. Please use with caution.": [
+         "One dot per slide, filled as the carousel moves.": [
             ""
          ],
-         "Carousel Progress Bar (Experimental)": [
+         "Carousel Progress Bar": [
             ""
          ],
-         "A single bar that fills as the carousel scrolls. Block is experimental and will change in future releases. Please use with caution.": [
+         "A single bar that fills as the carousel scrolls.": [
             ""
          ],
-         "Carousel Counter (Experimental)": [
+         "Carousel Counter": [
             ""
          ],
-         "The slide on screen and how many there are, as a pair of numbers. Block is experimental and will change in future releases. Please use with caution.": [
+         "The slide on screen and how many there are, as a pair of numbers.": [
             ""
          ],
          "Over the slides": [
@@ -2913,22 +2940,22 @@
          "Show label text": [
             ""
          ],
-         "Pagination Paged (Experimental)": [
+         "Pagination Paged": [
             ""
          ],
-         "Displays paged pagination for Gallery Loop. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays paged pagination for Gallery Loop.": [
             ""
          ],
-         "Pagination Load More (Experimental)": [
+         "Pagination Load More": [
             ""
          ],
-         "Displays a load more button for pagination. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays a load more button for pagination.": [
             ""
          ],
-         "Pagination Infinite (Experimental)": [
+         "Pagination Infinite": [
             ""
          ],
-         "Displays an infinite scroll pagination. Block is experimental and will change in future releases. Please use with caution.": [
+         "Displays an infinite scroll pagination.": [
             ""
          ],
          "This source does not report a count, so the page shows none.": [
@@ -2985,6 +3012,12 @@
          "Large galleries slow the page down. Keep the items per page under %d and add Load More or Infinite Scroll pagination.": [
             ""
          ],
+         "Add Load More": [
+            ""
+         ],
+         "Only the first %d items show. Visitors cannot reach the rest without pagination.": [
+            ""
+         ],
          "A random order is held still by a seed in the page links, which page caches store as separate pages. Display all items, or order the gallery some other way, if the site is cached.": [
             ""
          ],
@@ -3015,6 +3048,12 @@
          "Change layout": [
             ""
          ],
+         "Items per page, pagination and what a click opens stay as they are.": [
+            ""
+         ],
+         "Gallery Loop": [
+            ""
+         ],
          "What the lightbox shows as the title of a slide.": [
             ""
          ],
@@ -3042,7 +3081,7 @@
          "A feed from Instagram, YouTube, Flickr and more.": [
             ""
          ],
-         "%s Comes with Visual Portfolio Pro.": [
+         "%1$s Comes with %2$s.": [
             ""
          ],
          "Get Pro": [
@@ -3051,22 +3090,16 @@
          "Back": [
             ""
          ],
-         "Gallery Loop": [
-            ""
-         ],
          "Choose where the gallery takes its items from.": [
             ""
          ],
          "Add images": [
             ""
          ],
-         "Upload images, a folder or a ZIP archive, choose them from the Media Library, or drop them here.": [
+         "Drop images, a folder or a ZIP archive here, or upload them.": [
             ""
          ],
-         "Upload": [
-            ""
-         ],
-         "Media Library": [
+         "Your account cannot upload files. Add an image by its URL.": [
             ""
          ],
          "Other sources": [
@@ -3078,10 +3111,57 @@
          "Drop images to add them": [
             ""
          ],
-         "Your %d images in each layout. You can change it later.": [
+         "%1$d of your %2$d image in each layout. You can change it later.": [
+            "",
+            ""
+         ],
+         "Your %d image in each layout. You can change it later.": [
+            "",
             ""
          ],
          "Your items in each layout. You can change it later.": [
+            ""
+         ],
+         "Grid Gallery": [
+            ""
+         ],
+         "Images in equal cells of a fixed grid.": [
+            ""
+         ],
+         "Masonry Gallery": [
+            ""
+         ],
+         "Columns of equal width, each image at its own height.": [
+            ""
+         ],
+         "Tiles Gallery": [
+            ""
+         ],
+         "A mosaic of tiles in different sizes.": [
+            ""
+         ],
+         "Justified Gallery": [
+            ""
+         ],
+         "Rows of an even height that fill the width, each image at its own proportions.": [
+            ""
+         ],
+         "Carousel Gallery": [
+            ""
+         ],
+         "A row of slides the visitor scrolls through.": [
+            ""
+         ],
+         "Posts Grid": [
+            ""
+         ],
+         "Your latest blog posts in a grid, each with its image, title, categories and date.": [
+            ""
+         ],
+         "Portfolio Grid": [
+            ""
+         ],
+         "Your latest portfolio projects in a grid, each with its image, title, categories and date.": [
             ""
          ],
          "Wide 16:9": [
@@ -3198,7 +3278,7 @@
          "Less": [
             ""
          ],
-         "This comes with Visual Portfolio Pro.": [
+         "This comes with %s.": [
             "",
             ""
          ],
@@ -3247,7 +3327,7 @@
          "Reset to Saved Layout": [
             ""
          ],
-         "Focal point will be used in Visual Portfolio layouts only:": [
+         "Focal point will be used in %s layouts only:": [
             ""
          ],
          "Video will be used in %s layouts only. Full list of supported links": [
@@ -3291,7 +3371,7 @@
          "Copy": [
             ""
          ],
-         "Or add the Saved Layout block to a page, or sync a Gallery Loop with it from the block’s menu.": [
+         "Insert %s Saved Layout (Legacy) on a page or sync a Gallery Loop with this layout from the block menu.": [
             ""
          ],
          "Not used on any page yet.": [
@@ -3408,6 +3488,33 @@
          "Show Additional Shortcodes": [
             ""
          ],
+         "Upload files or ZIP": [
+            ""
+         ],
+         "Upload folder": [
+            ""
+         ],
+         "Insert from URL": [
+            ""
+         ],
+         "Upload": [
+            ""
+         ],
+         "Add media": [
+            ""
+         ],
+         "More ways to add images": [
+            ""
+         ],
+         "Media Library": [
+            ""
+         ],
+         "Paste or type URL": [
+            ""
+         ],
+         "Apply": [
+            ""
+         ],
          "This is not a ZIP archive, or it is damaged.": [
             ""
          ],
@@ -3415,12 +3522,6 @@
             ""
          ],
          "This file is compressed in a way the browser cannot unpack.": [
-            ""
-         ],
-         "Upload files or ZIP": [
-            ""
-         ],
-         "Upload folder": [
             ""
          ],
          "Uploaded %1$d of %2$d": [
@@ -3521,23 +3622,11 @@
          "Reordering cancelled.": [
             ""
          ],
-         "Drag images, a folder or a ZIP archive, upload new ones or pick from your media library.": [
-            ""
-         ],
-         "Add media": [
+         "or drop images, a folder or a ZIP here": [
             ""
          ],
          "%d image": [
             "",
-            ""
-         ],
-         "Insert from URL": [
-            ""
-         ],
-         "Paste or type URL": [
-            ""
-         ],
-         "Apply": [
             ""
          ],
          "Ascending": [
@@ -3711,9 +3800,6 @@
          "default-label\u0004Portfolio": [
             ""
          ],
-         "plugin name inside the review notice\u0004Visual Portfolio": [
-            ""
-         ],
          "Post Type Singular Name\u0004Project": [
             ""
          ],
@@ -3747,67 +3833,67 @@
          "Image scaling options\u0004Scale": [
             ""
          ],
-         "block title\u0004Visual Portfolio Saved Layout": [
+         "block title\u0004Visual Portfolio Saved Layout (Legacy)": [
             ""
          ],
-         "block title\u0004Visual Portfolio": [
+         "block title\u0004Visual Portfolio (Legacy)": [
             ""
          ],
-         "block title\u0004Gallery Item Author (Experimental)": [
+         "block title\u0004Gallery Item Author": [
             ""
          ],
-         "block title\u0004Gallery Item Categories (Experimental)": [
+         "block title\u0004Gallery Item Categories": [
             ""
          ],
-         "block title\u0004Gallery Item Cover (Experimental)": [
+         "block title\u0004Gallery Item Cover": [
             ""
          ],
-         "block title\u0004Gallery Item Date (Experimental)": [
+         "block title\u0004Gallery Item Date": [
             ""
          ],
-         "block title\u0004Gallery Item Description (Experimental)": [
+         "block title\u0004Gallery Item Description": [
             ""
          ],
-         "block title\u0004Gallery Item Image (Experimental)": [
+         "block title\u0004Gallery Item Image": [
             ""
          ],
-         "block title\u0004Gallery Item Meta (Experimental)": [
+         "block title\u0004Gallery Item Meta": [
             ""
          ],
-         "block title\u0004Gallery Item Read More (Experimental)": [
+         "block title\u0004Gallery Item Read More": [
             ""
          ],
-         "block title\u0004Gallery Item Template (Experimental)": [
+         "block title\u0004Gallery Item Template": [
             ""
          ],
-         "block title\u0004Gallery Item Title (Experimental)": [
+         "block title\u0004Gallery Item Title": [
             ""
          ],
-         "block title\u0004Carousel Play and Pause (Experimental)": [
+         "block title\u0004Carousel Play and Pause": [
             ""
          ],
-         "block title\u0004Carousel Indicator (Experimental)": [
+         "block title\u0004Carousel Indicator": [
             ""
          ],
-         "block title\u0004Carousel Navigation (Experimental)": [
+         "block title\u0004Carousel Navigation": [
             ""
          ],
-         "block title\u0004Carousel Next Slide (Experimental)": [
+         "block title\u0004Carousel Next Slide": [
             ""
          ],
-         "block title\u0004Carousel Previous Slide (Experimental)": [
+         "block title\u0004Carousel Previous Slide": [
             ""
          ],
-         "block title\u0004Carousel Thumbnails (Experimental)": [
+         "block title\u0004Carousel Thumbnails": [
             ""
          ],
          "block title\u0004Filter Item": [
             ""
          ],
-         "block title\u0004Gallery Filter (Experimental)": [
+         "block title\u0004Gallery Filter": [
             ""
          ],
-         "block title\u0004No Results (Experimental)": [
+         "block title\u0004No Results": [
             ""
          ],
          "block title\u0004End of List": [
@@ -3825,19 +3911,19 @@
          "block title\u0004Load More": [
             ""
          ],
-         "block title\u0004Gallery Pagination (Experimental)": [
+         "block title\u0004Gallery Pagination": [
             ""
          ],
-         "block title\u0004Gallery Query Total (Experimental)": [
+         "block title\u0004Gallery Query Total": [
             ""
          ],
-         "block title\u0004Gallery Search (Experimental)": [
+         "block title\u0004Gallery Search": [
             ""
          ],
-         "block title\u0004Gallery Sort (Experimental)": [
+         "block title\u0004Gallery Sort": [
             ""
          ],
-         "block title\u0004Gallery Loop (Experimental)": [
+         "block title\u0004Gallery Loop": [
             ""
          ],
          "block title\u0004Visual Portfolio Editor": [
@@ -3849,61 +3935,61 @@
          "block description\u0004Display galleries, posts and portfolio grids.": [
             ""
          ],
-         "block description\u0004Displays the author of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the author of a gallery item.": [
             ""
          ],
-         "block description\u0004Displays the categories of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the categories of a gallery item.": [
             ""
          ],
-         "block description\u0004Displays the image of a gallery item as a background, with blocks on top of it. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the image of a gallery item as a background, with blocks on top of it.": [
             ""
          ],
-         "block description\u0004Displays the publish or last modified date of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the publish or last modified date of a gallery item.": [
             ""
          ],
-         "block description\u0004Displays the description of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the description of a gallery item.": [
             ""
          ],
-         "block description\u0004Displays the image of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the image of a gallery item.": [
             ""
          ],
-         "block description\u0004Displays a meta value of a gallery item, such as its comments, views or reading time. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays a meta value of a gallery item, such as its comments, views or reading time.": [
             ""
          ],
-         "block description\u0004Displays a link to the gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays a link to the gallery item.": [
             ""
          ],
-         "block description\u0004Contains the block elements used to render a gallery item, like the image, title, description and more. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Contains the block elements used to render a gallery item, like the image, title, description and more.": [
             ""
          ],
-         "block description\u0004Displays the title of a gallery item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays the title of a gallery item.": [
             ""
          ],
-         "block description\u0004Stops a carousel gallery that moves on its own, and starts it again. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Stops a carousel gallery that moves on its own, and starts it again.": [
             ""
          ],
-         "block description\u0004Says which slide of a carousel gallery is on screen, as dots or as a bar. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Says which slide of a carousel gallery is on screen, as dots or as a bar.": [
             ""
          ],
-         "block description\u0004Holds the controls of a carousel gallery in one row. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Holds the controls of a carousel gallery in one row.": [
             ""
          ],
-         "block description\u0004Moves a carousel gallery on one slide. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Moves a carousel gallery on one slide.": [
             ""
          ],
-         "block description\u0004Moves a carousel gallery back one slide. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Moves a carousel gallery back one slide.": [
             ""
          ],
-         "block description\u0004A strip of small pictures a carousel gallery can be steered by. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004A strip of small pictures a carousel gallery can be steered by.": [
             ""
          ],
-         "block description\u0004Displays individual filter item. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays individual filter item.": [
             ""
          ],
-         "block description\u0004Displays category filter buttons for the gallery loop. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays category filter buttons for the gallery loop.": [
             ""
          ],
-         "block description\u0004Contains the block elements used to render content when no gallery items are found. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Contains the block elements used to render content when no gallery items are found.": [
             ""
          ],
          "block description\u0004Contains the blocks shown once the last page of the gallery is on screen.": [
@@ -3921,19 +4007,19 @@
          "block description\u0004Displays a trigger that loads the next items, on click or as the reader reaches it.": [
             ""
          ],
-         "block description\u0004Displays pagination wrapper which can include paged, load more and infinite scroll pagination. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays pagination wrapper which can include paged, load more and infinite scroll pagination.": [
             ""
          ],
-         "block description\u0004Displays how many items the gallery found, or which of them are on screen. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays how many items the gallery found, or which of them are on screen.": [
             ""
          ],
-         "block description\u0004Lets visitors search the items of Gallery Loop. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Lets visitors search the items of Gallery Loop.": [
             ""
          ],
-         "block description\u0004Displays sort options for Gallery Loop. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays sort options for Gallery Loop.": [
             ""
          ],
-         "block description\u0004Display gallery loop. Block is experimental and will change in future releases. Please use with caution.": [
+         "block description\u0004Displays images, posts or other content as a gallery in a grid, masonry, tiles, justified or carousel layout.": [
             ""
          ],
          "block description\u0004Edit saved Visual Portfolio layouts.": [
@@ -4011,10 +4097,16 @@
          "block keyword\u0004query": [
             ""
          ],
+         "block style label\u0004Animated underline": [
+            ""
+         ],
          "block style label\u0004Fill": [
             ""
          ],
          "block style label\u0004Outline": [
+            ""
+         ],
+         "block style label\u0004Numbered": [
             ""
          ],
          "block style label\u0004Plain": [

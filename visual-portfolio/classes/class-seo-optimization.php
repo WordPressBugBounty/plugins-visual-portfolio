@@ -37,23 +37,31 @@ class Visual_Portfolio_SEO_Optimization {
 	 * Sets up robots meta tag management for filtered/paginated pages.
 	 */
 	public function init() {
-		// Add robots meta for filtered/paginated pages.
-		// Priority 1 ensures robots meta is added early in wp_head, before SEO plugins.
-		add_action( 'wp_head', array( $this, 'add_robots_meta' ), 1 );
+		add_filter( 'wp_robots', array( $this, 'filter_robots' ) );
 		add_action( 'wp_head', array( $this, 'add_pagination_links' ), 1 );
 	}
 
 	/**
-	 * Add robots meta for filtered/paginated pages.
+	 * Add robots directives for filtered/paginated pages.
 	 *
 	 * Adds "noindex, follow" meta tag for filtered, sorted, searched, or
 	 * paginated portfolio pages to prevent duplicate content indexing
 	 * while allowing crawlers to follow links.
+	 *
+	 * @param array $robots Robots directives from WordPress.
+	 * @return array
 	 */
-	public function add_robots_meta() {
+	public function filter_robots( $robots ) {
 		if ( $this->is_not_vp_archive( get_queried_object_id() ) && $this->is_narrowed_request() ) {
-			echo '<meta name="robots" content="noindex, follow" />' . "\n";
+			unset( $robots['index'] );
+			$robots['noindex'] = true;
+
+			if ( empty( $robots['nofollow'] ) ) {
+				$robots['follow'] = true;
+			}
 		}
+
+		return $robots;
 	}
 
 	/**
@@ -128,7 +136,7 @@ class Visual_Portfolio_SEO_Optimization {
 
 		$inserted = array();
 
-		foreach ( $this->find_loop_blocks( parse_blocks( $post->post_content ), array(), $inserted ) as $block ) {
+		foreach ( $this->find_loop_blocks( parse_blocks( $post->post_content ), array(), $inserted ) as list( $block, $is_inserted_layout ) ) {
 			$context  = Visual_Portfolio_Block_Loop::get_context_from_attributes( $block['attrs'] ?? array() );
 			$query_id = Visual_Portfolio_Block_Loop::get_query_id( $context );
 			$page     = Visual_Portfolio_Get::get_current_page_number( $query_id );
@@ -137,21 +145,12 @@ class Visual_Portfolio_SEO_Optimization {
 				continue;
 			}
 
-			// The very call the pagination block makes when it renders further
-			// down, memoized on the same key - the query runs once for both.
-			//
-			// Resolving it records the loop's posts, and this runs in `wp_head`,
-			// before a single loop has rendered. A loop earlier in the document
-			// that avoids duplicates would then exclude the posts of a loop that
-			// has not had its turn yet, so the record is put back afterwards.
-			$used_posts = Visual_Portfolio_Get::snapshot_used_posts();
-			$max_pages  = Visual_Portfolio_Block_Loop_Pagination::get_max_pages( $context );
-
-			Visual_Portfolio_Get::restore_used_posts( $used_posts );
+			$atts      = Visual_Portfolio_Gutenberg::transform_context_to_attributes( $context );
+			$max_pages = Visual_Portfolio_Get::get_head_max_pages( $atts, $query_id, $is_inserted_layout );
 
 			// A page beyond the end of the loop shows nothing; there is no series
 			// for it to be part of.
-			if ( $page > $max_pages ) {
+			if ( null === $max_pages || $page > $max_pages ) {
 				continue;
 			}
 
@@ -182,7 +181,7 @@ class Visual_Portfolio_SEO_Optimization {
 	}
 
 	/**
-	 * Every Gallery Loop of a parsed block tree, nested ones included.
+	 * Each Gallery Loop and whether it came from an inserted layout.
 	 *
 	 * @param array $blocks - parsed blocks.
 	 * @param int[] $layouts - Saved Layouts already expanded on the way here.
@@ -199,7 +198,7 @@ class Visual_Portfolio_SEO_Optimization {
 			}
 
 			if ( 'visual-portfolio/loop' === $block['blockName'] ) {
-				$found[] = $block;
+				$found[] = array( $block, ! empty( $layouts ) );
 			}
 
 			// A Saved Layout built from blocks brings its own loops.

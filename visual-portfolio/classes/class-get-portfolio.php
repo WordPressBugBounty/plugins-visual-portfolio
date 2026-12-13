@@ -1020,6 +1020,7 @@ class Visual_Portfolio_Get {
 				$args = array_merge(
 					$each_item_args,
 					array(
+						'number'         => $img['number'] ?? null,
 						'uid'            => isset( $img['uid'] ) && $img['uid'] ? $img['uid'] : '',
 						'url'            => isset( $img['url'] ) && $img['url'] ? $img['url'] : ( $image_id ? Visual_Portfolio_Images::wp_get_attachment_image_url( $image_id, $img_size_popup ) : $image_url ),
 						'title'          => isset( $img['title'] ) && $img['title'] ? $img['title'] : '',
@@ -1275,6 +1276,77 @@ class Visual_Portfolio_Get {
 	 * @return array|bool
 	 */
 	public static function get_loop_items( $atts, $query_id = null ) {
+		return self::get_loop_items_with_options( $atts, $query_id, null );
+	}
+
+	/**
+	 * Get a page count for head links without changing the render state.
+	 *
+	 * @internal
+	 *
+	 * @param array    $atts               loop attributes in the legacy format.
+	 * @param int|null $query_id           id of the loop, or null for the legacy parameters.
+	 * @param bool     $is_inserted_layout whether the loop comes from an inserted Saved Layout.
+	 * @return int|null Page count, or null if it depends on rendering.
+	 */
+	public static function get_head_max_pages( $atts, $query_id, $is_inserted_layout ) {
+		$cache_key = self::get_loop_items_cache_key( $atts, $query_id );
+
+		if ( false !== $cache_key && isset( self::$loop_items_cache[ $cache_key ]['max_pages'] ) ) {
+			return max( 1, (int) self::$loop_items_cache[ $cache_key ]['max_pages'] );
+		}
+
+		if ( $is_inserted_layout ) {
+			$prefix = self::get_query_var_name( '', $query_id );
+
+			// Extensions can register the inserted loop's filters during block rendering.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			foreach ( array_keys( $_GET ) as $name ) {
+				if ( 0 === strpos( $name, $prefix ) && ! in_array( substr( $name, strlen( $prefix ) ), self::$loop_query_vars, true ) ) {
+					return null;
+				}
+			}
+		}
+
+		$used_posts = self::snapshot_used_posts();
+		$cache      = self::$loop_items_cache;
+
+		try {
+			$options = self::get_loop_options( $atts );
+
+			if ( ! $options || ( 'post-based' === $options['content_source'] && $options['posts_avoid_duplicate_posts'] ) ) {
+				return null;
+			}
+
+			// Extensions can change max_pages when they filter the resolved items.
+			if ( has_filter( 'vpf_loop_items' ) ) {
+				$result = self::get_loop_items_with_options( $atts, $query_id, $options );
+
+				return isset( $result['max_pages'] ) ? max( 1, (int) $result['max_pages'] ) : null;
+			}
+
+			do_action( 'vpf_before_loop_items', $options );
+			$query = self::resolve_query( $options, $query_id );
+			do_action( 'vpf_after_loop_items', $options );
+
+			return max( 1, (int) $query['found_pages'] );
+		} finally {
+			self::$loop_items_cache = $cache;
+			self::restore_used_posts( $used_posts );
+		}
+	}
+
+	/**
+	 * Resolve loop items using the options already checked by the item template.
+	 *
+	 * @internal
+	 *
+	 * @param array           $atts raw loop attributes used for the cache key.
+	 * @param int|string|null $query_id id of the loop, or null for the legacy parameters.
+	 * @param array|null      $options result of get_options() for these attributes, or null to resolve it.
+	 * @return array|bool
+	 */
+	public static function get_loop_items_with_options( $atts, $query_id, $options ) {
 		if ( ! is_array( $atts ) ) {
 			return false;
 		}
@@ -1292,23 +1364,11 @@ class Visual_Portfolio_Get {
 			return self::$loop_items_cache[ $cache_key ];
 		}
 
-		$options = self::get_options( $atts );
+		$options = self::get_loop_options( $atts, $options );
 
-		// No source is the same answer as no options: there is nothing to resolve,
-		// and every branch from here reads it.
-		if ( ! $options || ! isset( $options['content_source'] ) ) {
+		if ( ! $options ) {
 			return false;
 		}
-
-		// Loop galleries are always paged: without it `get_query_params()` does not
-		// resolve `paged` and the images branch slices from a negative offset.
-		if ( empty( $options['pagination'] ) ) {
-			$options['pagination'] = 'paged';
-		}
-
-		// Tells the query filters a loop from a classic gallery, whose options
-		// are otherwise the same.
-		$options['is_loop'] = true;
 
 		/**
 		 * Fires before the loop items are resolved.
@@ -1331,7 +1391,10 @@ class Visual_Portfolio_Get {
 
 		// The legacy pipeline only fills the excerpt behind the `show_excerpt` skin
 		// option, and skins do not exist here - every item gets one.
+		$position = ( $query['start_page'] - 1 ) * max( 0, $query['per_page'] );
 		foreach ( $items as $k => $item ) {
+			++$position;
+			$items[ $k ]['number']  = $item['number'] ?? $position;
 			$items[ $k ]['excerpt'] = self::get_item_excerpt( $item );
 		}
 
@@ -1366,6 +1429,35 @@ class Visual_Portfolio_Get {
 	}
 
 	/**
+	 * Resolve the query options shared by the Gallery Loop and its head links.
+	 *
+	 * @param array      $atts    raw loop attributes.
+	 * @param array|null $options prepared options, or null to resolve them.
+	 * @return array|false
+	 */
+	private static function get_loop_options( $atts, $options = null ) {
+		$options = $options ?? self::get_options( $atts );
+
+		// No source is the same answer as no options: there is nothing to resolve,
+		// and every branch from here reads it.
+		if ( empty( $options['content_source'] ) ) {
+			return false;
+		}
+
+		// Loop galleries are always paged: without it `get_query_params()` does not
+		// resolve `paged` and the images branch slices from a negative offset.
+		if ( empty( $options['pagination'] ) ) {
+			$options['pagination'] = 'paged';
+		}
+
+		// Tells the query filters a loop from a classic gallery, whose options
+		// are otherwise the same.
+		$options['is_loop'] = true;
+
+		return $options;
+	}
+
+	/**
 	 * Get the random seed of the current session.
 	 *
 	 * Public counterpart of `get_rand_seed_session()`: the loop control blocks
@@ -1386,8 +1478,14 @@ class Visual_Portfolio_Get {
 	 * @return string
 	 */
 	public static function get( $atts = array() ) {
-		if ( ! empty( $atts['id'] ) && empty( $atts['block_id'] ) && Visual_Portfolio_Saved_Layouts::is_block_layout( (int) $atts['id'] ) ) {
-			self::$used_layouts[] = (int) $atts['id'];
+		$layout_id = empty( $atts['block_id'] ) ? (int) ( $atts['id'] ?? 0 ) : 0;
+
+		if ( $layout_id && ! Visual_Portfolio_Saved_Layouts::is_visible( $layout_id ) ) {
+			return '';
+		}
+
+		if ( $layout_id && Visual_Portfolio_Saved_Layouts::is_block_layout( $layout_id ) ) {
+			self::$used_layouts[] = $layout_id;
 
 			$class = $atts['class'] ?? '';
 
@@ -1395,7 +1493,7 @@ class Visual_Portfolio_Get {
 				$class .= ' ' . vc_shortcode_custom_css_class( $atts['vc_css'] );
 			}
 
-			return Visual_Portfolio_Saved_Layouts::render( $atts['id'], trim( $class ) );
+			return Visual_Portfolio_Saved_Layouts::render( $layout_id, trim( $class ) );
 		}
 
 		$config = self::get_output_config( $atts );
@@ -2091,9 +2189,11 @@ class Visual_Portfolio_Get {
 				$options['images'] = array();
 			}
 
-			// add unique IDs.
+			// Keep the source position even when filtering or sorting repeated photos.
+			$position = 0;
 			foreach ( $options['images'] as $k => $img ) {
-				$options['images'][ $k ]['uid'] = hash( 'crc32b', 'image-' . $k . ( $img['id'] ?? '' ) );
+				$options['images'][ $k ]['number'] = ++$position;
+				$options['images'][ $k ]['uid']    = hash( 'crc32b', 'image-' . $k . ( $img['id'] ?? '' ) );
 			}
 
 			if ( $count < 0 ) {
@@ -3486,7 +3586,19 @@ class Visual_Portfolio_Get {
 			$popup_output = self::popup_video_output( $popup_video, $args );
 		}
 
-		$popup_output = apply_filters( 'vpf_popup_output', $popup_output, $args );
+		$default_image = $popup_output && isset( $popup_image['id'] ) ? array(
+			'id'     => $popup_image['id'],
+			'markup' => $popup_output,
+		) : array();
+
+		/**
+		 * Filters the markup for a lightbox item.
+		 *
+		 * @param string|false $popup_output Default popup markup.
+		 * @param array        $args Item arguments.
+		 * @param array        $default_image Rendered image ID (zero for a URL image) and its unfiltered markup, if present.
+		 */
+		$popup_output = apply_filters( 'vpf_popup_output', $popup_output, $args, $default_image );
 
 		return wp_kses( (string) $popup_output, 'vp_popup' );
 	}
