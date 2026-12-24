@@ -31,8 +31,8 @@ import {
 	__experimentalUnitControl as UnitControl,
 	__experimentalVStack as VStack,
 } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-import { memo, useMemo, useRef, useState } from '@wordpress/element';
+import { useDispatch, useRegistry, useSelect } from '@wordpress/data';
+import { memo, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
 import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import {
@@ -377,7 +377,7 @@ const MAX_COLUMN_COUNT = 6;
  *
  * @return {Element} component.
  */
-function MinimumColumnWidthControl({ value, onChange }) {
+export function MinimumColumnWidthControl({ value, onChange }) {
 	const label = __('Min. column width', 'visual-portfolio');
 	const [quantity, unit = 'rem'] = parseQuantityAndUnitFromRawValue(value);
 
@@ -428,7 +428,7 @@ function MinimumColumnWidthControl({ value, onChange }) {
  *
  * @return {Element} component.
  */
-function MaximumColumnsControl({ value, onChange }) {
+export function MaximumColumnsControl({ value, onChange }) {
 	const label = __('Max. columns', 'visual-portfolio');
 
 	return (
@@ -502,6 +502,38 @@ const TEMPLATE = [
 		{ style: { typography: { textAlign: 'center' } } },
 	],
 ];
+
+// Picture blocks that crop the item to a shape of their own.
+const SHAPED_BLOCKS = [
+	'visual-portfolio/item-image',
+	'visual-portfolio/item-cover',
+];
+
+/**
+ * What an item template that has no items says instead.
+ *
+ * @param {string}      queryType - selected source.
+ * @param {string|null} error     - message of a request that failed.
+ * @return {string} message.
+ */
+function getEmptyMessage(queryType, error) {
+	// A refused request is not an empty gallery: a security plugin or a
+	// firewall may block the editor's request.
+	if (error) {
+		return sprintf(
+			// translators: %s: the reason the request failed.
+			__('The items could not be loaded: %s', 'visual-portfolio'),
+			error
+		);
+	}
+
+	return 'posts' === queryType
+		? __(
+				'No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.',
+				'visual-portfolio'
+			)
+		: __('No results found.', 'visual-portfolio');
+}
 
 /**
  * Turn a REST item into the block context of a single gallery item.
@@ -697,6 +729,49 @@ export default function BlockEdit({
 		carouselStretchSlides,
 		carouselSlidesPerGroup,
 	} = attributes;
+	const registry = useRegistry();
+	const { updateBlockAttributes } = useDispatch(blockEditorStore);
+	const previousLayoutType = useRef(layoutType);
+
+	// A masonry stacks items of their own heights, and an aspect ratio on the
+	// picture would crop every item to one shape, so the grid the user left
+	// would stay. The ratio is cleared once, as its own undo step, when the
+	// user picks masonry: a ratio set after that is theirs to keep. A change
+	// that is not persistent (Saved Layout sync, undo, redo) clears nothing.
+	useEffect(() => {
+		const previous = previousLayoutType.current;
+		previousLayoutType.current = layoutType;
+
+		const { getBlocks, isLastBlockChangePersistent } =
+			registry.select(blockEditorStore);
+
+		if (
+			'masonry' !== layoutType ||
+			'masonry' === previous ||
+			!isLastBlockChangePersistent()
+		) {
+			return;
+		}
+
+		const shaped = [];
+		const visit = (blocks) =>
+			blocks.forEach((block) => {
+				if (
+					SHAPED_BLOCKS.includes(block.name) &&
+					block.attributes.aspectRatio
+				) {
+					shaped.push(block.clientId);
+				}
+
+				visit(block.innerBlocks);
+			});
+
+		visit(getBlocks(clientId));
+
+		if (shaped.length) {
+			updateBlockAttributes(shaped, { aspectRatio: '' });
+		}
+	}, [layoutType, clientId, registry, updateBlockAttributes]);
 	// Which screen a count of its own is being set for: whichever one the
 	// editor is previewing. A view of the editor rather than anything saved
 	// with the post - and only a screen the theme has a breakpoint for, since
@@ -761,7 +836,7 @@ export default function BlockEdit({
 		]
 	);
 
-	const { items, isLoading, answeredQuery } = useLoopItems(query);
+	const { items, isLoading, answeredQuery, error } = useLoopItems(query);
 
 	// The read-only copies show the item and nothing else: a carousel control
 	// dropped in the template is drawn once, by the item being edited.
@@ -1637,7 +1712,7 @@ export default function BlockEdit({
 				<UnitControl
 					label={__('Slide height', 'visual-portfolio')}
 					help={__(
-						'The height of the box a slide is drawn in. Left empty, a slide is as tall as the tallest one beside it.',
+						'The height of the box a slide is drawn in. Left empty, a slide is as tall as the tallest one beside it. The image keeps its own height unless Blocks fill the slide is on.',
 						'visual-portfolio'
 					)}
 					value={carouselSlideHeight}
@@ -1870,14 +1945,7 @@ export default function BlockEdit({
 			<>
 				{blockControls}
 				{inspectorControls}
-				<p {...blockProps}>
-					{'posts' === queryType
-						? __(
-								'No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.',
-								'visual-portfolio'
-							)
-						: __('No results found.', 'visual-portfolio')}
-				</p>
+				<p {...blockProps}>{getEmptyMessage(queryType, error)}</p>
 			</>
 		);
 	}

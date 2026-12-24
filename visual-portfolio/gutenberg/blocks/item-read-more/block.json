@@ -2,16 +2,21 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/item-read-more",
+	"editorScript": "visual-portfolio-gutenberg",
 	"title": "Gallery Item Read More",
 	"category": "media",
 	"description": "Displays a link to the gallery item.",
 	"ancestor": ["visual-portfolio/item-template"],
 	"textdomain": "visual-portfolio",
-	"usesContext": ["vp/itemTitle", "vp/itemUrl", "vp/itemPopupData"],
+	"usesContext": [
+		"vp/itemTitle",
+		"vp/itemUrl",
+		"vp/itemPopupData",
+		"vp/queryType"
+	],
 	"attributes": {
 		"text": {
-			"type": "string",
-			"role": "content"
+			"type": "string"
 		},
 		"showArrow": {
 			"type": "boolean",
@@ -19,18 +24,15 @@
 		},
 		"clickAction": {
 			"type": "string",
-			"default": "url",
-			"role": "content"
+			"default": "url"
 		},
 		"rel": {
 			"type": "string",
-			"default": "",
-			"role": "content"
+			"default": ""
 		},
 		"linkTarget": {
 			"type": "string",
-			"default": "_self",
-			"role": "content"
+			"default": "_self"
 		},
 		"extensions": {
 			"type": "object",

@@ -407,7 +407,7 @@ class Visual_Portfolio_Get {
 	public static function allow_taxonomies_for_filter( $taxonomy ) {
 		// check taxonomies from settings.
 		$custom_taxonomies        = Visual_Portfolio_Settings::get_option( 'filter_taxonomies', 'vp_general' );
-		$custom_taxonomies        = explode( ',', $custom_taxonomies );
+		$custom_taxonomies        = array_map( 'trim', explode( ',', $custom_taxonomies ) );
 		$custom_taxonomies_result = false;
 		if ( $custom_taxonomies && ! empty( $custom_taxonomies ) ) {
 			foreach ( $custom_taxonomies as $tax ) {
@@ -2408,9 +2408,9 @@ class Visual_Portfolio_Get {
 					$query_opts['post_type']    = 'any';
 					$query_opts['post__not_in'] = array();
 
-					if ( ! empty( $options['posts_ids'] ) ) {
-						$query_opts['post__in'] = $options['posts_ids'];
-					}
+					// A selection of nothing shows nothing: `WP_Query` reads an
+					// empty `post__in` as no limit, which listed the whole site.
+					$query_opts['post__in'] = ! empty( $options['posts_ids'] ) ? $options['posts_ids'] : array( 0 );
 
 					// Ignore sticky posts by default for manual selection.
 					$query_opts['ignore_sticky_posts'] = true;
@@ -2705,6 +2705,36 @@ class Visual_Portfolio_Get {
 		}
 
 		$query_opts = apply_filters( 'vpf_extend_query_args', $query_opts, $options, $layout_id );
+
+		// LIMIT can return tied posts on both pages. Keep the final sort chosen
+		// by the archive, visitor or filter, including menu order's date fallback.
+		if ( 'post-based' === $options['content_source'] ) {
+			$orderby = $query_opts['orderby'] ?? '';
+			if ( '' === $orderby && empty( $query_opts['s'] ) ) {
+				$orderby = 'date';
+			}
+
+			$keys     = is_array( $orderby ) ? array_keys( $orderby ) : wp_parse_list( $orderby );
+			$sortable = array(
+				'date',
+				'post_date',
+				'modified',
+				'post_modified',
+				'title',
+				'post_title',
+				'menu_order',
+				'comment_count',
+				'meta_value',
+				'meta_value_num',
+			);
+			if ( $keys && ! array_diff( $keys, $sortable ) ) {
+				if ( is_array( $orderby ) ) {
+					$query_opts['orderby']['ID'] = reset( $orderby );
+				} else {
+					$query_opts['orderby'] = $orderby . ' ID';
+				}
+			}
+		}
 
 		return $query_opts;
 	}
@@ -3907,7 +3937,8 @@ class Visual_Portfolio_Get {
 					$args['text_end_list'] = $vp_options['pagination_load_more_text_end_list'];
 				}
 
-				if ( ! $vp_options['pagination_hide_on_end'] || $args['next_page_url'] ) {
+				// An empty end text leaves nothing to show once the list ends.
+				if ( $args['next_page_url'] || ( ! $vp_options['pagination_hide_on_end'] && '' !== trim( (string) $args['text_end_list'] ) ) ) {
 					visual_portfolio()->include_template( 'items-list/pagination' . $pagination_style_pref . '/' . $vp_options['pagination'], $args );
 				}
 

@@ -1,6 +1,7 @@
 // Item title block.
 .wp-block-visual-portfolio-item-title {
-	word-break: break-word;
+	word-break: normal;
+	overflow-wrap: anywhere;
 	// This block has customizable padding, border-box makes that more predictable.
 	box-sizing: border-box;
 
@@ -14,6 +15,11 @@
 		line-height: inherit;
 		text-decoration: inherit;
 	}
+}
+
+// Let cover padding and gap replace the browser's heading margins.
+:where(.wp-block-visual-portfolio-item-cover__inner > .wp-block-visual-portfolio-item-title) {
+	margin-block: 0;
 }
 
 .wp-block-visual-portfolio-item-title .vp-numbered-title {

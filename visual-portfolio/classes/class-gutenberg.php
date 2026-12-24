@@ -26,6 +26,7 @@ class Visual_Portfolio_Gutenberg {
 	public function __construct() {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_block_editor_assets' ) );
 		add_action( 'init', array( $this, 'register_block_patterns' ) );
+		add_filter( 'wp_theme_json_data_default', array( $this, 'add_default_block_gap' ) );
 		add_filter( 'register_block_type_args', array( $this, 'set_legacy_block_labels' ), 10, 2 );
 	}
 
@@ -64,6 +65,33 @@ class Visual_Portfolio_Gutenberg {
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Tell the editor the gap a gallery has before one is set.
+	 *
+	 * The layouts fall back to 1.5rem in their stylesheet, which the editor
+	 * cannot read: its Block spacing control stood at zero, and the first step
+	 * up made the gap smaller. Core prints no CSS for the gap of a block
+	 * without layout support, so this changes only what the control shows.
+	 *
+	 * @param WP_Theme_JSON_Data $theme_json - core's default theme.json data.
+	 *
+	 * @return WP_Theme_JSON_Data
+	 */
+	public function add_default_block_gap( $theme_json ) {
+		return $theme_json->update_with(
+			array(
+				'version' => WP_Theme_JSON::LATEST_SCHEMA,
+				'styles'  => array(
+					'blocks' => array(
+						'visual-portfolio/item-template' => array(
+							'spacing' => array( 'blockGap' => '1.5rem' ),
+						),
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -392,7 +420,8 @@ class Visual_Portfolio_Gutenberg {
 
 		// Asking for the sort options fires `vpf_loop_sort_options`, and the
 		// block that reads them ships with the Gallery Loop family.
-		$loop_blocks = visual_portfolio()->supports_loop_blocks();
+		$loop_blocks  = visual_portfolio()->supports_loop_blocks();
+		$notice_state = get_user_meta( get_current_user_id(), 'vpf_items_count_notice_state', true );
 
 		wp_localize_script(
 			'visual-portfolio-gutenberg',
@@ -418,7 +447,7 @@ class Visual_Portfolio_Gutenberg {
 				'attributes'               => $attributes,
 				'controls'                 => Visual_Portfolio_Controls::get_registered_array(),
 				'controls_categories'      => Visual_Portfolio_Controls::get_registered_categories(),
-				'items_count_notice'       => get_option( 'visual_portfolio_items_count_notice_state', 'show' ),
+				'items_count_notice'       => $notice_state ? $notice_state : get_option( 'visual_portfolio_items_count_notice_state', 'show' ),
 				'items_count_notice_limit' => 40,
 			)
 		);

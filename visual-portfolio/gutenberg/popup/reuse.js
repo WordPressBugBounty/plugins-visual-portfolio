@@ -89,35 +89,42 @@ function toSlide(item, isLoop, opener) {
 	const link = getItemLink(item, isLoop);
 	const template = window.VPPopupAPI.parseItem(item.el);
 	const caption = document.createElement('template');
+	// The first template of an album holds the caption of its first photo only.
 	caption.innerHTML =
 		item.caption ||
-		(template?.$title?.outerHTML || '') +
-			(template?.$description?.outerHTML || '');
+		(item.isAlbumImage
+			? ''
+			: (template?.$title?.outerHTML || '') +
+				(template?.$description?.outerHTML || ''));
 	const poster = item.poster || template?.data?.vpPopupPoster;
+	// Reuse prefers an image inside the origin link over previewSrc. An album
+	// shares that link even when its cover is not the photo being opened.
+	const cover = image?.currentSrc;
+	const useCover =
+		!item.isAlbumImage ||
+		(cover &&
+			([item.src, item.srcMedium, item.srcSmall].includes(cover) ||
+				(item.srcset || '').split(/\s+/).includes(cover)));
+	const previewSrc = useCover ? poster || cover : undefined;
 	const slide = {
 		width: item.width,
 		height: item.height,
 		alt: image?.alt,
 		caption: caption.content.textContent.trim(),
 		captionMarkup: caption.content,
-		origin: settings.restore_focus
-			? () =>
-					item.type === 'image' &&
-					!item.isAlbumImage &&
-					image?.naturalWidth
-						? image
-						: link || null
-			: null,
-		focusTarget: settings.restore_focus
-			? () => getFocusTarget(link, opener)
-			: undefined,
-		previewSrc: poster || image?.currentSrc || item.srcSmall,
+		origin: () => {
+			if (!useCover) {
+				return null;
+			}
+			return item.type === 'image' && image?.naturalWidth
+				? image
+				: link || null;
+		},
+		focusTarget: () => getFocusTarget(link, opener),
+		previewSrc: previewSrc || item.srcSmall,
 		thumbnailSrc:
 			item.srcSmall ||
-			(!isLoop &&
-				(poster ||
-					image?.currentSrc ||
-					(item.type === 'image' && item.src))) ||
+			(!isLoop && (previewSrc || (item.type === 'image' && item.src))) ||
 			undefined,
 		raw: item,
 	};
@@ -448,6 +455,14 @@ export function openReuse(items, index, gallery) {
 
 	const viewerOptions = { ...options };
 	delete viewerOptions.shareUrl;
+	// The WordPress router disables styles absent from the next page's HTML.
+	// Webpack loads this sheet with the viewer and reuses it on later opens.
+	const styles = document.querySelector(
+		'link[rel="stylesheet"][href*="/gutenberg/popup/lightbox.css"]'
+	);
+	if (styles?.sheet?.disabled) {
+		styles.sheet.disabled = false;
+	}
 	const lightbox = createLightbox(viewerOptions);
 	const stopsSlideshowAtEnd =
 		isLoop && window.VPData.pro
@@ -494,25 +509,56 @@ export function openReuse(items, index, gallery) {
 	};
 
 	lightbox.on('open', ({ slide }) => {
+		const dialog = slide.closest('.re-lightbox');
+
 		setCarouselPlaying(false);
 		if (CSS.supports('background-color', settings.background_color)) {
-			slide
-				.closest('.re-lightbox')
-				.style.setProperty(
-					'--re-lightbox-background',
-					settings.background_color
-				);
+			dialog.style.setProperty(
+				'--re-lightbox-background',
+				settings.background_color
+			);
+		}
+
+		// Reuse focuses the close button, which only a keyboard needs: opened
+		// with a pointer, the button would wear the theme's focus color. The
+		// photo keeps the focus inside the dialog, and Tab leads to the controls.
+		// From a player Tab would lead into its frame, which keeps Escape.
+		if (
+			!lightbox.getState().item.type &&
+			dialog.querySelector(
+				'.re-lightbox-close:focus:is(:not(:focus-visible), [data-re-focus-quiet])'
+			)
+		) {
+			const viewport = dialog.querySelector('.re-lightbox-viewport');
+
+			// Reuse's mark for a focus without a ring: Safari would frame the
+			// whole photo at the first arrow key.
+			viewport.toggleAttribute('data-re-focus-quiet', true);
+			viewport.addEventListener(
+				'blur',
+				() => viewport.removeAttribute('data-re-focus-quiet'),
+				{ once: true }
+			);
+			viewport.focus({ preventScroll: true, focusVisible: false });
 		}
 	});
 	lightbox.on('beforechange', (event) =>
 		emit('beforeChangePopup', [lightbox, event])
 	);
-	lightbox.on('change', (event) =>
-		emit('afterChangePopup', [lightbox, event])
-	);
+	lightbox.on('change', (event) => {
+		if (lightbox.getState().item.type) {
+			document
+				.querySelector(
+					'.re-lightbox:has(.re-lightbox-viewport[data-re-focus-quiet]:focus) .re-lightbox-close'
+				)
+				?.focus({ preventScroll: true });
+		}
+
+		emit('afterChangePopup', [lightbox, event]);
+	});
 	lightbox.on('beforeclose', (event) => {
 		emit('beforeClosePopup', [lightbox, event]);
-		if (!settings.restore_focus || event.defaultPrevented || !carousel) {
+		if (event.defaultPrevented || !carousel) {
 			return;
 		}
 
@@ -524,14 +570,6 @@ export function openReuse(items, index, gallery) {
 		clear();
 		emit('destroyPopup', [lightbox, event]);
 	});
-
-	// Reuse falls back to the element focused before open when there is no origin.
-	if (
-		!settings.restore_focus &&
-		(root || selected.linkEl)?.contains(document.activeElement)
-	) {
-		document.activeElement.blur();
-	}
 
 	active = lightbox;
 	Object.assign(api, {

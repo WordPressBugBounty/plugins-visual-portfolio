@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'wp-compose'
 	),
-	'version' => '71845f9e1bca85d3bc4f'
+	'version' => '0776652b8dd0e8282320'
 );

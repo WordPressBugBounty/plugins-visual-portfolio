@@ -18,9 +18,8 @@
 		'wp-keycodes',
 		'wp-notices',
 		'wp-primitives',
-		'wp-private-apis',
 		'wp-url',
 		'wp-warning'
 	),
-	'version' => 'f964dc9e62de8943beb5'
+	'version' => '2dc5e39d4c204fd1715c'
 );

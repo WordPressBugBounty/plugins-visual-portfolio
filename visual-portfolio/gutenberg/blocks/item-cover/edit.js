@@ -95,6 +95,7 @@ const ALLOWED_BLOCKS = [
 	'visual-portfolio/item-categories',
 	'visual-portfolio/item-author',
 	'visual-portfolio/item-date',
+	'visual-portfolio/item-index',
 	'visual-portfolio/item-read-more',
 	'core/paragraph',
 	'core/heading',
@@ -529,7 +530,10 @@ export default function ItemCoverEdit({
 										'visual-portfolio'
 									)}
 									value={clickAction}
-									options={getClickActions()}
+									options={getClickActions(
+										context['vp/queryType'],
+										clickAction
+									)}
 									onChange={(value) =>
 										setAttributes({ clickAction: value })
 									}

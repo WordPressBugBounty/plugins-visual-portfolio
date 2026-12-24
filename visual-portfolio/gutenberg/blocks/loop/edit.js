@@ -1,5 +1,6 @@
 import apiFetch from '@wordpress/api-fetch';
 import {
+	BlockAlignmentControl,
 	BlockControls,
 	store as blockEditorStore,
 	InspectorControls,
@@ -35,6 +36,15 @@ import {
 } from './layout-defaults';
 import LightboxPanel from './lightbox-panel';
 import PatternSetup, { useLayouts } from './pattern-setup';
+import {
+	ClickPanel,
+	getVisitorControls,
+	LayoutPanel,
+	PaginationControl,
+	useIsLocked,
+	VisitorControlsPanel,
+} from './quick-settings';
+import { keepControls } from './quick-settings/structure';
 import { LayoutStart, SourceStart } from './start';
 
 // The protection Pro adds to a gallery, for an install without it.
@@ -189,18 +199,72 @@ function useMaxPages({ attributes, setAttributes }) {
 }
 
 /**
+ * Whether a query finds more items than a page should carry.
+ *
+ * Only the images source knows its count here. Any other source is asked for
+ * the pages it would have at the limit: a second page means more items.
+ *
+ * @param {Object}  attributes - block attributes.
+ * @param {boolean} isLarge    - whether the page may carry more than the limit.
+ * @return {boolean} whether the items pass the limit, false until known.
+ */
+function useHasManyItems(attributes, isLarge) {
+	const { queryType, postsQuery, imagesQuery, sourceQuery } = attributes;
+	const isImages = 'images' === queryType;
+	const [hasMany, setHasMany] = useState(false);
+
+	useEffect(() => {
+		setHasMany(false);
+
+		if (!isLarge || isImages) {
+			return undefined;
+		}
+
+		let cancelled = false;
+
+		// Settings are usually changed in bursts - only ask once they settle.
+		const timeout = setTimeout(() => {
+			apiFetch({
+				path: '/visual-portfolio/v1/get_max_pages/',
+				method: 'POST',
+				data: {
+					queryType,
+					baseQuery: { perPage: NOTICE_AFTER },
+					postsQuery,
+					imagesQuery,
+					sourceQuery,
+				},
+			})
+				.then((response) => {
+					if (!cancelled) {
+						setHasMany(1 < parseInt(response?.max_pages, 10));
+					}
+				})
+				.catch(() => {});
+		}, 500);
+
+		return () => {
+			cancelled = true;
+			clearTimeout(timeout);
+		};
+	}, [isLarge, isImages, queryType, postsQuery, imagesQuery, sourceQuery]);
+
+	return isImages
+		? isLarge && (imagesQuery?.images?.length || 0) > NOTICE_AFTER
+		: hasMany;
+}
+
+/**
  * The gallery-size warning, and its "do not show this again" state.
  *
  * The state is a site option shared with the legacy inspector, so dismissing it
  * in one place dismisses it in both.
  *
- * @param {Object} props           - component props.
- * @param {number} props.perPage   - items per page.
- * @param {string} props.queryType - selected source.
- * @param {number} props.imagesCount - number of images of the images source.
+ * @param {Object} props            - component props.
+ * @param {Object} props.attributes - block attributes.
  * @return {Element|null} component.
  */
-function ItemsCountNotice({ perPage, queryType, imagesCount }) {
+function ItemsCountNotice({ attributes }) {
 	const [isHidden, setIsHidden] = useState(
 		'hide' === window.VPGutenbergVariables.items_count_notice
 	);
@@ -210,14 +274,12 @@ function ItemsCountNotice({ perPage, queryType, imagesCount }) {
 		[]
 	);
 
-	const isLarge = perPage > NOTICE_AFTER || PER_PAGE_ALL === perPage;
+	const perPage = attributes.baseQuery?.perPage;
+	const isLarge =
+		!isHidden && (perPage > NOTICE_AFTER || PER_PAGE_ALL === perPage);
 
 	// A small gallery cannot render more than it holds, however high the count.
-	if (
-		isHidden ||
-		!isLarge ||
-		('images' === queryType && imagesCount <= NOTICE_AFTER)
-	) {
+	if (!useHasManyItems(attributes, isLarge)) {
 		return null;
 	}
 
@@ -394,11 +456,36 @@ function RandomOrderNotice({ attributes }) {
  * @param {string}   props.clientId      - block client id.
  * @return {Element} component.
  */
-function DisplayPanel({ attributes, setAttributes, clientId }) {
+function DisplayPanel({
+	attributes,
+	setAttributes,
+	clientId,
+	withPagination = false,
+}) {
 	const { baseQuery, queryType, imagesQuery, postsQuery } = attributes;
 	const perPage = baseQuery?.perPage;
 	const imagesCount = imagesQuery?.images?.length || 0;
-	const isPosts = 'images' !== queryType;
+	const postsSource = postsQuery?.source || 'portfolio';
+
+	// The page's own query is paged by the page, so the count is not ours.
+	const isCurrentQuery =
+		'posts' === queryType && 'current_query' === postsSource;
+
+	// The query skips items only where it is built from a post type: other
+	// sources, a manual selection and a written query have no offset.
+	const hasOffset =
+		'posts' === queryType &&
+		!['ids', 'custom_query', 'current_query'].includes(postsSource);
+
+	// Beside the choice of pagination, a gallery without one shows a number of
+	// items rather than pages of them.
+	const isUnpaged = useSelect(
+		(select) =>
+			withPagination &&
+			!getLoopPagination(select(blockEditorStore).getBlocks(clientId))
+				.hasPagination,
+		[withPagination, clientId]
+	);
 
 	const setBase = (values) =>
 		setAttributes({ baseQuery: { ...baseQuery, ...values } });
@@ -412,66 +499,117 @@ function DisplayPanel({ attributes, setAttributes, clientId }) {
 			resetAll={(filters) => {
 				setBase({ perPage: 6, maxPagesLimit: 0 });
 
-				if (isPosts) {
+				if (hasOffset) {
 					setPosts({ offset: 0 });
 				}
 
 				setAttributes(getResetAllValues(filters));
 			}}
 		>
+			{withPagination && !isCurrentQuery ? (
+				<ToolsPanelItem
+					isShownByDefault
+					label={__('Pagination', 'visual-portfolio')}
+					hasValue={() => false}
+				>
+					<PaginationControl
+						attributes={attributes}
+						setBase={setBase}
+						clientId={clientId}
+					/>
+				</ToolsPanelItem>
+			) : null}
+
 			<ToolsPanelItem
 				isShownByDefault
 				label={__('Items per page', 'visual-portfolio')}
 				hasValue={() => 6 !== perPage}
 				onDeselect={() => setBase({ perPage: 6 })}
 			>
-				<VStack spacing={4}>
-					<ToggleControl
-						label={__('Display all items', 'visual-portfolio')}
-						help={__(
-							'Render the whole gallery on a single page.',
+				{isCurrentQuery ? (
+					<p className="components-base-control__help">
+						{__(
+							'The page this gallery is on decides how many items it shows, as it does for its own list of posts.',
 							'visual-portfolio'
 						)}
-						checked={PER_PAGE_ALL === perPage}
-						onChange={(checked) =>
-							setBase({ perPage: checked ? PER_PAGE_ALL : 6 })
-						}
-					/>
+					</p>
+				) : (
+					<VStack spacing={4}>
+						{/* A gallery with pages has a count per page; showing
+						    all of them is for a gallery without. */}
+						{withPagination &&
+						!isUnpaged &&
+						PER_PAGE_ALL !== perPage ? null : (
+							<ToggleControl
+								label={__(
+									'Display all items',
+									'visual-portfolio'
+								)}
+								help={__(
+									'Render the whole gallery on a single page.',
+									'visual-portfolio'
+								)}
+								checked={PER_PAGE_ALL === perPage}
+								onChange={(checked) =>
+									setBase({
+										perPage: checked ? PER_PAGE_ALL : 6,
+									})
+								}
+							/>
+						)}
 
-					{PER_PAGE_ALL === perPage ? null : (
-						<RangeControl
-							label={__('Items per page', 'visual-portfolio')}
-							help={__(
-								'How many items one page of the gallery carries.',
-								'visual-portfolio'
-							)}
-							min={1}
-							max={100}
-							value={perPage}
-							onChange={(value) =>
-								setBase({ perPage: parseInt(value, 10) || 1 })
-							}
-						/>
-					)}
+						{PER_PAGE_ALL === perPage ? null : (
+							<RangeControl
+								label={
+									isUnpaged
+										? __(
+												'Items to show',
+												'visual-portfolio'
+											)
+										: __(
+												'Items per page',
+												'visual-portfolio'
+											)
+								}
+								help={
+									isUnpaged
+										? __(
+												'The gallery shows this many items, and no more.',
+												'visual-portfolio'
+											)
+										: __(
+												'How many items one page of the gallery carries.',
+												'visual-portfolio'
+											)
+								}
+								min={1}
+								max={100}
+								value={perPage}
+								onChange={(value) =>
+									setBase({
+										perPage: parseInt(value, 10) || 1,
+									})
+								}
+							/>
+						)}
 
-					<PaginationNotice
-						clientId={clientId}
-						perPage={perPage}
-						queryType={queryType}
-						imagesCount={imagesCount}
-					/>
+						{withPagination ? null : (
+							<PaginationNotice
+								clientId={clientId}
+								perPage={perPage}
+								queryType={queryType}
+								imagesCount={imagesCount}
+							/>
+						)}
 
-					<ItemsCountNotice
-						perPage={perPage}
-						queryType={queryType}
-						imagesCount={imagesCount}
-					/>
+						<ItemsCountNotice attributes={attributes} />
 
-					<RandomOrderNotice attributes={attributes} />
-				</VStack>
+						<RandomOrderNotice attributes={attributes} />
+					</VStack>
+				)}
 			</ToolsPanelItem>
 
-			{isPosts ? (
+			{hasOffset ? (
 				<ToolsPanelItem
 					label={_x(
 						'Offset',
@@ -592,10 +730,12 @@ function withoutPatternName({ patternName, ...metadata } = {}) {
 }
 
 /**
- * Keep a layout unlocked when core inserted it.
+ * Lock a layout core inserted the way a new gallery is locked.
  *
  * The inserter names the pattern on the block it inserts, as core does for any
- * pattern. The name of someone else's pattern stays, along with its lock.
+ * pattern, and core treats the name as the section's. The lock takes its place,
+ * so the gallery shows its own settings rather than a pattern's. The name of
+ * someone else's pattern stays, along with its lock.
  *
  * @param {Object}   props               - block props.
  * @param {Object}   props.attributes    - block attributes.
@@ -613,7 +753,10 @@ function useUnlockedLayout({ attributes: { metadata }, setAttributes }) {
 		}
 
 		__unstableMarkNextChangeAsNotPersistent();
-		setAttributes({ metadata: withoutPatternName(metadata) });
+		setAttributes({
+			metadata: withoutPatternName(metadata),
+			templateLock: 'contentOnly',
+		});
 	}, [
 		isPreview,
 		isOwnLayout,
@@ -666,7 +809,11 @@ function LoopPlaceholder({ attributes, setAttributes, clientId }) {
 	const choose = (layout) => {
 		const made = buildLayout(layout, attributes);
 
-		setAttributes({ ...made.attributes, startLayout: undefined });
+		setAttributes({
+			...made.attributes,
+			templateLock: 'contentOnly',
+			startLayout: undefined,
+		});
 		replaceInnerBlocks(clientId, made.blocks);
 	};
 
@@ -743,10 +890,14 @@ function ChangeLayout({ attributes, setAttributes, clientId }) {
 		});
 		replaceInnerBlocks(
 			clientId,
-			keepGallerySettings(
-				layout.innerBlocks,
+			keepControls(
+				keepGallerySettings(
+					layout.innerBlocks,
+					getBlocks(clientId),
+					attributes.queryType
+				),
 				getBlocks(clientId),
-				attributes.queryType
+				getVisitorControls(attributes.queryType)
 			)
 		);
 	};
@@ -763,7 +914,7 @@ function ChangeLayout({ attributes, setAttributes, clientId }) {
 					attributes={attributes}
 					clientId={clientId}
 					help={__(
-						'Items per page, pagination and what a click opens stay as they are.',
+						'Items per page, pagination, filters and sort, and what a click opens stay as they are.',
 						'visual-portfolio'
 					)}
 					onChoose={choose}
@@ -791,7 +942,11 @@ export default function BlockEdit(props) {
 	);
 
 	const blockProps = useBlockProps({ className: 'vp-block-loop' });
-	const innerBlocksProps = useInnerBlocksProps({});
+	const innerBlocksProps = useInnerBlocksProps(
+		{},
+		{ templateLock: attributes.templateLock }
+	);
+	const isLocked = useIsLocked(clientId);
 
 	// Display block preview if needed.
 	if ('true' === previewExample) {
@@ -827,6 +982,59 @@ export default function BlockEdit(props) {
 					clientId={clientId}
 				/>
 			)}
+			{/* Core shows a section only the `other` group of its toolbar,
+			    leaving out even the width; the gallery keeps that one. */}
+			{isLocked ? (
+				<BlockControls group="other">
+					<BlockAlignmentControl
+						value={attributes.align}
+						onChange={(align) => setAttributes({ align })}
+						controls={['none', 'wide', 'full']}
+					/>
+				</BlockControls>
+			) : null}
+			{/* A locked gallery shows the settings people change most, in
+			    the order they set a gallery up: what it shows, how it is laid
+			    out, what visitors can do with it, then what a click opens.
+			    The rest waits behind Edit pattern. */}
+			{isLocked ? (
+				<InspectorControls group="content">
+					<SourcePanel
+						attributes={attributes}
+						setAttributes={setAttributes}
+						clientId={clientId}
+					/>
+					<SourceFiltersPanel
+						attributes={attributes}
+						setAttributes={setAttributes}
+						clientId={clientId}
+					/>
+					{!attributes.savedLayout?.id && (
+						<LayoutPanel clientId={clientId} />
+					)}
+					<VisitorControlsPanel
+						attributes={attributes}
+						clientId={clientId}
+					/>
+					<DisplayPanel
+						attributes={attributes}
+						setAttributes={setAttributes}
+						clientId={clientId}
+						withPagination
+					/>
+					{!attributes.savedLayout?.id && (
+						<ClickPanel
+							clientId={clientId}
+							queryType={attributes.queryType}
+						/>
+					)}
+					<LightboxPanel
+						attributes={attributes}
+						setAttributes={setAttributes}
+						clientId={clientId}
+					/>
+				</InspectorControls>
+			) : null}
 			{/* The order is the one the core Query block uses, and it is an
 			    argument rather than a habit: what the gallery is made of,
 			    then how it is cut into pages, then what narrows it. */}
@@ -862,9 +1070,12 @@ export default function BlockEdit(props) {
 					clientId={clientId}
 				/>
 			</InspectorControls>
+			{/* Who may see the gallery is a choice about the whole of it, so a
+			    locked one keeps it beside the quick settings. */}
 			<ProTeaserPanel
 				label={__('Protection', 'visual-portfolio')}
 				items={PROTECTION_TEASERS}
+				group={isLocked ? 'content' : undefined}
 			/>
 			<div {...innerBlocksProps} />
 		</div>

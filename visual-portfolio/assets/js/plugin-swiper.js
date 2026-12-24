@@ -275,6 +275,106 @@ $doc.on('extendClass.vpf', (event, VP) => {
 			}
 			const instance = new Swiper($parent[0], options);
 
+			if (instance.params.a11y?.scrollOnFocus) {
+				const root = self.$item[0];
+				const controller = new AbortController();
+				const { signal } = controller;
+				root.addEventListener(
+					'vp-init-popup',
+					(event) => {
+						if (event.target !== root) {
+							return;
+						}
+						const [, , slides, start, lightbox] = event.detail;
+						const opener = slides[start].raw.linkEl;
+						if (!instance.el.contains(opener)) {
+							return;
+						}
+
+						let mediaOrigin;
+						let mediaVisibility;
+						const stopTrackingOrigin = lightbox.subscribe(
+							({ item }) => {
+								const origin = item?.type
+									? item.origin?.()
+									: null;
+								if (origin !== mediaOrigin) {
+									mediaOrigin = origin;
+									mediaVisibility = origin?.style.visibility;
+								}
+							},
+							{ signal }
+						);
+						const stop = () =>
+							root.removeEventListener('focus', onFocus, true);
+						const onFocus = (focusEvent) => {
+							const { index, isClosing, item } =
+								lightbox.getState();
+							const currentSlide = item?.raw.el;
+							if (
+								focusEvent.target !== opener ||
+								!isClosing ||
+								index === start ||
+								!currentSlide ||
+								currentSlide !==
+									instance.slides[instance.activeIndex]
+							) {
+								return;
+							}
+
+							let target = item.focusTarget?.();
+							if (
+								target === opener &&
+								currentSlide.contains(mediaOrigin) &&
+								mediaOrigin.style.visibility === 'hidden' &&
+								mediaVisibility !== 'hidden' &&
+								!mediaOrigin
+									.closest('[inert],dialog[open]')
+									?.hasAttribute('inert')
+							) {
+								// Reuse hides the media link itself. Check where it
+								// will return focus once it restores the origin.
+								mediaOrigin.style.visibility = mediaVisibility;
+								try {
+									target = item.focusTarget?.();
+								} finally {
+									mediaOrigin.style.visibility = 'hidden';
+								}
+							}
+							if (!currentSlide.contains(target)) {
+								return;
+							}
+							stop();
+
+							// The final item is already in place. Swiper would
+							// queue a slide change when the dialog briefly
+							// focuses its opener.
+							const { a11y } = instance.params;
+							const { scrollOnFocus } = a11y;
+							a11y.scrollOnFocus = false;
+							queueMicrotask(() => {
+								a11y.scrollOnFocus = scrollOnFocus;
+							});
+						};
+						root.addEventListener('focus', onFocus, {
+							capture: true,
+							signal,
+						});
+						const unsubscribe = lightbox.on(
+							'closed',
+							() => {
+								stop();
+								stopTrackingOrigin();
+								unsubscribe();
+							},
+							{ signal }
+						);
+					},
+					{ signal }
+				);
+				instance.once('beforeDestroy', () => controller.abort());
+			}
+
 			// Autoplay Hover Pause.
 			if (
 				self.options.sliderAutoplayHoverPause === 'true' &&

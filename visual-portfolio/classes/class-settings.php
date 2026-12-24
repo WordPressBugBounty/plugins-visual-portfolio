@@ -585,7 +585,7 @@ class Visual_Portfolio_Settings {
 					'label'       => esc_html__( 'Lazy Loading Excludes', 'visual-portfolio' ),
 					// translators: %s - doc url.
 					// translators: %s - link text.
-					'desc'        => sprintf( __( 'Listed images will not be lazy loaded. Both full URLs and partial strings can be used. One per line. <a href="%1$s">%2$s</a>', 'visual-portfolio' ), 'https://www.visualportfolio.com/docs/settings/images/', esc_html__( 'More info', 'visual-portfolio' ) ),
+					'desc'        => sprintf( __( 'Listed images will not be lazy loaded. Both full URLs and partial strings can be used. One per line. <a href="%1$s">%2$s</a>', 'visual-portfolio' ), 'https://www.visualportfolio.com/docs/performance-jjkwl/', esc_html__( 'More info', 'visual-portfolio' ) ),
 					'type'        => 'textarea',
 					'placeholder' => "image-example.webp\nslider-image-classname",
 					'condition'   => array(
@@ -740,11 +740,18 @@ class Visual_Portfolio_Settings {
 
 				// Restore Focus.
 				array(
-					'name'    => 'restore_focus',
-					'label'   => esc_html__( 'Restore Focus', 'visual-portfolio' ),
-					'desc'    => esc_html__( 'Restore focus on the last active item after Popup is closed.', 'visual-portfolio' ),
-					'type'    => 'toggle',
-					'default' => 'on',
+					'name'      => 'restore_focus',
+					'label'     => esc_html__( 'Restore Focus', 'visual-portfolio' ),
+					'desc'      => esc_html__( 'Restore focus on the last active item after Popup is closed.', 'visual-portfolio' ),
+					'type'      => 'toggle',
+					'default'   => 'on',
+					'condition' => array(
+						array(
+							'control'  => 'select[name="vp_popup_gallery[vendor]"]',
+							'operator' => '!==',
+							'value'    => 'reuse',
+						),
+					),
 				),
 
 				// UI Elements.

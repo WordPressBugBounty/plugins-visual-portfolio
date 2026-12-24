@@ -36,7 +36,8 @@ See the [release notes](CHANGELOG.md) and the [Gallery Loop developer guide](doc
 ### Prerequisites
 
 - PHP >= 8.3
-- Node.js 22 LTS, at least 22.22.2
+- Node.js 26 LTS
+- pnpm 12 (see `packageManager` in `package.json` for the pinned version)
 - Composer >= 2.0
 - Docker (for the local WordPress environment)
 
@@ -45,27 +46,28 @@ See the [release notes](CHANGELOG.md) and the [Gallery Loop developer guide](doc
 Clone the repository, then run:
 
 ```bash
-npx --yes --package=@nk-crew/plugin-toolkit nk-worktree-setup
+pnpm install
+pnpm run env:start
 ```
 
-The same setup works in a fresh `git worktree`. It installs dependencies, builds
-the plugin, and starts WordPress. For development without Docker, pass `--no-env`
-to the setup command and run `npm run play`.
+The same setup works in a fresh `git worktree`. `pnpm install` installs the Node and
+Composer dependencies, and `pnpm run env:start` builds the plugin and starts WordPress.
+For development without Docker, run `pnpm run play` instead of `env:start`.
 
 ### Development Commands
 
 ```bash
 # Start development
-npm run dev
+pnpm run dev
 
 # Build for production
-npm run build
+pnpm run build
 
 # Create an installable ZIP (stop the watch build first)
-npm run build:prod
+pnpm run build:prod
 ```
 
-`npm run build:prod` (also available as `npm run zip`) makes a clean build,
+`pnpm run build:prod` (also available as `pnpm run zip`) makes a clean build,
 regenerates the translation catalogs, and verifies `dist-zip/visual-portfolio.zip`.
 The WordPress.org release workflow runs the same command and publishes the files
 staged in `dist-zip/visual-portfolio/`. Install the published plugin from WordPress.org
@@ -74,20 +76,21 @@ or use the built ZIP. GitHub's automatic source archives require a build.
 ### Code Quality
 
 We use automated tools to ensure code quality. Pre-commit and pre-push hooks are configured for:
+
 - PHP CodeSniffer
 - ESLint
 - Stylelint
 
 ```bash
 # Linting
-npm run lint:php    # Check PHP code
-npm run lint:js     # Check JavaScript code
-npm run lint:css    # Check CSS code
+pnpm run check:phpcs # Check PHP code
+pnpm run lint:js     # Check JavaScript code
+pnpm run lint:css    # Check CSS code
 
 # Auto-fixing
-npm run format:php  # Fix PHP code
-npm run format:js   # Fix JavaScript code
-npm run format:css  # Fix CSS code
+pnpm run format:php  # Fix PHP code
+pnpm run format:js   # Fix JavaScript code
+pnpm run format:css  # Fix CSS code
 ```
 
 ### Local WordPress
@@ -95,25 +98,37 @@ npm run format:css  # Fix CSS code
 We use WordPress's official testing environment powered by Docker and wp-env.
 
 ```bash
-npm run env:start    # Start the development and tests sites
-npm run env:ports    # Print their URLs
-npm run env:stop     # Stop them
-npm run play         # Boot the plugin in WordPress Playground, no Docker needed
+pnpm run env:start    # Start the development and tests sites
+pnpm run env:ports    # Print their URLs
+pnpm run env:stop     # Stop them
+pnpm run play         # Boot the plugin in WordPress Playground, no Docker needed
 ```
 
 Every checkout gets its own containers and database. Linked worktrees also get their own
 ports, so several branches can run at the same time; the main checkout keeps the usual
 8888 and 8889.
 
-### Testing
+To pick the Playground versions, pass the flags after `--`.
 
 ```bash
-# End-to-end tests (Playwright)
-npm run test:e2e
-
-# PHP Unit tests
-npm run test:unit:php
+pnpm run play -- --wp 7.1 --php 8.3
 ```
+
+### Testing
+
+Build missing or stale assets with `pnpm run build:if-needed` before focused tests.
+These checks start and remove their own Docker WordPress sites.
+
+```bash
+pnpm run check:playwright --project=chromium admin-pages.spec.js
+pnpm run check:phpunit --filter ClassBlockBindings
+pnpm run check:playwright:shards
+pnpm run ci:local
+```
+
+Run `pnpm run ci:local` before a pull request. It checks the release ZIP, runs the
+linters, and runs the full PHPUnit and Playwright suites. Each Playwright worker gets a
+WordPress site of its own; `VP_TEST_WORKERS` sets how many there are.
 
 ### Reference
 

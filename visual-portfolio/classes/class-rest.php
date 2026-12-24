@@ -55,6 +55,7 @@ class Visual_Portfolio_Rest extends WP_REST_Controller {
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_layouts' ),
 				'permission_callback' => array( $this, 'get_layouts_permission' ),
+				'args'                => array( 'thumbnails' => array( 'type' => 'boolean' ) ),
 			)
 		);
 
@@ -618,8 +619,16 @@ class Visual_Portfolio_Rest extends WP_REST_Controller {
 					Visual_Portfolio_Block_Item_Template::get_item_post_context( $item, $result['options'] )
 				);
 
+				// An item without a picture shows the placeholder image of the
+				// settings on the page, so the preview shows it too.
+				$image_id = $item['image_id'] ?? '';
+
+				if ( ! $image_id && empty( $item_data['itemImgUrl'] ) ) {
+					$image_id = $item_data['itemNoImgId'] ?? '';
+				}
+
 				$item_data['imageSizes'] = $this->get_item_image_sizes(
-					$item['image_id'] ?? '',
+					$image_id,
 					$item_data['itemImgUrl'] ?? ''
 				);
 
@@ -657,27 +666,65 @@ class Visual_Portfolio_Rest extends WP_REST_Controller {
 	/**
 	 * Get layout data.
 	 *
+	 * @param WP_REST_Request|null $request Builder requests include thumbnails.
+	 *
 	 * @return mixed
 	 */
-	public function get_layouts() {
-		// get all visual-portfolio post types.
-		// Don't use WP_Query on the admin side https://core.trac.wordpress.org/ticket/18408 .
-		$layouts  = array();
-		$vp_query = get_posts(
-			array(
-				'post_type'              => 'vp_lists',
-				'posts_per_page'         => -1,
-				'paged'                  => -1,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			)
-		);
-		foreach ( $vp_query as $post ) {
-			$layouts[] = array(
+	public function get_layouts( $request = null ) {
+		$posts   = Visual_Portfolio_Saved_Layouts::get_published();
+		$covers  = array();
+		$layouts = array();
+
+		if ( ! empty( $request['thumbnails'] ) ) {
+			// Read static covers in batches without running a content query for every gallery.
+			update_postmeta_cache( wp_list_pluck( $posts, 'ID' ) );
+			foreach ( $posts as $post ) {
+				$loop = Visual_Portfolio_Saved_Layouts::get_layout_loop( $post->ID );
+				if ( $loop ) {
+					$source = $loop['attrs']['queryType'] ?? '';
+					$images = $loop['attrs']['imagesQuery']['images'] ?? array();
+				} else {
+					$source = get_post_meta( $post->ID, 'vp_content_source', true );
+					$images = get_post_meta( $post->ID, 'vp_images', true );
+					if ( is_string( $images ) ) {
+						$images = json_decode( $images, true );
+					}
+				}
+				if ( 'images' === $source && empty( $post->post_password ) ) {
+					$covers[ $post->ID ] = $images[0] ?? array();
+				}
+			}
+			_prime_post_caches( wp_parse_id_list( array_column( $covers, 'id' ) ), false );
+		}
+
+		foreach ( $posts as $post ) {
+			$layout = array(
 				'id'       => $post->ID,
 				'title'    => $post->post_title,
-				'edit_url' => admin_url( 'post.php?post=' . $post->ID ) . '&action=edit',
+				'edit_url' => (string) get_edit_post_link( $post, 'raw' ),
+				'modified' => $post->post_modified_gmt,
 			);
+			if ( ! empty( $request['thumbnails'] ) ) {
+				$cover               = $covers[ $post->ID ] ?? array();
+				$id                  = (int) ( $cover['id'] ?? 0 );
+				$layout['thumbnail'] = '';
+				if ( $id ) {
+					if ( current_user_can( 'read_post', $id ) ) {
+						$layout['thumbnail'] = (string) Visual_Portfolio_Images::wp_get_attachment_image_url( $id );
+					}
+				} elseif ( $cover ) {
+					foreach ( array( 'imgThumbnailUrl', 'imgUrl' ) as $key ) {
+						$url = $cover[ $key ] ?? '';
+						$url = is_string( $url ) ? esc_url_raw( $url, array( 'http', 'https' ) ) : '';
+						if ( $url ) {
+							$layout['thumbnail']          = $url;
+							$layout['thumbnail_from_url'] = true;
+							break;
+						}
+					}
+				}
+			}
+			$layouts[] = $layout;
 		}
 
 		// An empty list is a valid answer, not a failure. This used to return HTTP 401,
@@ -795,7 +842,7 @@ class Visual_Portfolio_Rest extends WP_REST_Controller {
 	public function update_gallery_items_count_notice_state_permission( $request ) {
 		$post_id = (int) $request['post_id'];
 
-		if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return $this->error( 'user_dont_have_permission', esc_html__( 'User don\'t have permissions to change options.', 'visual-portfolio' ), true );
 		}
 
@@ -810,7 +857,14 @@ class Visual_Portfolio_Rest extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function update_gallery_items_count_notice_state( $request ) {
-		update_option( 'visual_portfolio_items_count_notice_state', $request->get_param( 'notice_state' ) );
+		$state = 'hide' === $request->get_param( 'notice_state' ) ? 'hide' : 'show';
+
+		// An administrator answers for the whole site, anyone else for themselves.
+		if ( current_user_can( 'manage_options' ) ) {
+			update_option( 'visual_portfolio_items_count_notice_state', $state );
+		} else {
+			update_user_meta( get_current_user_id(), 'vpf_items_count_notice_state', $state );
+		}
 
 		return $this->success( true );
 	}

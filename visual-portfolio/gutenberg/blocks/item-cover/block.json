@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/item-cover",
+	"editorScript": "visual-portfolio-gutenberg",
 	"title": "Gallery Item Cover",
 	"category": "media",
 	"description": "Displays the image of a gallery item as a background, with blocks on top of it.",
@@ -92,18 +93,15 @@
 		},
 		"clickAction": {
 			"type": "string",
-			"default": "none",
-			"role": "content"
+			"default": "none"
 		},
 		"linkTarget": {
 			"type": "string",
-			"default": "_self",
-			"role": "content"
+			"default": "_self"
 		},
 		"rel": {
 			"type": "string",
-			"default": "",
-			"role": "content"
+			"default": ""
 		},
 		"showFormatBadge": {
 			"type": "boolean",

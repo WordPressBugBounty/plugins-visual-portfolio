@@ -60,9 +60,33 @@ class Visual_Portfolio_Assets {
 		add_filter( 'wp', array( $this, 'maybe_parse_shortcodes_from_content' ), 10 );
 		add_action( 'vpf_parse_blocks', array( $this, 'maybe_parse_blocks_from_content' ), 11 );
 
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_builder_gallery' ) );
+		add_action( 'vc_backend_editor_enqueue_js_css', array( $this, 'enqueue_builder_gallery' ) );
+		add_action( 'vc_frontend_editor_enqueue_js_css', array( $this, 'enqueue_builder_gallery' ) );
+
 		// enqueue runtime.
 		add_action( 'enqueue_block_editor_assets', 'Visual_Portfolio_Assets::enqueue_runtime', 11 );
 		add_action( 'wp_enqueue_scripts', 'Visual_Portfolio_Assets::enqueue_runtime', 8 );
+	}
+
+	/**
+	 * Load the gallery picker in the builder panel, outside the page preview.
+	 */
+	public function enqueue_builder_gallery() {
+		$handle = 'visual-portfolio-builder-gallery';
+		$type   = get_post_type_object( Visual_Portfolio_Saved_Layouts::POST_TYPE );
+
+		self::enqueue_script( $handle, 'build/assets/admin/js/builder-gallery' );
+		self::enqueue_style( $handle, 'build/assets/admin/css/builder-gallery', array( 'dashicons' ) );
+		wp_set_script_translations( $handle, 'visual-portfolio', visual_portfolio()->plugin_path . 'languages' );
+		wp_localize_script(
+			$handle,
+			'VPBuilderGallery',
+			array(
+				'create'  => current_user_can( $type->cap->create_posts ) && current_user_can( $type->cap->publish_posts ) ? admin_url( 'post-new.php?post_type=vp_lists' ) : '',
+				'library' => current_user_can( $type->cap->edit_posts ) ? admin_url( 'edit.php?post_type=vp_lists' ) : '',
+			)
+		);
 	}
 
 	/**
@@ -494,12 +518,12 @@ class Visual_Portfolio_Assets {
 
 		if ( 'reuse' === $popup_vendor ) {
 			self::store_used_assets( $classic_gallery ? 'visual-portfolio-popup-gallery' : 'visual-portfolio-popup-gallery-data', true, 'script' );
-		} elseif ( 'photoswipe' === $popup_vendor && apply_filters( 'vpf_enqueue_plugin_photoswipe', true ) ) {
+		} elseif ( 'photoswipe' === $popup_vendor ) {
 			self::store_used_assets( 'visual-portfolio-plugin-photoswipe', true, 'script' );
 			self::store_used_assets( 'visual-portfolio-popup-photoswipe', true, 'style' );
 
 			// Fancybox.
-		} elseif ( 'fancybox' === $popup_vendor && apply_filters( 'vpf_enqueue_plugin_fancybox', true ) ) {
+		} elseif ( 'fancybox' === $popup_vendor ) {
 			self::store_used_assets( 'visual-portfolio-plugin-fancybox', true, 'script' );
 			self::store_used_assets( 'visual-portfolio-popup-fancybox', true, 'style' );
 		}
@@ -544,7 +568,7 @@ class Visual_Portfolio_Assets {
 
 		// fjGallery.
 		if ( apply_filters( 'vpf_enqueue_plugin_flickr_justified_gallery', true ) ) {
-			self::register_script( 'flickr-justified-gallery', 'assets/vendor/flickr-justified-gallery/dist/fjGallery.min', array( 'jquery' ), '2.3.0' );
+			self::register_script( 'flickr-justified-gallery', 'assets/vendor/flickr-justified-gallery/dist/fjGallery.min', array( 'jquery' ), '2.3.2' );
 		}
 
 		// PhotoSwipe.
@@ -579,8 +603,8 @@ class Visual_Portfolio_Assets {
 
 		// Simplebar.
 		if ( apply_filters( 'vpf_enqueue_plugin_simplebar', true ) ) {
-			self::register_style( 'simplebar', 'assets/vendor/simplebar/dist/simplebar.min', array(), '5.3.0' );
-			self::register_script( 'simplebar', 'assets/vendor/simplebar/dist/simplebar.min', array(), '5.3.0' );
+			self::register_style( 'simplebar', 'assets/vendor/simplebar/dist/simplebar.min', array(), '6.3.3' );
+			self::register_script( 'simplebar', 'assets/vendor/simplebar/dist/simplebar.min', array(), '6.3.3' );
 		}
 
 		// Visual Portfolio CSS.
@@ -968,7 +992,8 @@ class Visual_Portfolio_Assets {
 				// get all IDs from shortcodes.
 				foreach ( $shortcodes as $shortcode ) {
 					if ( isset( $shortcode['id'] ) && $shortcode['id'] && ! in_array( $shortcode['id'], $layout_ids, true ) ) {
-						$layout_ids[] = str_replace( '"', '', $shortcode['id'] );
+						// Divi 5 keeps shortcodes in block attributes, where it stores `"` as \u0022.
+						$layout_ids[] = trim( str_replace( '\u0022', '"', $shortcode['id'] ), '"\'' );
 					}
 				}
 			}

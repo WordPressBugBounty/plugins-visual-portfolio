@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Visual Portfolio
  * Description:  Gallery and portfolio plugin with gallery blocks and layouts for the editor.
- * Version:      4.0.0
+ * Version:      4.1.0
  * Requires at least: 6.6
  * Requires PHP:  8.3
  * Plugin URI:   https://www.visualportfolio.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
@@ -105,7 +105,7 @@ if ( PHP_VERSION_ID < 80300 && ! defined( 'VISUAL_PORTFOLIO_PRO' ) ) {
 }
 
 if ( ! defined( 'VISUAL_PORTFOLIO_VERSION' ) ) {
-	define( 'VISUAL_PORTFOLIO_VERSION', '4.0.0' );
+	define( 'VISUAL_PORTFOLIO_VERSION', '4.1.0' );
 }
 
 if ( ! class_exists( 'Visual_Portfolio' ) ) :
@@ -319,19 +319,41 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 		 * @return void
 		 */
 		public function run_deferred_rewrite_rules() {
-			if ( get_transient( 'vp_flush_rewrite_rules' ) ) {
-				$this->flush_rewrite_rules();
+			// Every page reads these, and WordPress queries each one that is not set.
+			if ( ! wp_using_ext_object_cache() ) {
+				wp_prime_option_caches(
+					array(
+						'_transient_vp_flush_rewrite_rules',
+						'_transient_timeout_vp_flush_rewrite_rules',
+						'vpf_previous_portfolio_bases',
+					)
+				);
+			}
+
+			$queued_at = get_transient( 'vp_flush_rewrite_rules' );
+
+			// A request that began before the change may still hold the old settings,
+			// so it leaves the flush to a later request.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			if ( $queued_at && (float) $queued_at < (float) $_SERVER['REQUEST_TIME_FLOAT'] ) {
 				delete_transient( 'vp_flush_rewrite_rules' );
+				$this->flush_rewrite_rules();
 			}
 		}
 
 		/**
 		 * Deferred Rewrite Flush Rules.
 		 *
+		 * @param bool $this_request - Whether this request already holds the new settings and can flush itself.
 		 * @return void
 		 */
-		public function defer_flush_rewrite_rules() {
-			set_transient( 'vp_flush_rewrite_rules', true );
+		public function defer_flush_rewrite_rules( $this_request = false ) {
+			// Another request may have used up the flag this one still has in its cache,
+			// and WordPress would then update a row that no longer exists.
+			wp_cache_delete( 'alloptions', 'options' );
+			wp_cache_delete( '_transient_vp_flush_rewrite_rules', 'options' );
+
+			set_transient( 'vp_flush_rewrite_rules', $this_request ? 1 : microtime( true ) );
 		}
 
 		/**
@@ -443,6 +465,7 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 				require_once $this->plugin_path . 'gutenberg/blocks/item-categories/index.php';
 				require_once $this->plugin_path . 'gutenberg/blocks/item-author/index.php';
 				require_once $this->plugin_path . 'gutenberg/blocks/item-date/index.php';
+				require_once $this->plugin_path . 'gutenberg/blocks/item-index/index.php';
 				require_once $this->plugin_path . 'gutenberg/blocks/item-meta/index.php';
 				require_once $this->plugin_path . 'gutenberg/blocks/item-read-more/index.php';
 
@@ -487,6 +510,7 @@ if ( ! class_exists( 'Visual_Portfolio' ) ) :
 			require_once $this->plugin_path . 'classes/3rd/themes/class-avada.php';
 			require_once $this->plugin_path . 'classes/3rd/themes/class-blocksy.php';
 			require_once $this->plugin_path . 'classes/3rd/themes/class-enfold.php';
+			require_once $this->plugin_path . 'classes/3rd/themes/class-hello-elementor.php';
 			require_once $this->plugin_path . 'classes/3rd/themes/class-thrive-architect.php';
 
 			// Migration run after all features.

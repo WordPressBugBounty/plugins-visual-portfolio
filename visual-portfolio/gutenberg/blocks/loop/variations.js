@@ -58,6 +58,9 @@ const POSTS_BLOCKS = [
 			[
 				'core/paragraph',
 				{
+					metadata: {
+						name: __('No results text', 'visual-portfolio'),
+					},
 					content: __(
 						'No items were found matching your selection.',
 						'visual-portfolio'
@@ -174,6 +177,7 @@ export default ENTRIES.map(
 			? {
 					attributes: {
 						align: 'wide',
+						templateLock: 'contentOnly',
 						postsQuery: {
 							...metadata.attributes.postsQuery.default,
 							source,

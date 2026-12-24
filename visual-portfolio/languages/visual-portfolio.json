@@ -23,7 +23,7 @@
          "Visual Portfolio Pro": [
             ""
          ],
-         "-- Select Layout --": [
+         "Select a gallery…": [
             ""
          ],
          "General": [
@@ -32,7 +32,7 @@
          "Saved Layout": [
             ""
          ],
-         "Select Layout": [
+         "Select a gallery in the Visual Portfolio panel.": [
             ""
          ],
          "Custom Classes": [
@@ -2031,6 +2031,9 @@
          "Select sorting": [
             ""
          ],
+         "No results text": [
+            ""
+         ],
          "Audio": [
             ""
          ],
@@ -2050,6 +2053,39 @@
             ""
          ],
          "Next Slide": [
+            ""
+         ],
+         "Create your first gallery": [
+            ""
+         ],
+         "No published galleries yet": [
+            ""
+         ],
+         "Edit Gallery": [
+            ""
+         ],
+         "Create Gallery": [
+            ""
+         ],
+         "Edits apply everywhere this gallery is used.": [
+            ""
+         ],
+         "Could not refresh galleries. Switch back to this tab to retry.": [
+            ""
+         ],
+         "Add images and publish a Saved Layout in a new tab. Then return here to select it.": [
+            ""
+         ],
+         "Ask a site editor to publish a Saved Layout.": [
+            ""
+         ],
+         "Choose a published gallery or create a new one.": [
+            ""
+         ],
+         "Choose a published gallery.": [
+            ""
+         ],
+         "Search by title or ID": [
             ""
          ],
          "Choose background color": [
@@ -2077,12 +2113,6 @@
             ""
          ],
          "Thumbnails and slideshow": [
-            ""
-         ],
-         "It is not used on any page. Shortcodes inside page builders are not counted, and they will show nothing.": [
-            ""
-         ],
-         "It is not used on any page.": [
             ""
          ],
          "It is used on %d page:": [
@@ -2568,6 +2598,15 @@
          "Zero lets the gallery use every column that fits.": [
             ""
          ],
+         "The items could not be loaded: %s": [
+            ""
+         ],
+         "No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.": [
+            ""
+         ],
+         "No results found.": [
+            ""
+         ],
          "Slides per view": [
             ""
          ],
@@ -2665,7 +2704,7 @@
          "Slide height": [
             ""
          ],
-         "The height of the box a slide is drawn in. Left empty, a slide is as tall as the tallest one beside it.": [
+         "The height of the box a slide is drawn in. Left empty, a slide is as tall as the tallest one beside it. The image keeps its own height unless Blocks fill the slide is on.": [
             ""
          ],
          "Blocks fill the slide": [
@@ -2704,12 +2743,6 @@
          "Width": [
             ""
          ],
-         "No items to show. Publish some, or change the source or the filters in the Gallery Loop settings.": [
-            ""
-         ],
-         "No results found.": [
-            ""
-         ],
          "Slideshow": [
             ""
          ],
@@ -2738,6 +2771,9 @@
             ""
          ],
          "Panorama out": [
+            ""
+         ],
+         "Pattern %1$d: %2$s": [
             ""
          ],
          "%1$s, %2$s": [
@@ -2904,6 +2940,9 @@
          "Add text or blocks that will display when the gallery returns no results.": [
             ""
          ],
+         "End of list text": [
+            ""
+         ],
          "Next page link": [
             ""
          ],
@@ -2914,6 +2953,9 @@
             ""
          ],
          "Previous page link": [
+            ""
+         ],
+         "Wait for the first click before the gallery starts loading pages on its own.": [
             ""
          ],
          "Loading text": [
@@ -3024,7 +3066,16 @@
          "Items per page": [
             ""
          ],
+         "The page this gallery is on decides how many items it shows, as it does for its own list of posts.": [
+            ""
+         ],
          "Render the whole gallery on a single page.": [
+            ""
+         ],
+         "Items to show": [
+            ""
+         ],
+         "The gallery shows this many items, and no more.": [
             ""
          ],
          "How many items one page of the gallery carries.": [
@@ -3048,7 +3099,7 @@
          "Change layout": [
             ""
          ],
-         "Items per page, pagination and what a click opens stay as they are.": [
+         "Items per page, pagination, filters and sort, and what a click opens stay as they are.": [
             ""
          ],
          "Gallery Loop": [
@@ -3070,6 +3121,84 @@
             ""
          ],
          "Search for a layout": [
+            ""
+         ],
+         "Original": [
+            ""
+         ],
+         "Square - 1:1": [
+            ""
+         ],
+         "Standard - 4:3": [
+            ""
+         ],
+         "Classic - 3:2": [
+            ""
+         ],
+         "Wide - 16:9": [
+            ""
+         ],
+         "Portrait - 3:4": [
+            ""
+         ],
+         "This gallery has more than one set of items. Change their layout with Edit pattern.": [
+            ""
+         ],
+         "Number of columns": [
+            ""
+         ],
+         "Image shape": [
+            ""
+         ],
+         "The proportions every picture is cropped to.": [
+            ""
+         ],
+         "Gap between items": [
+            ""
+         ],
+         "Moves to the next slide on its own.": [
+            ""
+         ],
+         "Buttons with the categories of the items.": [
+            ""
+         ],
+         "Year filter": [
+            ""
+         ],
+         "Buttons with the years the items were added.": [
+            ""
+         ],
+         "Author filter": [
+            ""
+         ],
+         "A list of the authors of the posts.": [
+            ""
+         ],
+         "A field that finds items by their text.": [
+            ""
+         ],
+         "A menu that orders the items by date or title.": [
+            ""
+         ],
+         "Filters and sort for visitors": [
+            ""
+         ],
+         "This gallery has several of these. Change them with Edit pattern.": [
+            ""
+         ],
+         "The pagination of this gallery was changed by hand. Change it with Edit pattern.": [
+            ""
+         ],
+         "Load More button": [
+            ""
+         ],
+         "Page numbers": [
+            ""
+         ],
+         "What a click on the picture of an item opens.": [
+            ""
+         ],
+         "The items of this gallery have more than one picture. Change what each opens with Edit pattern.": [
             ""
          ],
          "Posts, pages, portfolio items or any other post type.": [
@@ -3213,9 +3342,6 @@
             ""
          ],
          "Loaded automatically from the image Description": [
-            ""
-         ],
-         "Edit Gallery": [
             ""
          ],
          "Add Media": [
@@ -3374,14 +3500,8 @@
          "Insert %s Saved Layout (Legacy) on a page or sync a Gallery Loop with this layout from the block menu.": [
             ""
          ],
-         "Not used on any page yet.": [
-            ""
-         ],
          "Saving updates the synced gallery on %d page.": [
             "",
-            ""
-         ],
-         "Shortcodes inside page builders are not counted.": [
             ""
          ],
          "Syncing": [
@@ -3417,7 +3537,7 @@
          "There is no other Saved Layout to sync with yet.": [
             ""
          ],
-         "The gallery takes its layout, item blocks and lightbox from the Saved Layout. Its images, and settings changed here, stay its own.": [
+         "The gallery takes its layout, item blocks and lightbox from the Saved Layout. Its images, and any setting it already changed, such as a Masonry layout, stay its own: press Reset after syncing to follow the Saved Layout in everything.": [
             ""
          ],
          "Sync": [
@@ -3601,7 +3721,7 @@
          "Link URL": [
             ""
          ],
-         "Where the item links to. Left empty, it opens the image in the popup.": [
+         "Where the item links to. Left empty, it opens the image in the lightbox.": [
             ""
          ],
          "To reorder an image, press Space or Enter, move it with the arrow keys, then press Space or Enter again. Press Escape to cancel.": [
@@ -3689,7 +3809,7 @@
          "Leave out the items in any of these, whatever the taxonomies above let in.": [
             ""
          ],
-         "AND keeps items that match every taxonomy, OR keeps items that match any of them.": [
+         "Whether an item needs any one of the taxonomies above or all of them.": [
             ""
          ],
          "Any of the selected": [
@@ -3698,7 +3818,7 @@
          "All of the selected": [
             ""
          ],
-         "Filters": [
+         "Post filters": [
             ""
          ],
          "Authors": [
@@ -3788,6 +3908,27 @@
          "Badge position": [
             ""
          ],
+         "The request was refused.": [
+            ""
+         ],
+         "Checking pages…": [
+            ""
+         ],
+         "Could not check where this layout is used.": [
+            ""
+         ],
+         "Still counting pages. Some uses may be missing.": [
+            ""
+         ],
+         "No pages found. Shortcodes stored in page builder settings may be missing.": [
+            ""
+         ],
+         "Page count updated.": [
+            ""
+         ],
+         "Check again": [
+            ""
+         ],
          "slug\u0004portfolio-category": [
             ""
          ],
@@ -3855,6 +3996,9 @@
             ""
          ],
          "block title\u0004Gallery Item Image": [
+            ""
+         ],
+         "block title\u0004Gallery Item Index": [
             ""
          ],
          "block title\u0004Gallery Item Meta": [
@@ -3951,6 +4095,9 @@
             ""
          ],
          "block description\u0004Displays the image of a gallery item.": [
+            ""
+         ],
+         "block description\u0004Displays the original position of an item in the gallery.": [
             ""
          ],
          "block description\u0004Displays a meta value of a gallery item, such as its comments, views or reading time.": [
@@ -4106,7 +4253,7 @@
          "block style label\u0004Outline": [
             ""
          ],
-         "block style label\u0004Numbered": [
+         "block style label\u0004Numbered (legacy)": [
             ""
          ],
          "block style label\u0004Plain": [

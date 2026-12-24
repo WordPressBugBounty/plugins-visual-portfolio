@@ -569,7 +569,7 @@ function PostsSettingsPanel({ attributes, setAttributes, clientId }) {
 									'visual-portfolio'
 								)}
 								help={__(
-									'AND keeps items that match every taxonomy, OR keeps items that match any of them.',
+									'Whether an item needs any one of the taxonomies above or all of them.',
 									'visual-portfolio'
 								)}
 								value={taxonomiesRelation}
@@ -687,7 +687,7 @@ function PostsFiltersPanel(props) {
 
 	return (
 		<ToolsPanel
-			label={__('Filters', 'visual-portfolio')}
+			label={__('Post filters', 'visual-portfolio')}
 			dropdownMenuProps={dropdownMenuProps}
 			resetAll={(filters) =>
 				update(

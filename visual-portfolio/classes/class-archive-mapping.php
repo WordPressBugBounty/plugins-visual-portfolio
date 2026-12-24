@@ -67,19 +67,22 @@ class Visual_Portfolio_Archive_Mapping {
 		$this->posts_per_page = Settings::get_option( 'archive_page_items_per_page', 'vp_general' );
 		$this->permalinks     = self::get_permalink_structure();
 
+		// The save that picks the first archive page needs it too.
+		add_action( 'update_option_vp_general', array( $this, 'flush_rewrite_rules_after_update' ), 10, 3 );
+
 		if ( isset( $this->archive_page ) && ! empty( $this->archive_page ) && Visual_Portfolio_Custom_Post_Type::portfolio_post_type_is_registered() ) {
 
 			$this->init_rewrite_rules();
+			$this->remember_portfolio_base();
 
 			if ( -1 === (int) $this->posts_per_page ) {
 				$this->posts_per_page = 9999;
 			}
 
 			add_action( 'pre_get_posts', array( $this, 'maybe_override_archive' ) );
-			add_action( 'pre_post_update', array( $this, 'pre_page_update' ), 10, 2 );
+			add_action( 'post_updated', array( $this, 'page_updated' ), 10, 3 );
 			add_action( 'deleted_post', array( $this, 'delete_archive_page' ), 10, 1 );
 			add_action( 'trashed_post', array( $this, 'delete_archive_page' ), 10, 1 );
-			add_action( 'update_option_vp_general', array( $this, 'flush_rewrite_rules_after_update' ), 10, 3 );
 			add_action( 'update_option_page_on_front', array( $this, 'flush_rewrite_rules_after_update_front_page' ), 10, 3 );
 			add_action( 'vpf_extend_query_args', array( $this, 'extend_query_args' ), 10, 2 );
 			add_filter( 'vpf_layout_element_options', array( $this, 'unset_pagination_archive_page' ), 10, 1 );
@@ -95,6 +98,7 @@ class Visual_Portfolio_Archive_Mapping {
 			add_filter( 'the_title', array( $this, 'set_archive_title' ), 10, 2 );
 			add_filter( 'body_class', array( $this, 'add_body_archive_classes' ), 10, 1 );
 			add_filter( 'redirect_canonical', array( $this, 'maybe_redirect_canonical_links' ), 10, 2 );
+			add_action( 'template_redirect', array( $this, 'redirect_previous_portfolio_base' ), 1 );
 			add_filter( 'pre_get_shortlink', array( $this, 'remove_taxanomy_shortlinks' ), 10, 3 );
 			add_filter( 'vpf_extend_portfolio_data_attributes', array( $this, 'converting_data_next_page_to_friendly_url' ), 10, 2 );
 			add_filter( 'vpf_pagination_item_data', array( $this, 'converting_paginate_links_to_friendly_url' ), 10, 3 );
@@ -393,6 +397,58 @@ class Visual_Portfolio_Archive_Mapping {
 	}
 
 	/**
+	 * Keep the portfolio bases used before, so that old project links still find their project.
+	 *
+	 * Without it, WordPress resolves an old link such as `/portfolio/linen/` by its last part,
+	 * which can open an attachment or a page of the same name.
+	 */
+	private function remember_portfolio_base() {
+		$base   = self::get_permalink_structure( true )['portfolio_base'];
+		$stored = get_option( 'vpf_portfolio_base', null );
+
+		if ( $stored === $base ) {
+			return;
+		}
+
+		if ( is_string( $stored ) && '' !== $stored ) {
+			$previous = array_diff( (array) get_option( 'vpf_previous_portfolio_bases', array() ), array( $base, $stored ) );
+			array_unshift( $previous, $stored );
+
+			update_option( 'vpf_previous_portfolio_bases', array_slice( array_values( $previous ), 0, 10 ), false );
+		}
+
+		update_option( 'vpf_portfolio_base', $base );
+	}
+
+	/**
+	 * Redirect a project link under a previous portfolio base to the project's current address.
+	 */
+	public function redirect_previous_portfolio_base() {
+		global $wp;
+
+		$previous = (array) get_option( 'vpf_previous_portfolio_bases', array() );
+
+		if ( empty( $previous ) || is_singular( 'portfolio' ) || empty( $wp->request ) ) {
+			return;
+		}
+
+		foreach ( $previous as $base ) {
+			$pattern = '#^' . str_replace( '%portfolio_category%', '[^/]+', preg_quote( $base, '#' ) ) . '/([^/]+)$#';
+
+			if ( ! preg_match( $pattern, $wp->request, $matches ) ) {
+				continue;
+			}
+
+			$project = get_page_by_path( $matches[1], OBJECT, 'portfolio' );
+
+			if ( $project && 'publish' === $project->post_status ) {
+				wp_safe_redirect( get_permalink( $project ), 301 );
+				exit;
+			}
+		}
+	}
+
+	/**
 	 * Filters the list of CSS body class names for the current archive.
 	 *
 	 * @param array $classes - An array of body class names.
@@ -616,7 +672,7 @@ class Visual_Portfolio_Archive_Mapping {
 		$portfolio_base = self::normalize_portfolio_base( $permalinks['portfolio_base'] );
 		if ( $portfolio_base !== $permalinks['portfolio_base'] ) {
 			$permalinks['portfolio_base'] = $portfolio_base;
-			visual_portfolio()->defer_flush_rewrite_rules();
+			visual_portfolio()->defer_flush_rewrite_rules( true );
 		}
 
 		if ( $saved_permalinks !== $permalinks ) {
@@ -1080,18 +1136,18 @@ class Visual_Portfolio_Archive_Mapping {
 	}
 
 	/**
-	 * Delete pages list transient if page title updated.
 	 * Rewrite flush rules if archive slug changed.
 	 *
-	 * @param int   $post_ID - Post ID.
-	 * @param array $data - Save Post data.
+	 * @param int     $post_ID - Post ID.
+	 * @param WP_Post $post_after - Post after the update.
+	 * @param WP_Post $post_before - Post before the update.
 	 * @return void
 	 */
-	public function pre_page_update( $post_ID, $data ) {
+	public function page_updated( $post_ID, $post_after, $post_before ) {
 		if (
-			'page' === $data['post_type'] &&
+			'page' === $post_after->post_type &&
 			(int) $this->archive_page === (int) $post_ID &&
-			get_post_field( 'post_name', $post_ID ) !== $data['post_name']
+			$post_after->post_name !== $post_before->post_name
 		) {
 			visual_portfolio()->defer_flush_rewrite_rules();
 		}
@@ -1138,22 +1194,20 @@ class Visual_Portfolio_Archive_Mapping {
 	 * @return void
 	 */
 	public function flush_rewrite_rules_after_update( $old_value, $value, $option ) {
+		$old_page = $old_value['portfolio_archive_page'] ?? '';
+
 		if (
-			isset( $old_value['portfolio_archive_page'] ) &&
 			isset( $value['portfolio_archive_page'] ) &&
 			'vp_general' === $option
 		) {
-			if (
-				! empty( $value['portfolio_archive_page'] ) &&
-				$old_value['portfolio_archive_page'] === $value['portfolio_archive_page']
-			) {
+			if ( ! empty( $value['portfolio_archive_page'] ) ) {
 				visual_portfolio()->defer_flush_rewrite_rules();
 			}
 
 			if (
 				empty( $value['portfolio_archive_page'] ) &&
-				$old_value['portfolio_archive_page'] !== $value['portfolio_archive_page'] &&
-				is_numeric( $old_value['portfolio_archive_page'] )
+				$old_page !== $value['portfolio_archive_page'] &&
+				is_numeric( $old_page )
 			) {
 				self::delete_post_type_mapped_meta();
 

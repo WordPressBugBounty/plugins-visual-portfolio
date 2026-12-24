@@ -2,6 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "visual-portfolio/item-title",
+	"editorScript": "visual-portfolio-gutenberg",
 	"title": "Gallery Item Title",
 	"category": "media",
 	"description": "Displays the title of a gallery item.",
@@ -11,7 +12,8 @@
 		"vp/itemTitle",
 		"vp/itemNumber",
 		"vp/itemUrl",
-		"vp/itemPopupData"
+		"vp/itemPopupData",
+		"vp/queryType"
 	],
 	"attributes": {
 		"level": {
@@ -22,24 +24,20 @@
 			"type": "array"
 		},
 		"clickAction": {
-			"type": "string",
-			"role": "content"
+			"type": "string"
 		},
 		"isLink": {
 			"type": "boolean",
-			"default": false,
-			"role": "content"
+			"default": false
 		},
 		"rel": {
 			"type": "string",
 			"attribute": "rel",
-			"default": "",
-			"role": "content"
+			"default": ""
 		},
 		"linkTarget": {
 			"type": "string",
-			"default": "_self",
-			"role": "content"
+			"default": "_self"
 		},
 		"extensions": {
 			"type": "object",
@@ -48,7 +46,7 @@
 	},
 	"styles": [
 		{ "name": "vp-underline", "label": "Animated underline" },
-		{ "name": "vp-numbered", "label": "Numbered" }
+		{ "name": "vp-numbered", "label": "Numbered (legacy)" }
 	],
 	"example": {
 		"viewportWidth": 350
